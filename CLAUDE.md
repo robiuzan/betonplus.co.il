@@ -315,14 +315,18 @@ enforces it. Start there rather than guessing.
 ## 14. Live surfaces — the announcement bar, the seasonal card, the updates strip
 
 Fleet live-kit (owner decision 2026-10-11; canonical in `../3locksmiths.co.il/fleet/live-kit/`, see
-its README). Every page carries a thin announcement bar above the sticky header (in flow, **not**
-sticky) whose line is chosen before first paint by the Israeli calendar — memorial days and fasts
-silence it, Shabbat and chag silence the seasonal lines — and by the fleet status switch
-(`https://imgquarry.com/status/fleet.json`: quiet / reduced / off). One seasonal card (a native
-`<dialog>`, the pilot's rules: 2nd page or 20 s + scroll, never from search, once per 14 days, never
-on calm or no-card pages, never while a form field has focus or the mobile menu / services dropdown
-is open). The homepage shows an updates strip after the trust bar; it hides itself 45 days after
-the newest item.
+its README); the wording was approved by the owner on 2026-10-12. Every page carries a thin
+announcement bar above the sticky header (in flow, **not** sticky) whose line is chosen before first
+paint by the Israeli calendar — memorial days and fasts silence it, Shabbat and chag silence the
+seasonal lines — and by the fleet status switch (`https://imgquarry.com/status/fleet.json`: quiet /
+reduced / off; the `reduced` wartime line ״פועלים בכפוף להנחיות פיקוד העורף״ is confirmed for this
+business, owner 2026-10-12). One seasonal card (a native `<dialog>`, the pilot's rules: 2nd page or
+20 s + scroll, never from search, once per 14 days, never on calm or no-card pages, never while a
+form field has focus or the mobile menu / services dropdown is open — and at any hour outside
+Shabbat, chag and memorial days, the owner's fleet decision of 2026-10-12). The homepage shows an
+updates strip after the trust bar; it hides itself 45 days after the newest item. The owner shipped
+it as is on 2026-10-12 with no new item, so from 31/10/2026 it stays hidden until a newer real item
+is added.
 
 - **Edit here:** `content/live/_campaigns.mjs` (lines, windows, the card) and
   `content/live/_updates.mjs` — wording only from sentences the site already shows, each quoted in
@@ -330,7 +334,8 @@ the newest item.
   nothing 🔶, no hours or availability (the business is not open 24/7), no shelter wording. Calm /
   no-card pages and this site's own ⛔ claim stems: `live.config.mjs`. Both registers need the
   owner's `approved: "YYYY-MM-DD — who, how"`, or the build fails (`LIVE_DRAFT=1 npm run build`
-  previews a draft locally only — never deploy that output).
+  previews a draft locally only — never deploy that output). Both carry it since 2026-10-12 (fleet
+  wording sign-off page, fingerprint `27c8a0cb72c2`); any wording change needs a new approval.
 - **This is the one exception to §5's "wording goes in `lib/site.ts`"** — the registers are fleet
   data checked by their own gates. The markup comes from `lib/live/render.mjs` through
   `components/live/Live.tsx` (server components; no new client component — the behaviour is the
@@ -341,8 +346,8 @@ the newest item.
 - **Wiring:** `<LiveHead/>` first in the explicit `<head>` (before GTM), `<LiveTopBar/>` between the
   skip link and `<Header/>`, `<LiveDialogs/>` last in `<body>`, `suppressHydrationWarning` on
   `<html>`, `<LiveUpdates/>` after `<TrustBar/>` on the homepage. `--live-*` colours (the card's
-  buttons are the site's own amber and WhatsApp pairs, with dark `--live-call-ink` /
-  `--live-wa-ink`) and the 992–1023 px override (the mobile layout runs to Tailwind `lg`: the bar's
+  buttons are the site's own amber and WhatsApp pairs — kept by the owner 2026-10-12 — with dark
+  `--live-call-ink` / `--live-wa-ink`) and the 992–1023 px override (the mobile layout runs to Tailwind `lg`: the bar's
   phone rule and the card's place above the sticky call bar) at the end of `app/globals.css`.
   `data-live-block` on the open mobile nav and the open services dropdown (`components/Header.tsx`).
   The 404 marks itself calm — `<div data-live-calm-page hidden />` in `app/not-found.tsx` — since no
@@ -354,14 +359,17 @@ the newest item.
   ntfy message only when THIS site needs something (switch unreadable from this origin, deploy
   drift, a stale updates strip, the seasonal runway); the fleet-wide items — the switch's mode,
   quiet days, the calendar's end — come once from the 3locksmiths reminder. It fails red on GitHub
-  without the `NTFY_TOPIC` secret. CI (`deploy.yml`) runs the same prebuild, so it is red until the
-  registers are approved.
+  without the `NTFY_TOPIC` secret. CI (`deploy.yml`) runs the same prebuild, so it fails on any
+  register without the owner's stamp (both carry it since 2026-10-12).
 - **Popups:** `docs/mobile-ux-and-personalization.md` §3 forbade modals; the card is the owner's
-  2026-10-11 fleet override, recorded there with what still holds.
-- **Before the first deploy (owner):** approve the wording; re-sync the kit from a committed
-  3locksmiths (`live-kit.lock.json` says `+dirty` today — it must name a commit); add the three
-  origins (apex, www, `.pages.dev`) to the status switch's CORS list — without it a phone visitor
-  sees a seasonal bar open and then close (measured CLS 0.038 with an 800 ms switch answer), every
-  5 minutes, and the card never opens; widen the GTM trigger `CE - popup events (3locksmiths)` to
-  this hostname; set `NTFY_TOPIC`. Order and commands: the kit README, "Before a site's first
-  deploy".
+  2026-10-11 fleet override, recorded there with what still holds and with the owner's 2026-10-12
+  answers (any hour outside Shabbat, chag and memorial days; the site's own button colours).
+- **Before the first deploy (owner)** — order and commands: the kit README, "Before a site's first
+  deploy". Done: ✅ the wording approved 2026-10-12 (both registers stamped); ✅ the kit re-synced
+  from committed 3locksmiths `cf3a5460aa8b` (`live-kit.lock.json` names the commit, no `+dirty`).
+  Still to do: add the three origins (apex, www, `.pages.dev`) to the status switch's CORS list —
+  without it a phone visitor sees a seasonal bar open and then close (measured CLS 0.038 with an
+  800 ms switch answer), every 5 minutes, and the card never opens; widen the GTM trigger
+  `CE - popup events (3locksmiths)` — owner decision 2026-10-12: ONE shared trigger for the whole
+  fleet, its hostname condition matching every fleet site, plus the GA4 custom dimensions
+  `surface` / `variant` / `method` (`docs/data-tracking-infrastructure.md` §3); set `NTFY_TOPIC`.

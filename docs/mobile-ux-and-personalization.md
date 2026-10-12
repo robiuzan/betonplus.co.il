@@ -73,8 +73,13 @@ mid-job and hostile to interruption; the sticky bar already does the work.
 > the mobile menu / services dropdown is open (`data-live-block` in `components/Header.tsx`); never
 > on `/contact/`, `/thank-you/`, `/privacy/` or `/accessibility/`; never on Shabbat, chag or a
 > memorial day; it is dismissible by ✕, Esc or the backdrop, and on a phone it is a bottom sheet
-> that stops above the sticky bar (which stays exactly as specified in the table above). The
-> wording is a draft until the owner approves it in `content/live/_campaigns.mjs`.
+> that stops above the sticky bar (which stays exactly as specified in the table above). The owner
+> approved the wording on 2026-10-12 (fleet wording sign-off page; the `approved` stamp in
+> `content/live/_campaigns.mjs`) and answered two questions about the card the same day: it may
+> open at **any hour** outside Shabbat, chag and memorial days (a fleet decision) — so also on a
+> weekday evening, a Friday afternoon or a Saturday night, when the phone may not be answered; its
+> WhatsApp button still works then — and its two buttons stay the site's own amber call and
+> bright-green WhatsApp pairs.
 
 ---
 
@@ -170,6 +175,9 @@ Implementation constraints:
 - **The message must be true.** "נחזור אליכם בבוקר" is a commitment; it needs the owner's confirmation
   before it ships ([business-facts.md](business-facts.md)).
 - Hours come from `lib/site.ts`. Never hardcode `7` and `18` into a component.
+- The seasonal card (§3) is outside this table by the owner's fleet decision of 2026-10-12: it may
+  open at any hour outside Shabbat, chag and memorial days, with its call and WhatsApp buttons as
+  they are. Do not tie it to these hours without a new owner decision.
 
 Other honest mechanism-1 adaptations, in descending value:
 

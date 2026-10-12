@@ -197,10 +197,16 @@ No PII, ever: the ids are register keys. The keys are not reset afterwards, so `
 because the lead tag sends `form` / `reason` / `field` explicitly and `cta_click` reads the clicked
 element, but any future tag that reads those three keys must expect stale values.
 
-**Owner step before the first deploy:** the container's trigger `CE - popup events (3locksmiths)`
-is hostname-scoped to 3locksmiths.co.il; it must include `betonplus.co.il`, or these two events
-reach the dataLayer and go nowhere. The card's buttons (`popup-call`, `popup-whatsapp`) are plain
-`data-cta` elements and are counted by the existing `cta_click` / `contact_click` tags already.
+**Owner step before the first deploy — decided 2026-10-12, not yet done:** the container's trigger
+`CE - popup events (3locksmiths)` is hostname-scoped to 3locksmiths.co.il; until it includes
+`betonplus.co.il`, these two events reach the dataLayer and go nowhere. The owner chose **one shared
+trigger for the whole fleet** (fleet wording sign-off page, 2026-10-12): that trigger is widened
+once so its hostname condition matches every fleet site, instead of a separate trigger per site.
+That is still a hostname condition on a shared trigger, as `/tracking-analytics` asks, and the
+`GA4 Measurement ID` lookup keeps each site's events in its own property. The property also needs
+event-scoped custom dimensions for `surface`, `variant` and `method` (`cta_id` has been registered
+since 2026-09-16). The card's buttons (`popup-call`, `popup-whatsapp`) are plain `data-cta` elements
+and are counted by the existing `cta_click` / `contact_click` tags already.
 
 ---
 

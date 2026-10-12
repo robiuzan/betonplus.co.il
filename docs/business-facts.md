@@ -173,10 +173,22 @@ The announcement bar, the seasonal card and the homepage updates strip (CLAUDE.m
 sentences this site already shows, quoted in each line's `source`; `live.config.mjs` turns every 🔶
 row above into a ⛔ stem the build enforces.
 
-| Fact                                                | Current value                                                                 | Source                                                   | Status                                                                          |
-| --------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| The live wording (bar lines, the card, the updates) | draft of 2026-10-11 in `content/live/`                                        | quoted from `lib/articles/*.ts` and `lib/site.ts`        | 🔶 awaiting the owner's approval (`approved` field)                             |
-| Wartime line (`reduced` in `_campaigns.mjs`)        | `פועלים בכפוף להנחיות פיקוד העורף`, shown only in the switch's `reduced` mode | worded for 3locksmiths, owner-confirmed there 2026-10-04 | 🔶 **does בטון פלוס work under HFC restrictions?** If not, the entry is deleted |
+| Fact                                                | Current value                                                                 | Source                                                   | Status                                                                                                          |
+| --------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| The live wording (bar lines, the card, the updates) | `content/live/` as approved — fingerprint `27c8a0cb72c2`                      | quoted from `lib/articles/*.ts` and `lib/site.ts`        | ✅ approved by the owner 2026-10-12 (fleet wording sign-off page)                                               |
+| Wartime line (`reduced` in `_campaigns.mjs`)        | `פועלים בכפוף להנחיות פיקוד העורף`, shown only in the switch's `reduced` mode | worded for 3locksmiths, owner-confirmed there 2026-10-04 | ✅ confirmed for בטון פלוס 2026-10-12 — it keeps working under Home Front Command restrictions; the entry stays |
+| When the card may open                              | any hour, except Shabbat, chag and memorial days                              | fleet decision, owner, 2026-10-12                        | ✅ not limited to the hours in §A — also weekday evenings, Friday afternoon and Saturday night                  |
+| The card's two buttons                              | the site's own amber call button and bright-green WhatsApp button             | owner, 2026-10-12                                        | ✅ kept (a dark pair was offered instead and not chosen)                                                        |
+| The updates strip                                   | the two items as approved, the newest dated 16/09/2026                        | owner, 2026-10-12 — no new item added                    | ✅ ships as is; it hides itself from 31/10/2026 until a newer real item is added                                |
+
+**✅ Signed off 2026-10-12 (owner, fleet wording sign-off page).** Every line was approved as
+drafted, with no line notes, at fingerprint `27c8a0cb72c2` (sha256 of `_campaigns.mjs` +
+`_updates.mjs` as approved). Both registers carry the `approved` stamp and the build refuses a
+register without it, so any wording change — a new updates item included — needs a new approval.
+Two answers on the same page apply to the whole fleet: the card may open at any hour (when the phone
+may not be answered, its WhatsApp button still works), and the card's two GTM events go through
+**one shared trigger** for every fleet site
+([data-tracking-infrastructure.md](data-tracking-infrastructure.md) §3).
 
 ---
 

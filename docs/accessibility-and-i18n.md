@@ -36,7 +36,8 @@ described by its own title and body (`aria-labelledby` / `aria-describedby`); fo
 title, not on the call button, so a stray Enter never dials; `html:has(.live-dialog[open])` locks
 the scroll; the ✕ is a real `<button>` named `סגירה`, 44 × 44 px; the two actions are 48 px tall and
 the guide link a 44 px target. Contrast: the announcement bar is white on brand graphite (14.54:1);
-the card's buttons are the site's own pairs — the call button graphite on the amber CTA (6.77:1;
+the card's buttons are the site's own pairs, which the owner chose to keep on 2026-10-12 over a dark
+pair (fleet wording sign-off page) — the call button graphite on the amber CTA (6.77:1;
 white on amber would be 2.15:1, which is why `--live-call-ink` is dark), WhatsApp `#062e16` on
 `#25d366` (7.51:1); links are steel on white (5.17:1). The bar sits after the skip link, so
 `דלגו לתוכן` is still the first stop for a keyboard. The 404 page marks itself calm
