@@ -89,6 +89,8 @@ export default function Header() {
                 <ul
                   id="services-menu"
                   hidden={!servicesOpen}
+                  // While the dropdown is open the seasonal card (/assets/live.js) never opens over it.
+                  data-live-block={servicesOpen ? "" : undefined}
                   className="absolute start-0 top-full z-50 mt-1 w-80 rounded-xl border border-line bg-white p-2 shadow-lg"
                 >
                   <li>
@@ -159,6 +161,8 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="ניווט נייד"
+          // Mounted only while open, so the mark is too: the seasonal card never opens over it.
+          data-live-block=""
           className="border-t border-line bg-white lg:hidden"
         >
           <ul className="container-x flex flex-col py-2">

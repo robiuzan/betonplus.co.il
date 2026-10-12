@@ -116,14 +116,19 @@ components/
   Hero TrustBar ServicesGrid WhyUs ProcessSteps Faq ServiceAreasSection
   CompareTable Hours Byline ArticleBody   # citable tables · LTR-isolated hours · author + dates · typed-block renderer
   Icon JsonLd
+  live/Live.tsx           # the live surfaces' server components (§14)
 lib/
   site.ts        # ⭐ manifest facade + ALL Hebrew content: services[5] + serviceDepth, faqs/faqGroups,
                  #   staticRoutes[9], serviceAreas[14] (typed) + serviceAreaGroups, navItems, trustStats,
                  #   processSteps, differentiators, owner, routeUpdated, price helpers
   seo.ts         # ⭐ pageMetadata() + JSON-LD builders over @ishub/site-kit/seo (incl. articleJsonLd)
   articles/      # the knowledge hub: types.ts (Block/Article), index.ts (registry + helpers), one file per article
+  live/          # fleet live-kit copies — byte-locked, never edit (§14)
+content/live/    # ⭐ the live registers: _campaigns.mjs, _updates.mjs (+ the synced calendar) (§14)
+live.config.mjs  # the live surfaces' calm / no-card pages and this site's ⛔ claim stems (§14)
 scripts/
   check-titles.mjs  # postbuild gate: brand exactly once per <title>, no unexpected duplicates
+  live/             # the live-kit gates (prebuild + postbuild) and the weekly reminder (§14)
 public/
   _headers _redirects llms.txt brand/   # edge headers · /reviews/ 301 · AI pointer file · logos
 site.config.json # SiteManifest — SYNCED FROM THE ROSTER (ops/sync-manifest.ps1), do not edit here
@@ -189,7 +194,8 @@ See the `rtl-hebrew` skill for the full rule set.
 - **TypeScript strict.** No `any` (use `unknown` + narrowing). No non-null `!` to silence the
   compiler — handle the null case.
 - **RSC by default.** Add `"use client"` only for state, effects, or browser APIs. Keep client
-  components small and leaf-level. Currently client: `Header`, `ContactForm` — nothing else.
+  components small and leaf-level. Currently client: `Header`, `ContactForm` — nothing else. (The
+  live surfaces' browser behaviour is the static `public/assets/live.js`, not a component — §14.)
 - Imports use the `@/*` alias. No `../../..` chains.
 - Tailwind utilities only, **mobile-first**. Use the `@theme` tokens (`brand`, `steel`, `cta`, `ink`,
   `muted`, `mist`, `line`, `font-heading`, `font-body`) — **never hardcode brand hex in components**.
@@ -231,7 +237,10 @@ See the `rtl-hebrew` skill for the full rule set.
 npm run lint && npm run typecheck && npm run format:check && npm run build
 ```
 
-All four must pass before any deploy. The `qa-build-gate` skill adds the output assertions on `out/`
+All four must pass before any deploy. `npm run build` also runs the live-kit gates (§14) in
+`prebuild` and `postbuild`; they fail on unapproved live wording, so a draft can only be previewed with
+`LIVE_DRAFT=1 npm run build` — and a draft `out/` must never be deployed or left as the next
+`out.prev/`. The `qa-build-gate` skill adds the output assertions on `out/`
 (route count, unique titles, one H1, canonicals, JSON-LD presence, sitemap parity, no fabricated
 reviews, no oversized chunks).
 
@@ -289,7 +298,8 @@ was deleted 2026-08-17; the old origin returns 404).
 enforces it. Start there rather than guessing.
 
 **Registers** (what is true now): [business-facts.md](docs/business-facts.md) ·
-[optimization-backlog.md](docs/optimization-backlog.md).
+[optimization-backlog.md](docs/optimization-backlog.md) · the live registers in `content/live/`
+(§14).
 
 **Standards** (what good means): [content-standards.md](docs/content-standards.md) ·
 [keyword-map.md](docs/keyword-map.md) · [schema-graph.md](docs/schema-graph.md) ·
@@ -299,3 +309,59 @@ enforces it. Start there rather than guessing.
 [accessibility-and-i18n.md](docs/accessibility-and-i18n.md) ·
 [mobile-ux-and-personalization.md](docs/mobile-ux-and-personalization.md) ·
 [data-tracking-infrastructure.md](docs/data-tracking-infrastructure.md).
+
+---
+
+## 14. Live surfaces — the announcement bar, the seasonal card, the updates strip
+
+Fleet live-kit (owner decision 2026-10-11; canonical in `../3locksmiths.co.il/fleet/live-kit/`, see
+its README). Every page carries a thin announcement bar above the sticky header (in flow, **not**
+sticky) whose line is chosen before first paint by the Israeli calendar — memorial days and fasts
+silence it, Shabbat and chag silence the seasonal lines — and by the fleet status switch
+(`https://imgquarry.com/status/fleet.json`: quiet / reduced / off). One seasonal card (a native
+`<dialog>`, the pilot's rules: 2nd page or 20 s + scroll, never from search, once per 14 days, never
+on calm or no-card pages, never while a form field has focus or the mobile menu / services dropdown
+is open). The homepage shows an updates strip after the trust bar; it hides itself 45 days after
+the newest item.
+
+- **Edit here:** `content/live/_campaigns.mjs` (lines, windows, the card) and
+  `content/live/_updates.mjs` — wording only from sentences the site already shows, each quoted in
+  `source` (`lib/articles/<slug>.ts — ״…״` must link to `/guides/<slug>/`; the gate checks it);
+  nothing 🔶, no hours or availability (the business is not open 24/7), no shelter wording. Calm /
+  no-card pages and this site's own ⛔ claim stems: `live.config.mjs`. Both registers need the
+  owner's `approved: "YYYY-MM-DD — who, how"`, or the build fails (`LIVE_DRAFT=1 npm run build`
+  previews a draft locally only — never deploy that output).
+- **This is the one exception to §5's "wording goes in `lib/site.ts`"** — the registers are fleet
+  data checked by their own gates. The markup comes from `lib/live/render.mjs` through
+  `components/live/Live.tsx` (server components; no new client component — the behaviour is the
+  static `public/assets/live.js`, so §7's list of client components is unchanged).
+- **Never edit:** `lib/live/**`, `scripts/live/**`, `public/assets/live.js`,
+  `content/live/_calendar*.json`, `live-kit.lock.json` — byte-locked kit copies;
+  `scripts/live/check-live-copy.mjs` fails the build if they change. Fix the kit upstream and re-sync.
+- **Wiring:** `<LiveHead/>` first in the explicit `<head>` (before GTM), `<LiveTopBar/>` between the
+  skip link and `<Header/>`, `<LiveDialogs/>` last in `<body>`, `suppressHydrationWarning` on
+  `<html>`, `<LiveUpdates/>` after `<TrustBar/>` on the homepage. `--live-*` colours (the card's
+  buttons are the site's own amber and WhatsApp pairs, with dark `--live-call-ink` /
+  `--live-wa-ink`) and the 992–1023 px override (the mobile layout runs to Tailwind `lg`: the bar's
+  phone rule and the card's place above the sticky call bar) at the end of `app/globals.css`.
+  `data-live-block` on the open mobile nav and the open services dropdown (`components/Header.tsx`).
+  The 404 marks itself calm — `<div data-live-calm-page hidden />` in `app/not-found.tsx` — since no
+  path in `live.config.mjs` can name it.
+- **Gates:** `prebuild` = check-live-copy → check-live-register → check-live-schedule;
+  `postbuild` = check-titles → check-live-out (the built pages must carry exactly what the registers
+  say). The orphan recipes in the `qa-build-gate` and `internal-linking` skills strip the bar and the
+  cards as chrome. `.github/workflows/remind.yml` checks production weekly and pushes the owner an
+  ntfy message only when THIS site needs something (switch unreadable from this origin, deploy
+  drift, a stale updates strip, the seasonal runway); the fleet-wide items — the switch's mode,
+  quiet days, the calendar's end — come once from the 3locksmiths reminder. It fails red on GitHub
+  without the `NTFY_TOPIC` secret. CI (`deploy.yml`) runs the same prebuild, so it is red until the
+  registers are approved.
+- **Popups:** `docs/mobile-ux-and-personalization.md` §3 forbade modals; the card is the owner's
+  2026-10-11 fleet override, recorded there with what still holds.
+- **Before the first deploy (owner):** approve the wording; re-sync the kit from a committed
+  3locksmiths (`live-kit.lock.json` says `+dirty` today — it must name a commit); add the three
+  origins (apex, www, `.pages.dev`) to the status switch's CORS list — without it a phone visitor
+  sees a seasonal bar open and then close (measured CLS 0.038 with an 800 ms switch answer), every
+  5 minutes, and the card never opens; widen the GTM trigger `CE - popup events (3locksmiths)` to
+  this hostname; set `NTFY_TOPIC`. Order and commands: the kit README, "Before a site's first
+  deploy".

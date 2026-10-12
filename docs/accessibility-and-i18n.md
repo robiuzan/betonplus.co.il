@@ -29,6 +29,19 @@ visible and scrollable — so a trap would be wrong. If it ever becomes a full-s
 a dialog and then it _needs_ `role="dialog"`, `aria-modal`, a trap and a scroll lock. Do not add half
 of that.
 
+**The seasonal card is a dialog, and ships whole** (owner decision 2026-10-11, fleet live-kit —
+CLAUDE.md §14). It is a native `<dialog>` opened with `showModal()`, so the browser supplies the
+modal semantics, the inert background, focus containment, Esc and focus return; it is named and
+described by its own title and body (`aria-labelledby` / `aria-describedby`); focus lands on the
+title, not on the call button, so a stray Enter never dials; `html:has(.live-dialog[open])` locks
+the scroll; the ✕ is a real `<button>` named `סגירה`, 44 × 44 px; the two actions are 48 px tall and
+the guide link a 44 px target. Contrast: the announcement bar is white on brand graphite (14.54:1);
+the card's buttons are the site's own pairs — the call button graphite on the amber CTA (6.77:1;
+white on amber would be 2.15:1, which is why `--live-call-ink` is dark), WhatsApp `#062e16` on
+`#25d366` (7.51:1); links are steel on white (5.17:1). The bar sits after the skip link, so
+`דלגו לתוכן` is still the first stop for a keyboard. The 404 page marks itself calm
+(`data-live-calm-page`): no seasonal line and no card over a visitor who is already lost.
+
 ---
 
 ## 2. Non-negotiable rules

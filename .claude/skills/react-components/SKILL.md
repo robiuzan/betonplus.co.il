@@ -85,6 +85,12 @@ Two legitimate uses, both serializing **our own** build-time data:
 Both must escape `<` before injection — the layout does `.replace(/</g, "\\u003c")`. Any new JSON-LD
 injection does the same. **Never let runtime or user data reach `__html`.**
 
+One recorded exception (owner decision 2026-10-11, fleet live-kit — CLAUDE.md §14):
+`components/live/Live.tsx` prints the live surfaces' two inline `<head>` scripts, the announcement
+bar, the seasonal card and the homepage strip as HTML compiled at build time from `content/live/` by
+the byte-locked `lib/live/render.mjs` (it escapes every visible string). Do not "fix" it into JSX —
+`scripts/live/check-live-out.mjs` demands that markup verbatim on every exported page.
+
 ## Every CTA needs `data-cta`
 
 Convention `{location}-{action}` — `hero-call`, `sticky-whatsapp`, `footer-call`. GTM click triggers
@@ -95,8 +101,9 @@ invisible. `Button` takes it as a prop. See `/tracking-analytics`.
 
 The WordPress snapshot components (`SiteFrame`, `SiteAssets`, `ThemeScripts`) and their
 `dangerouslySetInnerHTML` replay of captured markup were deleted 2026-08-31 (`58d0749`,
-`/legacy-wordpress-layer`). The only sanctioned `dangerouslySetInnerHTML` uses are the GTM snippet and
-JSON-LD (`components/JsonLd.tsx`); flag any new one. Reusable pieces that do exist: `CompareTable`
+`/legacy-wordpress-layer`). The only sanctioned `dangerouslySetInnerHTML` uses are the GTM snippet,
+JSON-LD (`components/JsonLd.tsx`) and the live surfaces (`components/live/Live.tsx`, above); flag any
+new one. Reusable pieces that do exist: `CompareTable`
 (citable tables), `Hours` (LTR-isolated hour ranges), `Byline` (author + dates), `ArticleBody`
 (the typed-block renderer for `/guides/`).
 

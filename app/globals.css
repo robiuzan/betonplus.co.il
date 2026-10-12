@@ -161,6 +161,55 @@
     linear-gradient(180deg, #1f2a37 0%, #28333f 100%);
 }
 
+/*
+ * Fleet live-kit theme (lib/live/live-core.css owns the behaviour; these are the colours only —
+ * CLAUDE.md §14). The bar is the brand graphite with white text (≈14.5:1, the footer's pairing).
+ * The card's two buttons are the site's own: the call button is `.btn-cta` (safety amber with
+ * graphite text, ≈6.8:1 — white on amber would be ≈2.1:1, hence the dark --live-call-ink), and
+ * WhatsApp is `.btn-whatsapp` (#25d366 with #062e16 text, ≈7.5:1) — the same pair as the sticky
+ * FloatingCTA bar the card sits above. Links are steel on white (5.17:1).
+ */
+:root {
+  --live-bar-bg: #1f2a37;
+  --live-bar-ink: #ffffff;
+  --live-ink: #111827;
+  --live-accent: #2563eb;
+  --live-soft-bg: #f3f4f6;
+  --live-call-bg: #f59e0b;
+  --live-call-ink: #1f2a37;
+  --live-wa-bg: #25d366;
+  --live-wa-ink: #062e16;
+  --live-max: 72rem;
+  /* FloatingCTA's mobile bar is 53px tall INCLUDING its 1px top border (measured 2026-10-12, at
+     390, 992–1023 and 360px): 53 + 16 = 69px, so the card stops exactly 16px above it (kit README
+     step 4). */
+  --live-sticky-offset: 69px;
+}
+
+/*
+ * betonplus's mobile layout runs to 1023px (Tailwind lg = 1024px: FloatingCTA is `lg:hidden`), the
+ * live-kit's to 991px. Between the two the sticky call bar is still showing, so the announcement
+ * bar follows the phone rule there too: open only while a seasonal, safety or wartime line is
+ * live, and never on a calm page — one named in live.config.mjs or one that marks itself (the
+ * 404). Unlayered on purpose — live-core.css is unlayered, and a layered rule would lose to it
+ * whatever its specificity (fleet live-kit review, 2026-10-11).
+ */
+@media (min-width: 992px) and (max-width: 1023.98px) {
+  html:not([data-live]) .live-topbar,
+  html[data-live="evergreen"] .live-topbar,
+  html[data-live-calm]:not([data-live^="safety-"]):not([data-live="reduced"]) .live-topbar,
+  html:has([data-live-calm-page]):not([data-live^="safety-"]):not([data-live="reduced"])
+    .live-topbar {
+    display: none;
+  }
+  /* The card's phone placement too: the sticky call bar still shows in this band, so the card
+     stops above it (the `html` prefix beats live-core.css, which loads after this file). */
+  html .live-dialog {
+    margin: auto auto calc(var(--live-sticky-offset, 69px) + env(safe-area-inset-bottom));
+    max-height: calc(100% - var(--live-sticky-offset, 69px) - env(safe-area-inset-bottom) - 16px);
+  }
+}
+
 /* Reduced motion: smooth scrolling is the site's one global motion behaviour and a
    vestibular trigger — disable it (and decorative transitions) on request. */
 @media (prefers-reduced-motion: reduce) {

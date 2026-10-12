@@ -64,6 +64,18 @@ which is why `end-*`/`start-*` utilities matter physically and not just semantic
 **Never** interrupt with a modal, an exit-intent overlay, or a "call us now" pop-up. This audience is
 mid-job and hostile to interruption; the sticky bar already does the work.
 
+> **Overridden in part — owner decision 2026-10-11, fleet live-kit** (CLAUDE.md §14). Every fleet
+> site, betonplus included, gets ONE seasonal card: a native `<dialog>` with a seasonal tip quoted
+> from this site's own guides, under the same rules as the 3locksmiths pilot. What still holds from
+> the rule above: no exit-intent overlay, no "call us now" pop-up, nothing on a first page from a
+> search engine, and never more than once per 14 days. The card opens only on the 2nd page of a
+> visit (after 4 s) or after 20 s plus a quarter-page scroll; never while a form field has focus or
+> the mobile menu / services dropdown is open (`data-live-block` in `components/Header.tsx`); never
+> on `/contact/`, `/thank-you/`, `/privacy/` or `/accessibility/`; never on Shabbat, chag or a
+> memorial day; it is dismissible by ✕, Esc or the backdrop, and on a phone it is a bottom sheet
+> that stops above the sticky bar (which stays exactly as specified in the table above). The
+> wording is a draft until the owner approves it in `content/live/_campaigns.mjs`.
+
 ---
 
 ## 4. What personalization is actually possible here
@@ -81,6 +93,18 @@ That leaves exactly three mechanisms, and their costs are very different:
 
 **Recommendation: use mechanism 1 only.** Mechanisms 2 and 3 buy a marginal experience improvement at a
 disproportionate cost in complexity, privacy exposure and Core Web Vitals.
+
+> **The live surfaces (owner decision 2026-10-11, fleet live-kit — CLAUDE.md §14) are mechanism 1,
+> plus one read.** The announcement line is picked by the visitor's clock against a schedule compiled
+> into every page, before first paint, by an inline `<head>` script; the card uses `document.referrer`,
+> `sessionStorage` and `localStorage`. The one network call is the fleet status switch
+> (`https://imgquarry.com/status/fleet.json`), read by `/assets/live.js` **after** first paint with a
+> 1.5 s ceiling — it can only hide or swap a line that is already in the page, never add text. Against
+> the four rules below: (1) every line is in every page's HTML for every visitor and Googlebot alike,
+> inside `data-nosnippet` — nothing is served differently; (2) the line is chosen before first paint,
+> so it causes no shift — except when the switch answers `off` / `quiet` (or cannot be read) after
+> paint and removes the bar, a one-off 35 px shift that later pages avoid by caching the answer;
+> (3) nothing waits on it; (4) no personal data — the events carry the line's id only.
 
 ### The four rules that bound any personalization on this site
 

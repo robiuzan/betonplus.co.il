@@ -19,6 +19,11 @@ const eslintConfig = defineConfig([
     // ours to fix, and linting it made `npm run lint` unusable as a release gate.
     "public/**",
     "vendor/**",
+    // Fleet live-kit copies — byte-locked (scripts/live/check-live-copy.mjs fails the build on any
+    // local edit), so a lint rule may never demand a change here. public/assets/live.js is
+    // already covered by public/** above.
+    "lib/live/**",
+    "scripts/live/**",
     // scripts/check-titles.mjs (the postbuild title gate) is deliberately NOT ignored:
     // the WordPress snapshot layer that once lived here was deleted in 58d0749.
   ]),

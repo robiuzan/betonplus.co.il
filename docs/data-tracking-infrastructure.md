@@ -180,6 +180,28 @@ _Status 2026-09-06: `lead_submit`, `lead_fallback` and `form_error` are pushed b
   always sends `form`, `reason` and `field`, passing `undefined` where a key does not apply. Live since
   the 2026-09-16 deploy — confirmed in the production bundle.
 
+### The live surfaces' events — a recorded exception (2026-10-11)
+
+Owner decision 2026-10-11, fleet live-kit (CLAUDE.md §14): the seasonal card pushes two more
+events. They come from `public/assets/live.js`, a byte-locked fleet copy shared with every fleet
+site — **not** from a component and not through `trackEvent`, which is the one exception to the
+rule above, kept because the same file and the same GTM tags serve the whole fleet.
+
+| Event             | When                                                             | Parameters                                                                                |
+| ----------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `surface_view`    | the seasonal card opened                                         | `surface` (`dialog`), `variant` (the line's id, e.g. `after-chagim`)                      |
+| `surface_dismiss` | the card closed, any way (a tap on one of its links is `action`) | `surface`, `variant`, `method` (`button` \| `backdrop` \| `esc` \| `expired` \| `action`) |
+
+No PII, ever: the ids are register keys. The keys are not reset afterwards, so `surface`,
+`variant` and `method` stay in GTM's merged model for the rest of the page view — harmless today,
+because the lead tag sends `form` / `reason` / `field` explicitly and `cta_click` reads the clicked
+element, but any future tag that reads those three keys must expect stale values.
+
+**Owner step before the first deploy:** the container's trigger `CE - popup events (3locksmiths)`
+is hostname-scoped to 3locksmiths.co.il; it must include `betonplus.co.il`, or these two events
+reach the dataLayer and go nowhere. The card's buttons (`popup-call`, `popup-whatsapp`) are plain
+`data-cta` elements and are counted by the existing `cta_click` / `contact_click` tags already.
+
 ---
 
 ## 4. Lightweight & server-side analytics

@@ -32,6 +32,10 @@ them, not the other way round. When a doc and the code disagree, fix the code. W
 ## Elsewhere in the repo
 
 - [CLAUDE.md](../CLAUDE.md) — the project rulebook: golden rules, stack, layout, data flow, deploy.
+- `content/live/` + [live.config.mjs](../live.config.mjs) — the live surfaces' registers (the
+  announcement bar, the seasonal card, the homepage updates strip) and their calm pages and claim
+  stems; fleet live-kit, owner decision 2026-10-11 (CLAUDE.md §14). Their own gates enforce
+  [business-facts.md](business-facts.md) on every line.
 - [brief.md](../brief.md) — the original client brief the designed site was built from.
 - [SEO-ROADMAP.md](../SEO-ROADMAP.md) — the Hebrew sitemap expansion plan (service/city page inventory).
 

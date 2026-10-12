@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { ogImageMeta } from "@ishub/site-kit";
 import "./globals.css";
+import "@/lib/live/live-core.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingCTA from "@/components/FloatingCTA";
+import { LiveDialogs, LiveHead, LiveTopBar } from "@/components/live/Live";
 import { site, manifest } from "@/lib/site";
 import { localBusinessJsonLd } from "@/lib/seo";
 import { gtmHeadSnippet, gtmNoScriptSrc } from "@ishub/site-kit/analytics";
@@ -62,15 +64,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const jsonLd = JSON.stringify(localBusinessJsonLd()).replace(/</g, "\\u003c");
 
   return (
-    <html lang="he-IL" dir="rtl">
+    <html
+      lang="he-IL"
+      dir="rtl"
+      // The live head script (fleet live-kit) sets data-live* on <html> before hydration.
+      suppressHydrationWarning
+    >
       {/*
         Explicit <head> so the GTM loader lands there rather than as the first child of
         <body> (backlog §13.1). React 19 auto-hoists <link> and <meta>, but NOT an inline
         <script dangerouslySetInnerHTML> — that one has to be placed here by hand, and
         Google's own install requires it in <head> so the container is ready before the
         first events. The <noscript> iframe stays in <body>, where it belongs.
+
+        The live surfaces' inline scripts (CLAUDE.md §14) come FIRST, for the same reason:
+        they pick the announcement line before first paint.
       */}
       <head>
+        <LiveHead />
         {gtmHead && <script id="gtm-init" dangerouslySetInnerHTML={{ __html: gtmHead }} />}
       </head>
       <body>
@@ -106,6 +117,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           דלגו לתוכן
         </a>
+        {/* The announcement bar: above the sticky header, in flow, NOT sticky — it scrolls away. */}
+        <LiveTopBar />
         <Header />
         {/*
           The mobile clearance for the fixed FloatingCTA bar must sit at the BOTTOM of the
@@ -119,6 +132,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </div>
         <FloatingCTA />
+        {/* The seasonal card: a closed native <dialog>, opened only by /assets/live.js. */}
+        <LiveDialogs />
       </body>
     </html>
   );

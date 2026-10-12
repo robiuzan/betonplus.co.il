@@ -167,6 +167,19 @@ See `/aeo-answer-content`.
 
 ---
 
+## G. The live surfaces (fleet live-kit, owner decision 2026-10-11)
+
+The announcement bar, the seasonal card and the homepage updates strip (CLAUDE.md §14) print only
+sentences this site already shows, quoted in each line's `source`; `live.config.mjs` turns every 🔶
+row above into a ⛔ stem the build enforces.
+
+| Fact                                                | Current value                                                                 | Source                                                   | Status                                                                          |
+| --------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| The live wording (bar lines, the card, the updates) | draft of 2026-10-11 in `content/live/`                                        | quoted from `lib/articles/*.ts` and `lib/site.ts`        | 🔶 awaiting the owner's approval (`approved` field)                             |
+| Wartime line (`reduced` in `_campaigns.mjs`)        | `פועלים בכפוף להנחיות פיקוד העורף`, shown only in the switch's `reduced` mode | worded for 3locksmiths, owner-confirmed there 2026-10-04 | 🔶 **does בטון פלוס work under HFC restrictions?** If not, the entry is deleted |
+
+---
+
 ## Verified during the 2026-08-16 audit — no action needed
 
 - Phone `055-6601006` and email `info@betonplus.co.il` are consistent everywhere they appear.

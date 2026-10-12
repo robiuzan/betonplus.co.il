@@ -1,0 +1,47 @@
+name: Weekly reminder
+
+# Fleet live-kit (CLAUDE.md §14). Once a week it reads PRODUCTION and this repo's registers, and
+# pushes a message to the owner's phone (ntfy) ONLY when THIS site needs something:
+#   - the fleet status switch is unreadable from this site's origin (no answer, or no CORS header
+#     for betonplus.co.il) — then every seasonal line and the card stay off here;
+#   - the homepage does not answer;
+#   - deploy drift — the repo would build a different schedule, calm list, live.js or updates strip;
+#   - the updates strip is 21+ days old (it hides itself at 45) or missing;
+#   - the pre-written seasonal lines run out within 30 days.
+# An all-good week is printed in the run log and never pushed. What is the same for every fleet
+# site — the switch's mode, quiet days and chag in the coming week, the calendar's horizon — is
+# printed here too, but pushed once for the whole fleet by the 3locksmiths reminder, not by this
+# one. scripts/live/check-reminders.mjs (a byte-locked kit copy) says what each line means.
+#
+# It never builds, never deploys and never writes — deploys stay human-only
+# (ops/deploy-site.ps1). The one secret is the ntfy topic (NTFY_TOPIC; optional NTFY_SERVER),
+# the same topic as 3locksmiths, set by the owner:
+#   gh secret set NTFY_TOPIC -R robiuzan/betonplus.co.il
+# Without NTFY_TOPIC the run prints the message and fails RED on GitHub on purpose: a missing
+# secret must never mean the owner silently gets nothing.
+#
+# GitHub pauses scheduled workflows in a repository with no commits for 60 days; it emails the
+# owner first. Any push re-arms it — or run it by hand from the Actions tab.
+
+on:
+  schedule:
+    - cron: "0 5 * * 0" # Sunday 08:00 Israel summer time / 07:00 winter
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Read production and push the weekly message
+        run: node scripts/live/check-reminders.mjs
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ secrets.NTFY_SERVER }}

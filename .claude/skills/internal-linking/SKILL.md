@@ -108,7 +108,11 @@ across גוש דן.
 
 ```bash
 find out -name index.html | sed 's|^out||; s|index.html$||' | sort > /tmp/routes.txt
-grep -rho 'href="/[^"]*"' out --include=index.html | sed 's|href="||; s|"$||' | sort -u > /tmp/linked.txt
+# Strip the live surfaces first (CLAUDE.md §14): the announcement bar and the seasonal cards are
+# on every page, so their links are chrome — counted, they would hide a real orphan.
+find out -name index.html -print0 \
+  | xargs -0 perl -0777 -ne 's/<div class="live-topbar".*?<\/div><\/div>//gs; s/<div class="live-dialogs".*?<\/dialog><\/div>//gs; print' \
+  | grep -o 'href="/[^"]*"' | sed 's|href="||; s|"$||' | sort -u > /tmp/linked.txt
 comm -23 /tmp/routes.txt /tmp/linked.txt
 ```
 

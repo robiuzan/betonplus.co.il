@@ -124,6 +124,16 @@ The layout is text and CSS today, so CLS is near-zero. It regresses through exac
 3. **Late-injected UI** — a banner, a consent bar, a promo. Anything injected after paint must be
    **fixed/overlaid**, never inserted into flow. This is the rule that constrains the personalization
    ideas in [mobile-ux-and-personalization.md](mobile-ux-and-personalization.md).
+   _The live surfaces (owner decision 2026-10-11, fleet live-kit — CLAUDE.md §14) keep to it: the
+   announcement bar is in the HTML and its line is chosen by an inline `<head>` script **before**
+   first paint (35 px, in flow, above the sticky header, not sticky); the seasonal card is a native
+   `<dialog>` in the top layer, reserving no space. The one after-paint change is the fleet status
+   switch removing the bar (`off`, `quiet` on a phone, or an unreadable switch) — a single shift that
+   the next page applies before paint from a cached answer. Until the switch's CORS list includes
+   betonplus's three origins, the switch is unreadable here: during a season a phone visitor would
+   see the bar appear and then go (again every 5 minutes, when the cached "unreadable" expires), and
+   the card would never open — which is why the CORS step is part of the first deploy. (On a desktop
+   the line only swaps to the evergreen one, at the same height.)_
 4. **The sticky mobile bar** — accounted for by a `pb-16 lg:pb-0` wrapper **around `<Footer>`** in
    `app/layout.tsx`, not on `<main>`: `Footer` is a sibling after `main`, so padding on `main` left the
    footer's privacy/accessibility links under the bar and unclickable on mobile (fixed 2026-08-31).

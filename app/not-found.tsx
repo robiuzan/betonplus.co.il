@@ -20,6 +20,10 @@ export const dynamic = "force-static";
 export default function NotFound() {
   return (
     <Section tint="mist">
+      {/* Fleet live-kit (CLAUDE.md §14): this page answers every unknown URL, so no path in
+          live.config.mjs can mark it calm — it marks itself: no seasonal line, no card
+          (lib/live/live-core.css, public/assets/live.js). */}
+      <div data-live-calm-page hidden />
       <div className="mx-auto max-w-xl text-center">
         <p className="font-heading text-5xl font-extrabold text-steel">404</p>
         <h1 className="mt-4 text-3xl">הדף שחיפשתם לא נמצא</h1>

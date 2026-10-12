@@ -94,8 +94,16 @@ Every conversion element is instrumented today. Keep this table true — a new C
 | 404                  | `notfound-call`, `notfound-whatsapp`, `notfound-home`                            |
 | Articles             | `article-call`, `article-whatsapp` (the closing `cta` block)                     |
 | Contact section      | `contact-call`, `contact-whatsapp`, `contact-email` — per-channel, from the data |
+| Announcement bar     | `topbar-whatsapp` (the evergreen line), `topbar-link` (a seasonal line's guide)  |
+| Seasonal card        | `popup-call`, `popup-whatsapp`, `popup-link`                                     |
+| Homepage updates     | `update-link`                                                                    |
 
 26 unique values, each used exactly once in source (`grep -rhoE 'data-cta="[^"]+"' app components \| sort -u`).
+The last three rows (added 2026-10-11, owner decision, fleet live-kit — CLAUDE.md §14) are not in
+that grep: they are printed by `lib/live/render.mjs` from the registers, with the same values on
+every fleet site, so `popup-call` / `popup-whatsapp` / `topbar-whatsapp` already end in the
+`-call` / `-whatsapp` suffix the container counts. `topbar-call` exists in the kit too, used only
+by a line that carries the `{phone}` token — none of betonplus's lines does today.
 
 ⚠️ **Since 2026-09-16 these values drive a conversion, not just a report.** The container sends the
 attribute as `cta_id` on `cta_click`, and a second tag, `contact_click`, fires only when the value
@@ -194,9 +202,17 @@ Promoting early breaks GTM silently and takes analytics down with it.
   design — treat anything else as a leak.
 - **`dangerouslySetInnerHTML` is permitted for exactly two things:** the GTM snippet and JSON-LD, both
   from trusted build-time sources. JSON-LD is already `<`-escaped in `app/layout.tsx`. Never render
-  user input through it.
+  user input through it. _Recorded exception (owner decision 2026-10-11, fleet live-kit — CLAUDE.md
+  §14): `components/live/Live.tsx` prints the live surfaces this way — two inline `<head>` scripts,
+  the bar, the card and the homepage strip — all compiled at build time from the registers in
+  `content/live/` by the byte-locked `lib/live/render.mjs`, which HTML-escapes every visible string
+  and puts only ids, paths and dates into the two scripts. It is the only other sanctioned use; flag
+  any further one._
 - **All external links carry `rel="noopener noreferrer"`** when `target="_blank"` — the WhatsApp links
-  already do.
+  already do. _Exception: the live-kit's WhatsApp links (`topbar-whatsapp`, `popup-whatsapp`) are
+  printed by the byte-locked kit with `rel="noopener"` only and without the pre-filled text of
+  `whatsappHref`; `Referrer-Policy: strict-origin-when-cross-origin` still limits what wa.me sees to
+  the origin. Changing either is a kit change, re-synced to every site._
 - **Never add a third-party script without a CSP entry and a Core Web Vitals budget check.**
 
 ---

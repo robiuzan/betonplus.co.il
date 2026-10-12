@@ -8,6 +8,7 @@ import ServiceAreasSection from "@/components/ServiceAreasSection";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
+import { LiveUpdates } from "@/components/live/Live";
 import { pageMetadata, webSiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -37,6 +38,9 @@ export default function HomePage() {
       <JsonLd data={[webSiteJsonLd()]} />
       <Hero />
       <TrustBar />
+      {/* The updates strip (fleet live-kit, CLAUDE.md §14): after the hero and its trust bar,
+          never between them. Hides itself 45 days after the newest item. */}
+      <LiveUpdates />
       <ServicesGrid />
       <ProcessSteps />
       <WhyUs />
