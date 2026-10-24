@@ -1,2 +1,30 @@
 /reviews/ / 301
 /reviews / 301
+
+# Old WordPress URLs (pre-2026 site) — exact rules only, no wildcard: /locations/<city>/ is
+# reserved for the city pages (roadmap Sprint 9). Each path in upper- and lower-case percent-hex,
+# with and without the trailing slash, because the request form is not guaranteed.
+/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F/ /pricing/ 301
+/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F /pricing/ 301
+/%d7%9e%d7%97%d7%99%d7%a8%d7%95%d7%9f/ /pricing/ 301
+/%d7%9e%d7%97%d7%99%d7%a8%d7%95%d7%9f /pricing/ 301
+/%D7%90%D7%95%D7%93%D7%95%D7%AA/ /about/ 301
+/%D7%90%D7%95%D7%93%D7%95%D7%AA /about/ 301
+/%d7%90%d7%95%d7%93%d7%95%d7%aa/ /about/ 301
+/%d7%90%d7%95%d7%93%d7%95%d7%aa /about/ 301
+/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D/ /services/ 301
+/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D /services/ 301
+/%d7%a9%d7%99%d7%a8%d7%95%d7%aa%d7%99%d7%9d/ /services/ 301
+/%d7%a9%d7%99%d7%a8%d7%95%d7%aa%d7%99%d7%9d /services/ 301
+/%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA/ /service-areas/ 301
+/%D7%90%D7%96%D7%95%D7%A8%D7%99-%D7%A9%D7%99%D7%A8%D7%95%D7%AA /service-areas/ 301
+/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%a9%d7%99%d7%a8%d7%95%d7%aa/ /service-areas/ 301
+/%d7%90%d7%96%d7%95%d7%a8%d7%99-%d7%a9%d7%99%d7%a8%d7%95%d7%aa /service-areas/ 301
+/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-1/ /services/ 301
+/services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-1 /services/ 301
+/services/%d7%a9%d7%99%d7%a8%d7%95%d7%aa-1/ /services/ 301
+/services/%d7%a9%d7%99%d7%a8%d7%95%d7%aa-1 /services/ 301
+/locations/%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91/ /service-areas/ 301
+/locations/%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91 /service-areas/ 301
+/locations/%d7%aa%d7%9c-%d7%90%d7%91%d7%99%d7%91/ /service-areas/ 301
+/locations/%d7%aa%d7%9c-%d7%90%d7%91%d7%99%d7%91 /service-areas/ 301
