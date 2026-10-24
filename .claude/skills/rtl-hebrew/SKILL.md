@@ -63,8 +63,8 @@ Then use it for phone numbers, emails, URLs, prices with `₪`, and any Latin st
 <a href={telHref} dir="ltr">{site.phoneDisplay}</a>
 ```
 
-**Write the plain value in `lib/site.ts`** — `055-6601006`, `₪150 למ״ר`. The component adds the
-isolation. Never put markup in the content file.
+**Write the plain value in `lib/site.ts`** — `055-6601006`, `info@betonplus.co.il`. The component
+adds the isolation. Never put markup in the content file.
 
 ### 🔴 Digit RANGES are the trap this rule keeps missing
 
@@ -109,8 +109,9 @@ the fixed case; only the rendered order differs.
 ## Israeli formats
 
 - Phone: `055-6601006` displayed; `+972556601006` in `tel:` (both from the manifest via `lib/site.ts`).
-- Currency: `₪` — this site writes it **before** the number (`₪150 למ״ר`), which is the existing
-  convention here. Be consistent with `services[].priceFrom`; don't mix positions across pages.
+- Currency: **the site publishes no price figures** (owner decision 2026-10-22; `priceFrom` and its
+  helpers were deleted 2026-10-24). Don't write a `₪` amount. If figures ever return by a new owner
+  decision, `₪` goes before the number, as the earlier copy did, inside an LTR island.
 - Dates: `dd/mm/yyyy`.
 - Ranges: en dash, no spaces — `2–4 שעות`, `07:00–18:00`. ⚠️ Writing the range correctly is only half
   the job — a numeric range **must also be LTR-isolated when rendered**, or it displays reversed. See
@@ -128,14 +129,16 @@ Not the ASCII `'` and `"`, which render wrong and read as English punctuation.
 
 ## Trade vocabulary — keep it consistent
 
-| Use                       | Note                                                   |
-| ------------------------- | ------------------------------------------------------ |
-| ניסור / חיתוך בטון        | searchers use both; the site leads with ניסור          |
-| קידוח יהלום / קידוח ליבות | same job, both terms appear                            |
-| פתיחת פתח                 | the outcome homeowners actually search for             |
-| הריסה מבוקרת              | never plain "הריסה" — the control is the selling point |
-| בטון מזוין                | reinforced; matters for the cut and for the price      |
-| קונסטרוקטור               | the structural engineer whose sign-off may be required |
+| Use                                | Note                                                                                                           |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| ניסור / חיתוך בטון                 | searchers use both; the site leads with ניסור                                                                  |
+| קידוח בטון ביהלום                  | the pillar's title since 2026-10-24 — the words people type; "קידוח ליבות" stays in the copy as the trade term |
+| פתיחת פתח / פתיחת דלת / פתיחת חלון | the outcome homeowners actually search for — job-page H1s use the searched phrase                              |
+| פירוק והריסת אלמנטי בטון           | the demolition title since 2026-10-24; "הריסה מבוקרת" stays in the copy as the method, never as the only name  |
+| קבלן                               | neutral use only ("מחפשים קבלן ניסור בטון?") — never as a licensing claim                                      |
+| בטון מזוין                         | reinforced; matters for the cut and for the price (in words)                                                   |
+| קונסטרוקטור                        | the structural engineer whose sign-off may be required                                                         |
+| קיר תומך / קיר נושא                | searchers type "קיר תומך"; the copy explains it as a load-bearing (נושא) wall                                  |
 
 An English equipment term gets its own clause, as `ניסור בכבל יהלום (Wire Saw)` already does — never
 mid-sentence language mixing.
@@ -148,9 +151,11 @@ mid-sentence language mixing.
 
 ## If a Hebrew route is ever added
 
-Betonplus's slugs are all ASCII today, so the fleet's percent-encoding trap doesn't bite here yet. If
-you add a Hebrew dynamic route, params arrive **percent-encoded** during static export and must be
-matched like this:
+Betonplus's slugs are all ASCII today — services, guides and job pages — and they must stay ASCII:
+Next 16.2.9's static export aborts on a Hebrew dynamic param (`InvalidCharacterError`, CLAUDE.md §4).
+Hebrew belongs in the `<h1>`, the breadcrumbs and the copy. If a Hebrew route is ever forced on you
+(a future Next version), params arrive **percent-encoded** during static export and must be matched
+like this:
 
 ```ts
 const target = decodeURIComponent(slug).normalize("NFC");
@@ -163,7 +168,7 @@ Skipping it works in dev and 404s in production. `app/sitemap.ts` would then nee
 ## Checklist
 
 - [ ] No banned physical-direction utility, or an exception with a comment.
-- [ ] Every phone, email, URL and price is inside an LTR island.
+- [ ] Every phone, email, URL and date is inside an LTR island; no price figure anywhere.
 - [ ] Every **digit range** (times, dates, measurements, prices, ratios) is isolated — and the
       isolation wraps only the numeric part, never the surrounding Hebrew.
 - [ ] Hebrew abbreviations use `׳` / `״`.

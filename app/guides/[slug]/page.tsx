@@ -11,6 +11,7 @@ import Icon from "@/components/Icon";
 import { Section } from "@/components/ui";
 import { services } from "@/lib/site";
 import { articles, articlePath, articleFaq, getArticle, HUB_PATH, HUB_TITLE } from "@/lib/articles";
+import { jobsForGuide, jobPath } from "@/lib/jobs";
 import { pageMetadata, articleJsonLd, breadcrumbJsonLd, faqJsonLd, personJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -40,6 +41,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const related = a.relatedServices
     .map((s) => services.find((x) => x.slug === s))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
+  const relatedJobs = jobsForGuide(a.slug);
 
   return (
     <>
@@ -88,6 +90,23 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   </li>
                 ))}
               </ul>
+              {relatedJobs.length > 0 && (
+                <>
+                  <p className="mt-6 font-heading font-bold text-brand">עבודות קשורות</p>
+                  <ul className="mt-3 space-y-1.5">
+                    {relatedJobs.map((j) => (
+                      <li key={jobPath(j)}>
+                        <Link
+                          href={jobPath(j)}
+                          className="text-sm font-semibold text-steel underline hover:text-brand"
+                        >
+                          {j.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <Link
                 href={HUB_PATH}
                 className="mt-5 inline-flex items-center gap-1 font-heading text-sm font-bold text-steel hover:text-brand"

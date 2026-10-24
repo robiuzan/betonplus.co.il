@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { navItems, services, site, telHref, whatsappHref } from "@/lib/site";
 import { Logo } from "@/components/ui";
+import { jobs, jobPath } from "@/lib/jobs";
 import Icon from "@/components/Icon";
 import Hours from "@/components/Hours";
 
@@ -24,6 +25,16 @@ export default function Footer() {
               <li key={s.slug}>
                 <Link href={`/services/${s.slug}/`} className="text-white/70 hover:text-white">
                   {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-6 text-base font-bold text-white">עבודות נפוצות</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {jobs.map((j) => (
+              <li key={jobPath(j)}>
+                <Link href={jobPath(j)} className="text-white/70 hover:text-white">
+                  {j.title}
                 </Link>
               </li>
             ))}

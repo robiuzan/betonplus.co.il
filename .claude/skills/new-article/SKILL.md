@@ -42,28 +42,37 @@ sync with that file):
 ```ts
 export type Block =
   | { kind: "paragraph"; text: string }
+  | { kind: "paragraphLinks"; parts: (string | { text: string; href: string })[] } // inline links
   | { kind: "heading"; level: 2 | 3; text: string }
   | { kind: "list"; ordered?: boolean; items: string[] }
-  | { kind: "table"; head: string[]; rows: string[][] }
-  | { kind: "answer"; q: string; a: string } // → the AEO block
-  | { kind: "faq"; items: { q: string; a: string }[] } // → FAQPage
-  | { kind: "image"; src: string; alt: string; caption?: string }
+  | { kind: "table"; caption: string; head: string[]; rows: string[][] } // → CompareTable
+  | { kind: "answer"; q: string; a: string } // → the AEO block, exactly one, first
+  | { kind: "faq"; items: { q: string; a: string }[] } // → FAQPage, exactly one
+  | { kind: "image"; src: string; alt: string; width: number; height: number; caption?: string }
   | { kind: "callout"; tone: "note" | "warn"; text: string }
   | { kind: "cta"; text: string };
 
+export interface Source {
+  label: string;
+  href: string; // an official text — never a competitor or a directory
+}
+
 export interface Article {
-  slug: string;
+  slug: string; // ASCII
   title: string;
   description: string;
   datePublished: string;
   dateModified: string; // ISO
-  authorId: string; // "owner" today — resolves to `owner` in lib/site.ts
-  heroImage?: { src: string; alt: string };
+  authorId: "owner"; // resolves to `owner` in lib/site.ts
   blocks: Block[];
   relatedServices: readonly string[];
-  relatedAreas?: readonly string[];
+  sources?: readonly Source[]; // official sources cited in the body
 }
 ```
+
+The job pages (`lib/jobs/`, `/new-service`) reuse this exact block model, so an `ArticleBody` change
+lands on both. `paragraphLinks` with an `href` starting `https` opens in a new tab; internal `href`s
+must point at a built route (`check-links` fails the build otherwise).
 
 Why typed blocks rather than MDX: no new dependency and no second build step in a repo whose build is
 already the release gate; strict TS stays meaningful; and — the real reason — **`FAQPage` and the
@@ -85,10 +94,37 @@ next to `site.ts` and `seo.ts`, and the hub route reads it at build time like ev
    is what makes the page citable rather than merely correct.
 5. A `faq` block, 3–5 questions.
 6. Author byline, `datePublished`, `dateModified`.
-7. 2–3 in-copy links to services and 1–2 to areas, with descriptive Hebrew anchors.
+7. 2–3 in-copy links to services and to the job pages that fit, with descriptive Hebrew anchors.
+   (The `/service-areas/` hub may be linked; there are no city pages to link yet.)
 8. A `cta` block.
+9. **Sources**, when the article states a rule — see below.
 
 900-word floor. Depth is the point; a 900-word article that repeats the service page cannibalises it.
+**One URL owns each query** — check the ownership table in `docs/keyword-map.md` before choosing the
+question, and never write a guide on a query `/pricing/`, a pillar or a job page already owns.
+
+**No price figures** — the owner decided on 2026-10-22 that the site publishes none. A cost question
+is answered with what drives the cost.
+
+### Legal and regulatory statements
+
+A guide that answers a permit, noise, shared-building or Home Front Command question follows the
+legal-content policy (`docs/content-standards.md` §6): each rule **with its conditions**, **who
+decides** (הוועדה המקומית, פיקוד העורף, האסיפה הכללית), the official text linked in `sources` (Nevo or
+the Knesset legislation database, oref.org.il, gov.il, a municipal page), and the line "מידע כללי ולא
+ייעוץ משפטי, נכון ל-dd/mm/yyyy". `components/SourcesList.tsx` renders the list and that line; the
+guide route does **not** render `Article.sources` yet — wire `<SourcesList sources={a.sources}
+asOf={formatDateIL(a.dateModified)} />` after the FAQ in `app/guides/[slug]/page.tsx` with the first
+guide that cites one. A time-limited rule (a temporary order) also gets a watch row in
+`docs/business-facts.md`.
+
+### Frozen sentences
+
+Six of the eight sentences quoted by the owner-approved announcement-bar lines live in guides
+(`sawing-vs-demolition`, `engineer-approval`, `opening-and-stability`), two of them as titles. Never
+edit, split or move them; add new blocks beside them, and run
+`node scripts/live/check-live-register.mjs` after any guide edit. The full list is in the
+`hebrew-copywriter` agent and `/qa-build-gate` §7b.
 
 ## Schema
 
@@ -97,31 +133,39 @@ next to `site.ts` and `seo.ts`, and the hub route reads it at build time like ev
 Plus `BreadcrumbList` (`בית › מדריכים › {title}` — `breadcrumbJsonLd()` prepends בית itself) and
 `FAQPage` derived from the `faq` blocks. See `docs/schema-graph.md` §6.
 
-**`lib/seo.ts` has no `Article` builder yet** — add `articleJsonLd()` beside `webPageJsonLd()`,
-reuse its `{ author: true }` pattern, and emit `personJsonLd()` on the same page so `#owner` resolves
-without a cross-page lookup, exactly as `app/services/[slug]/page.tsx` does.
+`articleJsonLd(article, path)` in `lib/seo.ts` builds the node; the route also emits
+`personJsonLd()` on the same page so `#owner` resolves without a cross-page lookup, exactly as
+`app/services/[slug]/page.tsx` does.
 
 **The author is a real named person, and one exists:** אור שוורץ, בעלים — `owner` and
 `ownerJobTitle` in `lib/site.ts`, the `Person` node `#owner` from `personJsonLd()`, and the visible
-byline in `components/Byline.tsx` (`<Byline updated={…} />`, already on the service pages; the
-visible surface and the markup must name the same person). Attribute articles to him. Any
-biographical fact beyond what `owner` holds is 🔶 unconfirmed. **Never invent a second byline** —
+byline in `components/Byline.tsx` (the visible surface and the markup must name the same person).
+Any biographical fact beyond what `owner` holds is 🔶 unconfirmed. **Never invent a second byline** —
 this repo shipped three fabricated customers once, removed 2026-08-17 (backlog §7.1); don't add a
 fictional person.
 
+**A page carries his name only after he has read and approved it** (owner policy 2026-10-24, logged in
+the byline sign-off log in `docs/business-facts.md` §A). The guide route shows the byline
+unconditionally today, so a new guide he has not approved waits — or the route gets the same
+`showAuthor` switch the job pages use (`<Byline showAuthor={…} />`, `author` and `personJsonLd()`
+behind the same condition). The 4 existing guides are covered only if the log records his review.
+
 ## Topic selection
 
-Start from `docs/keyword-map.md` §2 Tier 3 — the questions people actually type. High-value openers:
+Start from `docs/keyword-map.md` — the Tier-3 questions people actually type and the ownership table.
+Published (2026-09-06): ניסור בטון או הריסה · מתי צריך אישור קונסטרוקטור · האם פתיחת פתח פוגעת
+ביציבות המבנה (it also owns "איך יודעים אם קיר תומך (נושא)?" since 2026-10-24) · קידוח יבש או רטוב.
+Next in the approved plan, each owning its own queries:
 
-- כמה עולה ניסור בטון למ״ר? (a real breakdown by thickness and reinforcement, not a range restatement)
-- ניסור בטון או הריסה — מה מתאים לפתח שלי? (עלות, זמן, רעש, סיכון מבני)
-- האם פתיחת פתח בקיר פוגעת ביציבות המבנה?
-- מתי צריך אישור קונסטרוקטור לפתיחת פתח?
+- פתיחת חלון או דלת בקיר חיצוני — צריך היתר? (exterior-wall permit queries; `engineer-approval` keeps
+  the engineer queries and its title)
+- עד איזו שעה מותר לקדוח ולנסר בטון? (only after reading the noise by-laws of the demand cities)
+- האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף (only after the owner answers the ממ״ד question)
 - מה ההבדל בין ניסור דיסק לניסור בכבל יהלום — ובאיזה עובי עוברים ביניהם?
-- קידוח יבש או רטוב — מה ההבדל ומה צריך להכין?
 
-Each should answer the question **better than the service page does**, then link to the service page
-for the commercial action.
+Not a guide: "כמה עולה ניסור בטון" — `/pricing/` owns it, and it carries no figures by owner
+decision. Each guide should answer its question **better than the service page does**, then link to
+the service page and the matching job pages for the commercial action.
 
 ## Steps
 
@@ -131,10 +175,12 @@ for the commercial action.
 4. Register the slug so `generateStaticParams` picks it up, and add the article URLs to
    `app/sitemap.ts` beside `staticRoutes` + `services` (`encodeURI` for a Hebrew slug); date each
    in `routeUpdated`.
-5. Wire `Article` (new builder) + `BreadcrumbList` + `FAQPage`, plus `personJsonLd()` and `<Byline>`.
-6. Add links from the related service pages back to the article.
+5. `Article` + `BreadcrumbList` + `FAQPage`, plus `personJsonLd()` and `<Byline>`, are wired by the
+   route already — check they emit.
+6. Related service pages link back automatically (`relatedServices`); jobs that list the guide in
+   `relatedGuides` show on it as "עבודות קשורות". Add the URL to `public/llms.txt` by hand.
 7. `npm run lint && npm run typecheck && npm run format:check && npm run build`; verify the route and
-   the sitemap entry.
+   the sitemap entry, and that the frozen sentences still pass (`/qa-build-gate` §7b).
 
 ## Checklist
 
@@ -142,7 +188,9 @@ for the commercial action.
 - [ ] `answer` block in the first 60 words, complete in the first sentence.
 - [ ] Question-form `<h2>`s; one `<h1>`.
 - [ ] At least one table or comparison worth citing.
-- [ ] Author is `#owner` (`personJsonLd()` + visible `<Byline>`); real dates, also in `routeUpdated`.
+- [ ] Author is `#owner` (`personJsonLd()` + visible `<Byline>`) only with his logged approval; real
+      dates.
+- [ ] No price figure; every legal statement with its conditions, its decider and an official source.
 - [ ] `Article` + `BreadcrumbList` + `FAQPage` emitted, FAQ derived from the blocks.
 - [ ] 3+ contextual internal links with descriptive anchors; inbound links added from related pages.
 - [ ] Present in `out/` and `out/sitemap.xml`.

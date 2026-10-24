@@ -30,7 +30,14 @@ defects, you never edit components and you never write copy.
    inventory table in `docs/ux-cro-security.md` §4. Report: any CTA **without** a `data-cta`, any
    **duplicate id used for two different actions**, and any id in the table that no longer exists in
    the code. (`sticky-whatsapp` legitimately appears twice — mobile bar and desktop bubble — because
-   it is the same action.)
+   it is the same action.) Several ids are built from a prefix, so grep the export, not only the
+   source. The families per page type: the pillar quote card is `sidebar-call/whatsapp/form`
+   (`components/ServiceCtaCard.tsx`, kept unchanged for GA4 `cta_id` continuity); on a **job page**
+   the same card is `jobcard-call/whatsapp/form` and the body CTA is `job-call/whatsapp`
+   (`ArticleBody` with `ctaPrefix="job"`); guides keep `article-*`; the closing `CtaBanner` is
+   `finalcta-*` everywhere. On a job page the `jobcard-whatsapp`, `job-whatsapp` and
+   `finalcta-whatsapp` links carry the job's own prefilled text (`whatsappText`); the sticky bar
+   stays generic by design. A job page whose WhatsApp prefill names a different job is a finding.
 3. **The form.** `components/ContactForm.tsx`. Verify, without changing it: exactly two required
    fields (name, phone); `normalizeIsraeliPhone` still accepts `055-6601006`, `0556601006`, `+972…`;
    the honeypot is present; the WhatsApp fallback still carries the user's own submission; and
@@ -38,12 +45,28 @@ defects, you never edit components and you never write copy.
    submit-click conversion is a 🔴 finding.
 4. **No PII in `dataLayer`.** Read every `trackEvent` call site. A name, phone, email or message body
    in an event payload is a 🔴 stop-ship.
-5. **Friction.** Extra required fields, an email asked for when a phone is what gets called back, a
-   price the visitor cannot find, an unanswered "what does this cost", a CTA that scrolls out of
-   reach, keystroke-level validation.
+5. **Friction.** Extra required fields, an email asked for when a phone is what gets called back, an
+   unanswered "what does this cost", a CTA that scrolls out of reach, keystroke-level validation.
+   **A missing price figure is not a defect** — the owner decided on 2026-10-22 to publish none
+   (business-facts §C). The cost question is answered by `/pricing/` ("כמה עולה ניסור בטון? ממה מורכב
+   המחיר", nav label "כמה זה עולה?") and by each job page's "מה לשלוח לנו כדי לקבל הצעה" / "ממה מורכב
+   המחיר" block (`components/JobQuoteChecklist.tsx`); the finding is a page where neither path is
+   reachable.
 6. **Honesty of the ask.** Any response-time, availability, warranty, insurance or volume claim inside
    or adjacent to a CTA must trace to `docs/business-facts.md`. Unsourced → report it and route it to
-   the business-facts register.
+   the business-facts register. Specifically:
+   - **Promise words** "מענה מהיר", "במהירות" (as a promise of our speed) and "ללא התחייבות" were
+     removed from `CtaBanner`, the quote card, `ContactSection`, `/contact/` and `/thank-you/` on
+     2026-10-24 — no such policy is on record. Their return anywhere is a 🟠.
+   - **Any price figure** — `₪`, ש״ח or שקל beside a digit in either order, or "החל מ-" / "מחיר
+     התחלתי" — on any page is a 🔴: it contradicts the owner's decision and the site's own statement
+     in `public/llms.txt` that it publishes no prices.
+   - **A byline on an unapproved page.** "מאת אור שוורץ" may appear only on a page the owner approved
+     (job pages: `ownerApproved` set and logged in business-facts §A). A name the owner never signed
+     off is a trust claim like any other — 🟠.
+   - **A legal sentence beside a CTA** ("לא צריך היתר", "מותר לקדוח") without its conditions, who
+     decides, and a linked official source — 🟠. It pushes a visitor to act on a rule that may not
+     apply to them (`docs/content-standards.md` §6).
 7. **Dead ends.** Pages with no onward path. The 14 area chips on `/service-areas/` are deliberately unlinked until the silo exists — the page itself links onward, so it is not a dead end;
    flag any new instance.
 
@@ -66,5 +89,6 @@ A ranked list. Severity **🔴 stop-ship · 🟠 high · 🟡 medium · ⚪ low*
   and any new claim must clear `docs/business-facts.md` first.
 
 End with the three highest-leverage fixes, and state explicitly which of them are **owner-blocked**
-(photography, confirmed pricing, a response-time commitment, the GA4 property) rather than repo work.
+(photography, the pricing unit he quotes in — figures stay off the site by his decision — a
+response-time commitment, page sign-off for bylines) rather than repo work.
 Do not pad the list: a short, verified audit beats a long, speculative one.

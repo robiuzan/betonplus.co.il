@@ -2,7 +2,7 @@ import Link from "next/link";
 import CompareTable from "@/components/CompareTable";
 import Icon from "@/components/Icon";
 import { Button } from "@/components/ui";
-import { site, telHref, whatsappHref } from "@/lib/site";
+import { site, telHref, whatsappHref as defaultWhatsappHref } from "@/lib/site";
 import type { Block } from "@/lib/articles/types";
 
 /**
@@ -12,8 +12,19 @@ import type { Block } from "@/lib/articles/types";
  *
  * `faq` blocks are deliberately skipped here: the page renders them through `<Faq>` after
  * the body so the visible FAQ and the `FAQPage` markup come from the same block.
+ *
+ * Job pages reuse it with their own `ctaPrefix` (`job-call` / `job-whatsapp`, distinct from the
+ * sidebar card) and a prefilled `whatsappHref`; guides keep the `article-*` ids.
  */
-export default function ArticleBody({ blocks }: { blocks: Block[] }) {
+export default function ArticleBody({
+  blocks,
+  ctaPrefix = "article",
+  whatsappHref = defaultWhatsappHref,
+}: {
+  blocks: Block[];
+  ctaPrefix?: string;
+  whatsappHref?: string;
+}) {
   return (
     <div className="max-w-3xl">
       {blocks.map((b, i) => {
@@ -49,6 +60,17 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
                 {b.parts.map((p, j) =>
                   typeof p === "string" ? (
                     p
+                  ) : !p.href.startsWith("/") ? (
+                    // An official source cited inline (law text, oref.org.il) — leaves the site.
+                    <a
+                      key={`${key}-${j}`}
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-steel underline hover:text-brand"
+                    >
+                      {p.text}
+                    </a>
                   ) : (
                     <Link
                       key={`${key}-${j}`}
@@ -118,11 +140,11 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
               <div key={key} className="mt-10 rounded-2xl border border-line bg-mist p-6">
                 <p className="font-heading text-lg font-bold text-brand">{b.text}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <Button href={telHref} data-cta="article-call" variant="cta">
+                  <Button href={telHref} data-cta={`${ctaPrefix}-call`} variant="cta">
                     <Icon name="phone" className="h-5 w-5" />
                     התקשרו <span className="ltr">{site.phoneDisplay}</span>
                   </Button>
-                  <Button href={whatsappHref} data-cta="article-whatsapp" variant="whatsapp">
+                  <Button href={whatsappHref} data-cta={`${ctaPrefix}-whatsapp`} variant="whatsapp">
                     <Icon name="whatsapp" className="h-5 w-5" />
                     שלחו וואטסאפ
                   </Button>
@@ -131,6 +153,11 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
             );
           case "faq":
             return null;
+          default: {
+            // A new block kind must get a renderer here — this fails to compile until it does.
+            const unhandled: never = b;
+            return unhandled;
+          }
         }
       })}
     </div>

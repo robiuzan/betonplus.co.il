@@ -17,7 +17,13 @@
 - **Phone (click-to-call):** `055-6601006` · WhatsApp same number · `info@betonplus.co.il`.
 - **Hours:** ראשון–חמישי 07:00–18:00, שישי 07:00–13:00.
 - **Service area:** גוש דן והמרכז. 5 services, 14 named areas (typed `ServiceArea[]` with Hebrew
-  slugs reserved for the silo) — **no location pages exist yet**.
+  slugs reserved for the silo) — **no location pages exist yet**. Under the 5 pillars sits a **job
+  layer** (`/services/<pillar>/<job>/`) — 4 job pages built 2026-10-24 on branch
+  `seo-job-pages-wave-1`, not deployed (roadmap Sprint 9).
+- **Also does (owner, 2026-10-22):** quiet hydraulic demolition, elevator shafts in existing
+  buildings, the opening for a **new** ממ״ד, concrete core samples, anchor drilling. **Does not do**
+  asphalt or floor-joint sawing. Work in **existing** ממ״ד walls is unconfirmed — never imply it
+  ([docs/business-facts.md](docs/business-facts.md) §A, §H).
 - **Audience:** renovation contractors, builders, engineers and project managers first; homeowners and
   ועדי בתים second. That order shapes the copy — B2B buyers want tolerances, access and scheduling.
 - **Core promise:** precise diamond cutting — open the opening without harming the structure, with
@@ -25,12 +31,20 @@
 - **Conversion goals, in order:** (1) phone call, (2) WhatsApp, (3) lead form. Every page keeps a
   call/WhatsApp action within reach; `FloatingCTA` is sticky on mobile.
 
-> ⚠️ Several claims on this site are **not substantiated**. Pricing (`₪150 למ״ר`, `₪190 למ׳`), the
-> `+1,000 פרויקטים` counter and the ביטוח צד ג׳ claim are all marked `// 🔶 confirm`. See
-> [docs/business-facts.md](docs/business-facts.md). The three **fabricated testimonials** that used to
-> ship on `/reviews/` and the homepage were **removed 2026-08-17** along with the route
-> (`public/_redirects` 301s the old URL). **Never present an unconfirmed value as fact, and never
-> write a fake review — reviews return only as real, attributed quotes.**
+> ⚠️ **No price figures — owner decision 2026-10-22.** The two unconfirmed prices (`₪150 למ״ר`,
+> `₪190 למ׳`) were removed 2026-10-24 together with `services[].priceFrom` and the
+> `priceOf`/`priceLabel`/`priceAmount` helpers; `/pricing/` now explains what drives the price. **Never
+> re-add a figure** — in copy, titles, descriptions, FAQs, schema or `llms.txt` — without a new owner
+> decision recorded first in [docs/business-facts.md](docs/business-facts.md) §C.
+>
+> ⚠️ Several claims on this site are **not substantiated**: the `+1,000 פרויקטים` counter, the
+> ביטוח צד ג׳ claim and `משנת 2005` are marked `// 🔶 confirm`. See
+> [docs/business-facts.md](docs/business-facts.md) (open owner questions: §K). The three
+> **fabricated testimonials** that used to ship on `/reviews/` and the homepage were **removed
+> 2026-08-17** along with the route (`public/_redirects` 301s the old URL). **Never present an
+> unconfirmed value as fact, and never write a fake review — reviews return only as real, attributed
+> quotes.** "מענה מהיר" and "ללא התחייבות" were removed 2026-10-24 for the same reason — no policy is
+> on record.
 
 ---
 
@@ -103,10 +117,12 @@ app/
                           #   <html lang="he-IL" dir="rtl">
   page.tsx                # homepage (+ WebSite node)
   not-found.tsx           # Hebrew 404 — Next's default shipped English inside dir="rtl"
-  sitemap.ts robots.ts    # derived from staticRoutes + services; explicit AI-crawler allow list
+  sitemap.ts robots.ts    # derived from staticRoutes + services + articles + jobs; explicit AI-crawler allow list
   opengraph-image.tsx     # build-time 1200x630 share card (extensionless — typed via public/_headers)
-  services/page.tsx       # services index (CollectionPage)
-  services/[slug]/        # 5 pages — Service + WebPage(author, dateModified) + Person + BreadcrumbList + FAQPage
+  services/page.tsx       # services index (CollectionPage) — lists the jobs under each pillar
+  services/[slug]/        # 5 pillars — Service + WebPage(author, dateModified) + Person + BreadcrumbList + FAQPage
+  services/[slug]/[job]/  # job pages — Service + WebPage(dateModified; author only once ownerApproved)
+                          #   + Person (same) + BreadcrumbList (4 items) + FAQPage; dynamicParams=false
   pricing/ service-areas/ about/ faq/ contact/ privacy/ accessibility/
   guides/ guides/[slug]/  # knowledge hub (CollectionPage) + articles — Article + Person + BreadcrumbList + FAQPage
   thank-you/              # noindex conversion target — form navigates here; not in sitemap
@@ -115,33 +131,45 @@ components/
   Header Footer FloatingCTA PageHero CtaBanner ContactSection ContactForm
   Hero TrustBar ServicesGrid WhyUs ProcessSteps Faq ServiceAreasSection
   CompareTable Hours Byline ArticleBody   # citable tables · LTR-isolated hours · author + dates · typed-block renderer
+  ServiceCtaCard          # the quote card — pillars keep sidebar-* ids, job pages pass jobcard-*
+  JobQuoteChecklist       # job pages: "מה לשלוח לנו כדי לקבל הצעה" + "ממה מורכב המחיר" (no figures)
+  SourcesList             # "מקורות" + "מידע כללי ולא ייעוץ משפטי, נכון ל-…" — after the FAQ
   Icon JsonLd
   live/Live.tsx           # the live surfaces' server components (§14)
 lib/
   site.ts        # ⭐ manifest facade + ALL Hebrew content: services[5] + serviceDepth, faqs/faqGroups,
-                 #   staticRoutes[9], serviceAreas[14] (typed) + serviceAreaGroups, navItems, trustStats,
-                 #   processSteps, differentiators, owner, routeUpdated, price helpers
-  seo.ts         # ⭐ pageMetadata() + JSON-LD builders over @ishub/site-kit/seo (incl. articleJsonLd)
-  articles/      # the knowledge hub: types.ts (Block/Article), index.ts (registry + helpers), one file per article
+                 #   staticRoutes[10], serviceAreas[14] (typed) + serviceAreaGroups, navItems, trustStats,
+                 #   processSteps, differentiators, owner, routeUpdated, pricingBasis (no prices)
+  seo.ts         # ⭐ pageMetadata() + JSON-LD builders over @ishub/site-kit/seo (incl. articleJsonLd,
+                 #   jobServiceJsonLd)
+  articles/      # the knowledge hub: types.ts (Block/Article/Source), index.ts (registry + helpers), one file per article
+  jobs/          # the job layer: types.ts (Job), index.ts (registry + build-time validation), one file per job
   live/          # fleet live-kit copies — byte-locked, never edit (§14)
 content/live/    # ⭐ the live registers: _campaigns.mjs, _updates.mjs (+ the synced calendar) (§14)
 live.config.mjs  # the live surfaces' calm / no-card pages and this site's ⛔ claim stems (§14)
 scripts/
   check-titles.mjs  # postbuild gate: brand exactly once per <title>, no unexpected duplicates
+  check-links.mjs   # postbuild gate: no internal href in out/ may point at a page that was not built
+  check-depth.mjs   # `npm run check:depth` after a build: job pages ≥600 unique-to-page words
   live/             # the live-kit gates (prebuild + postbuild) and the weekly reminder (§14)
 public/
-  _headers _redirects llms.txt brand/   # edge headers · /reviews/ 301 · AI pointer file · logos
+  _headers _redirects llms.txt brand/   # edge headers · 301s (/reviews/ + 6 old WordPress URLs) · AI pointer file · logos
 site.config.json # SiteManifest — SYNCED FROM THE ROSTER (ops/sync-manifest.ps1), do not edit here
 docs/            # the acceptance bars every agent cites (+ manifest-assumptions.md, written by the sync)
 ```
 
 Place by responsibility: reusable primitive → `components/ui.tsx`; page section → its own component in
 `components/`; business fact or copy → `lib/site.ts`; an article → `lib/articles/<name>.ts` registered in
-`lib/articles/index.ts` (the `/new-article` skill).
+`lib/articles/index.ts` (the `/new-article` skill); a job page → `lib/jobs/<name>.ts` registered in
+`lib/jobs/index.ts`, which fails the build on an unknown pillar, a non-ASCII slug, a misplaced answer
+or FAQ block, an unknown related job or guide, or an in-copy link to an unbuilt page. Its required
+blocks and the 600-word floor: [docs/content-standards.md](docs/content-standards.md) §1–§3.
 
 **Dynamic segments are ASCII.** Next 16.2.9's static export `btoa`-encodes each dynamic param value
 (Latin-1 only) and aborts the build on a Hebrew slug (`InvalidCharacterError`, hit 2026-09-06). Hebrew
-lives in the `<h1>`, breadcrumbs and copy; URLs stay Latin — for the guides and for the future city silo.
+lives in the `<h1>`, breadcrumbs and copy; URLs stay Latin — for the guides, the job pages and the
+future city silo. A dynamic route with zero static params also fails the export, so a new dynamic
+route ships together with its first page.
 
 ---
 
@@ -163,7 +191,9 @@ app/**/page.tsx  →  components/**
 ```
 
 Rule of thumb: **identity and NAP go up the chain to the roster; wording goes in `lib/site.ts`;
-layout goes in components.** Copy never gets typed directly into JSX.
+layout goes in components.** Copy never gets typed directly into JSX. Guides and job pages keep their
+copy in their own data files (`lib/articles/`, `lib/jobs/`); business facts still come from
+`lib/site.ts`.
 
 ---
 
@@ -213,14 +243,20 @@ See the `rtl-hebrew` skill for the full rule set.
 - **Titles:** the root `template` in `app/layout.tsx` appends `| בטון פלוס`. A page's own `title` must
   therefore **never append the brand again**. Service pages pass `absoluteTitle: true` with a
   `metaTitle` that already carries the brand — that is deliberate, and the two mechanisms must not be
-  combined. Zero doubled-brand titles exist in the export (the historical `/about/` case was fixed
+  combined. **Job pages** do the opposite: their `metaTitle` is the **bare** searched phrase
+  (`קידוח בטון למזגן`) and the template adds the brand — never `absoluteTitle`, never the brand in
+  the data. Zero doubled-brand titles exist in the export (the historical `/about/` case was fixed
   2026-08-17 — its subject is now the bare `אודות`). See the `seo-metadata` skill.
+- **Bylines:** a page shows "מאת אור שוורץ" (and `author`/`Person` in its schema) only after the
+  owner has approved that page, logged in [docs/business-facts.md](docs/business-facts.md) §J. Job
+  pages switch it with `ownerApproved`; until then they ship with dates only.
 - **Canonicals:** self-referencing, trailing slash, emitted by `pageMetadata()` in `lib/seo.ts`. Every
   content route has one; only `/404/` and `/_not-found/` do not, which is correct.
 - **JSON-LD** is built with `@ishub/site-kit/seo` via `lib/seo.ts` — `localBusinessJsonLd`,
   `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd`. Target graph:
   [docs/schema-graph.md](docs/schema-graph.md). `Review`/`AggregateRating` ship **only** when sourced —
-  currently absent from the graph, which is correct while the visible testimonials are fake.
+  currently absent from the graph, which is correct: no sourced review exists. No `Offer` /
+  `OfferCatalog` while no prices are published.
 - **Images:** the site ships almost none — `public/brand/` plus the CSS gradient hero. There is no
   photography of real work, which is the largest trust gap on the site. `images.unoptimized` is on, so
   any content imagery added needs a real `srcset` strategy (see `/performance-web-vitals`). Every
@@ -240,9 +276,19 @@ npm run lint && npm run typecheck && npm run format:check && npm run build
 All four must pass before any deploy. `npm run build` also runs the live-kit gates (§14) in
 `prebuild` and `postbuild`; they fail on unapproved live wording, so a draft can only be previewed with
 `LIVE_DRAFT=1 npm run build` — and a draft `out/` must never be deployed or left as the next
-`out.prev/`. The `qa-build-gate` skill adds the output assertions on `out/`
-(route count, unique titles, one H1, canonicals, JSON-LD presence, sitemap parity, no fabricated
-reviews, no oversized chunks).
+`out.prev/`. `postbuild` = `check-titles` → **`check-links`** (any internal link in `out/` to a page
+that was not built fails the build) → `check-live-out`.
+
+Then, after the build and before any deploy that adds or edits a job page:
+
+```
+npm run check:depth
+```
+
+It fails when a job page carries fewer than 600 unique-to-page words on `out/`
+([docs/content-standards.md](docs/content-standards.md) §1). The `qa-build-gate` skill adds the output
+assertions on `out/` (route count, unique titles, one H1, canonicals, JSON-LD presence, sitemap
+parity, no fabricated reviews, no price figures, no oversized chunks).
 
 ---
 
@@ -276,6 +322,7 @@ was deleted 2026-08-17; the old origin returns 404).
 | Lint             | `npm run lint`                                                                   |
 | Type-check       | `npm run typecheck`                                                              |
 | Format / check   | `npm run format` · `npm run format:check`                                        |
+| Job-page depth   | `npm run check:depth` (after a build)                                            |
 | Sync manifest    | `ops/sync-manifest.ps1 -Domain betonplus.co.il -DryRun` / `-Confirm` (fleet hub) |
 
 ---
@@ -283,8 +330,10 @@ was deleted 2026-08-17; the old origin returns 404).
 ## 12. Scope guardrails
 
 - Implement real UI, sections, or content only when asked. Don't opportunistically redesign.
-- Don't build the location silo until the 5 service pages clear the depth bar in
-  [docs/content-standards.md](docs/content-standards.md).
+- Don't build the location silo before its gates — a verified GBP, one real local job and ≥3
+  city-specific procedures per city (roadmap Sprint 9, wave 3). Never a service × city grid.
+- Don't link a page that does not exist yet, and don't write a job page for a job the owner has not
+  confirmed ([docs/business-facts.md](docs/business-facts.md) §H).
 - Don't add dependencies without a reason that survives "can the platform already do this?"
 - Don't put PII in `dataLayer`.
 - Cloudflare zone settings (AI crawler policy, Scrape Shield, cache rules) are **the owner's to
@@ -298,17 +347,27 @@ was deleted 2026-08-17; the old origin returns 404).
 enforces it. Start there rather than guessing.
 
 **Registers** (what is true now): [business-facts.md](docs/business-facts.md) ·
-[optimization-backlog.md](docs/optimization-backlog.md) · the live registers in `content/live/`
+[optimization-backlog.md](docs/optimization-backlog.md) · [competitors.md](docs/competitors.md)
+(dated competitor register, query watchlist, AI probe set) · the live registers in `content/live/`
 (§14).
 
+**Plans** (what ships when): [implementation-roadmap.md](docs/implementation-roadmap.md) (Sprint 9 =
+job pages and content growth) · [content-calendar.md](docs/content-calendar.md) (page-by-page order
+and gates).
+
 **Standards** (what good means): [content-standards.md](docs/content-standards.md) ·
-[keyword-map.md](docs/keyword-map.md) · [schema-graph.md](docs/schema-graph.md) ·
+[keyword-map.md](docs/keyword-map.md) (§8 = the query-ownership table) ·
+[keyword-universe.md](docs/keyword-universe.md) (research appendix — owns no query) ·
+[schema-graph.md](docs/schema-graph.md) ·
 [seo-geo-aeo-strategy.md](docs/seo-geo-aeo-strategy.md) · [eeat-and-trust.md](docs/eeat-and-trust.md) ·
 [ux-cro-security.md](docs/ux-cro-security.md) ·
 [performance-guidelines.md](docs/performance-guidelines.md) ·
 [accessibility-and-i18n.md](docs/accessibility-and-i18n.md) ·
 [mobile-ux-and-personalization.md](docs/mobile-ux-and-personalization.md) ·
 [data-tracking-infrastructure.md](docs/data-tracking-infrastructure.md).
+
+`SEO-ROADMAP.md` at the repo root is **superseded (2026-10-24)** — it describes the deleted
+WordPress snapshot workflow and is kept for history only.
 
 ---
 

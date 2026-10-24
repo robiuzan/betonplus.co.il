@@ -6,13 +6,14 @@
     "dev": "next dev",
     "prebuild": "node scripts/live/check-live-copy.mjs && node scripts/live/check-live-register.mjs && node scripts/live/check-live-schedule.mjs",
     "build": "next build",
-    "postbuild": "node scripts/check-titles.mjs && node scripts/live/check-live-out.mjs",
+    "postbuild": "node scripts/check-titles.mjs && node scripts/check-links.mjs && node scripts/live/check-live-out.mjs",
     "live:remind": "node scripts/live/check-reminders.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:depth": "node scripts/check-depth.mjs"
   },
   "dependencies": {
     "@ishub/site-kit": "file:vendor/ishub-site-kit-0.0.0.tgz",

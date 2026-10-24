@@ -17,21 +17,31 @@ import { owner, ownerJobTitle, formatDateIL } from "@/lib/site";
 export default function Byline({
   updated,
   published,
+  showAuthor = true,
 }: {
   updated?: string | null;
   published?: string | null;
+  /**
+   * False on a page the owner has not yet approved (job pages before sign-off): the dates still
+   * show, the name does not — and the page's schema then carries no `author` either.
+   */
+  showAuthor?: boolean;
 }) {
   const showUpdated = updated && updated !== published;
   return (
     <p className="mb-6 text-sm text-muted">
-      מאת{" "}
-      <Link href="/about/" className="font-semibold text-steel underline hover:text-brand">
-        {owner.name}
-      </Link>
-      , {ownerJobTitle}
+      {showAuthor && (
+        <>
+          מאת{" "}
+          <Link href="/about/" className="font-semibold text-steel underline hover:text-brand">
+            {owner.name}
+          </Link>
+          , {ownerJobTitle}
+        </>
+      )}
       {published && (
         <>
-          {" · "}פורסם:{" "}
+          {showAuthor && " · "}פורסם:{" "}
           <time className="ltr" dateTime={published}>
             {formatDateIL(published)}
           </time>

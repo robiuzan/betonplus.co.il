@@ -25,7 +25,6 @@ export interface Service {
   teaser: string; // one-liner for cards
   description: string; // the page hero lead
   audience: string;
-  priceFrom?: string;
   bullets: string[];
   process: string[];
   metaTitle: string; // ⚠️ already contains "| בטון פלוס" — the page uses absoluteTitle: true
@@ -49,7 +48,13 @@ export interface ServiceDepth {
 export const serviceDepth: Record<string, ServiceDepth> = { "wall-sawing": { … }, … };
 ```
 
-Also add the new slug to **`relatedServices`** (the adjacency map) on both sides of each edge.
+Also add the new slug to **`relatedServices`** (the adjacency map) on both sides of each edge, and a
+**`pricingBasis[slug]`** entry — one line on how the trade commonly prices this kind of work, in
+words (`/pricing/` shows "לפי היקף העבודה" when it is missing).
+
+**There is no price field.** `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were
+deleted 2026-10-24: the owner decided on 2026-10-22 that the site publishes no price figures
+(`docs/business-facts.md` §C). Don't add one back.
 
 `icon` must be one of the `IconName` union members (`saw`, `drill`, `layers`, `wire`, `demolition`, …)
 — `components/Icon.tsx` is keyed by it and TypeScript will surface a miss at compile time.
@@ -62,7 +67,7 @@ read correctly?** If yes, it isn't a service page, it's a template.
 What actually creates depth in this trade (and what competitors' pages usually lack):
 
 - **Substrate and thickness** — plain vs reinforced concrete, block, stone; what changes at 20 cm vs
-  40 cm; what dense rebar does to the time and the price.
+  40 cm; what dense rebar does to the time and to the price (in words — never a figure).
 - **Equipment choice and why** — the threshold where a disc saw stops being viable and a wire saw
   starts; when core drilling beats sawing.
 - **Wet vs dry** — what water the job needs, where it goes, and what the customer must prepare.
@@ -75,16 +80,18 @@ What actually creates depth in this trade (and what competitors' pages usually l
 
 ## Steps
 
-1. Add or edit the entry in `services` (`lib/site.ts`). Array order drives the grid, the pricing table,
-   the header dropdown and the footer column; related services come from `relatedServices`, not
-   array order.
+1. Add or edit the entry in `services` (`lib/site.ts`). Array order drives the grid, the `/pricing/`
+   cost-factors table, the header dropdown and the footer column; related services come from
+   `relatedServices`, not array order.
 2. Fill the depth fields above. **`answer` first**, then the substance.
 3. Add 3–5 service-specific `faqs`. These become a `FAQPage` on the route
-   (`/schema-structured-data`) — five more schema-eligible pages.
+   (`/schema-structured-data`).
 4. No template change needed — `app/services/[slug]/page.tsx` renders every block once
-   `serviceDepth[slug]` exists. Order: byline → answer block → intro → what's included/excluded →
-   method → site impact → structural note → process → price (interpolated via `priceLabel`, never
-   restated) → FAQ → related services → CTA.
+   `serviceDepth[slug]` exists. Order: byline → answer block → intro → "עבודות נפוצות" (only when the
+   pillar has job pages) → what's included/excluded → method → site impact → structural note →
+   process → audience → guides → "קשור לנושא" links → FAQ → related services → CTA. The sidebar is
+   `ServiceCtaCard` with
+   `ctaPrefix="sidebar"` — no price block.
 5. Add the slug to `relatedServices` on both sides of each edge (`/internal-linking` §1) and 2–3
    contextual in-copy `links`.
 6. Metadata per `docs/keyword-map.md` §3 — `metaTitle` carries the brand and the page passes
@@ -100,7 +107,7 @@ What actually creates depth in this trade (and what competitors' pages usually l
 `generateStaticParams` picks up the route · the header services dropdown · `ServicesGrid` on `/` and
 `/services/` · the footer service column · the `/pricing/` table row · the `ContactForm` service
 `<select>` · `app/sitemap.ts` (service URLs are derived from `services`). **Not** automatic:
-`serviceDepth`, `relatedServices` and `routeUpdated` — each needs its own entry.
+`serviceDepth`, `relatedServices`, `pricingBasis` and `routeUpdated` — each needs its own entry.
 
 ## Checklist
 
@@ -109,7 +116,7 @@ What actually creates depth in this trade (and what competitors' pages usually l
 - [ ] Opens with a 40–60 word answer block under a question-form `<h2>`.
 - [ ] `included` / `excluded` present — no shared bullets across services.
 - [ ] 3–5 service-specific FAQs, all rendered on the page.
-- [ ] Price interpolates from `priceFrom`; nothing retyped.
+- [ ] No price figure anywhere; a `pricingBasis[slug]` line in words.
 - [ ] Passes the service-name substitution test.
 - [ ] `Service` + `BreadcrumbList` + `FAQPage` emitted.
 - [ ] Present in `out/` and `out/sitemap.xml`.
@@ -118,9 +125,78 @@ What actually creates depth in this trade (and what competitors' pages usually l
 
 - `params` is a `Promise` in Next 16 — `const { slug } = await params` in both `generateMetadata` and
   the component. The existing route does this; don't regress it.
-- A new service means a new price row appears on `/pricing/` automatically — make sure `priceFrom` is
-  either a confirmed number or an honest "הצעת מחיר".
+- A new service means a new row appears on `/pricing/` automatically — give it a `pricingBasis` line
+  (how the trade commonly prices it, no "we" until the owner names his pricing unit, no figure).
 - Never invent thicknesses, durations, decibel figures, insurance terms or prices. Unverified →
-  `// 🔶 confirm` + a row in `docs/business-facts.md`.
+  `// 🔶 confirm` + a row in `docs/business-facts.md`. Prices are not 🔶 — they stay out.
 - Five services with genuine depth beat eight that paraphrase each other. `wall-sawing` and
-  `floor-ceiling-sawing` already overlap and need differentiating, not company.
+  `floor-ceiling-sawing` already overlap and need differentiating, not company. A **job** people
+  search for ("פתיחת דלת בקיר בטון") is usually a job page under an existing pillar, not a sixth
+  service — see below.
+
+## Job pages (sub-services)
+
+A job page is one real job under its pillar: `/services/<pillar>/<job>/` — four ship since
+2026-10-24 (`wall-sawing/door-opening`, `wall-sawing/window-opening`, `core-drilling/air-conditioner`,
+`demolition/wall-removal`). The demand behind them is Google autocomplete (he/IL) — research
+2026-10-22/24 with the WebSearch tool and Google autocomplete, not a Google.co.il SERP, so no
+volumes and no rankings are claimed. The page H1 is the searched phrase; the page **owns** that query
+in the `docs/keyword-map.md` ownership table.
+
+**The machinery** (all of it exists — a new job is data, not code):
+
+- `lib/jobs/types.ts` — the `Job` shape: `pillar`, `slug`, `title` (the H1 = the searched phrase),
+  `metaTitle` (**bare** — the layout template appends the brand; job pages do not use
+  `absoluteTitle`), `metaDescription`, `lead`, `cardTeaser`, `whatsappText`, `datePublished`,
+  `dateModified`, `ownerApproved?`, `blocks` (the guide block model), `quoteChecklist`,
+  `priceFactors`, `sources?`, `relatedJobs`, `relatedGuides`.
+- `lib/jobs/index.ts` — the `jobs[]` registry plus helpers (`jobPath`, `jobsForService`,
+  `jobsForGuide`, `jobFaq`, `jobWhatsappHref`). It **validates itself at build time** and throws on
+  an unknown pillar, a non-ASCII slug, a duplicate, an answer block that is not first or not unique,
+  not exactly one `faq` block, an unknown related job or guide, or an in-copy link to a page that is
+  not built.
+- `app/services/[slug]/[job]/page.tsx` — the route: `generateStaticParams()` from `jobs`,
+  `dynamicParams = false`, `Service` + `WebPage` + `BreadcrumbList` (4 items) + `FAQPage`, the
+  `jobcard-*` quote card, the `job-*` body CTA, the WhatsApp prefill, `JobQuoteChecklist`,
+  `SourcesList` after the FAQ, sibling cards, `CtaBanner`.
+
+**How to add one:**
+
+1. Confirm the job is one the owner does (below) and that no other URL owns its query.
+2. Create `lib/jobs/<slug>.ts` exporting a `Job`. ASCII kebab-case `slug`; `pillar` must be an
+   existing `services` slug. Real `datePublished`/`dateModified`. Leave `ownerApproved` unset.
+3. Write the blocks to the job page bar in `docs/content-standards.md` §3 (and the
+   `hebrew-copywriter` agent): one `answer` block first whose first sentence states the scope, one
+   decision `table`, the rules for this job with their conditions and who decides, the method for
+   _this_ job, included / not included, 4–6 FAQs in one `faq` block. `quoteChecklist` and
+   `priceFactors` job-specific and qualitative; `sources` official only (law, oref.org.il, gov.il,
+   municipal pages, maker manuals).
+4. Import it in `lib/jobs/index.ts` and add it to `jobs[]`. Set `relatedJobs` (2–3 `"pillar/slug"`
+   keys) and `relatedGuides` (1–3 guide slugs) — both must already exist, and add this job to the
+   siblings' `relatedJobs` too.
+5. Nothing else to wire: the pillar's "עבודות נפוצות" cards, the `/services/` hub list, the home
+   "עבודות נפוצות" row, the footer, the guides' "עבודות קשורות" and the sitemap all derive from
+   `jobs[]`. Add the URL to `public/llms.txt` by hand (it lists pages explicitly).
+6. `npm run lint && npm run typecheck && npm run format:check && npm run build` (the registry and
+   `check-links` run inside it), then **`npm run check:depth`** — ≥600 unique-to-page words — and the
+   swap test against each sibling job by reading.
+7. Ship it **unsigned** (dates, no byline) unless the owner has read and approved the page; then set
+   `ownerApproved` and log it in the byline sign-off log (`docs/business-facts.md` §A).
+
+**The route only exists with ≥1 job.** Next's static export fails on a dynamic route with zero
+paths, so never empty `jobs[]` while `app/services/[slug]/[job]/` exists — remove the route in the
+same commit, or keep one job.
+
+**When NOT to build a job page:**
+
+- **It fails the swap test.** If putting a sibling's noun in place of this one ("חלון" for "דלת")
+  leaves the page true, the job does not have enough of its own substance — fold it into the
+  sibling or the pillar instead.
+- **The owner has not confirmed the job.** Only owner-confirmed work gets a page. Not yet: anything
+  implying drilling or sawing an existing ממ״ד, a specific hydraulic tool, stitch drilling,
+  block-wall jobs, apartment merging, post-tensioned slab work, a pricing unit or the bit sizes
+  carried. Never: asphalt or floor-joint sawing (the business does not do them, owner 2026-10-22).
+- **Another URL already owns the query** in the keyword-map ownership table — improve that page.
+- **It would only exist for a city name** — that is the doorway pattern (`/new-city`).
+- **It needs a fact nobody has sourced** — a figure, a duration, a legal rule without its official
+  text. Wait for the source or the owner's answer.

@@ -5,22 +5,25 @@ description: Build the link mesh on betonplus — the relatedServices adjacency 
 
 # Internal linking
 
-Fifteen content routes, a healthy skeleton, zero orphans, and — since Sprint 2 (2026-08-31) — a real
-first layer of connective tissue: every service one hop from every page, an adjacency map for
-related services, and links inside the copy. What remains is maintenance, and the silo.
+Twenty-three content routes, a healthy skeleton, zero orphans, and — since Sprint 2 (2026-08-31) — a
+real first layer of connective tissue: every service one hop from every page, an adjacency map for
+related services, and links inside the copy. Since 2026-10-24 a second layer hangs under the pillars:
+the **job pages** and their link mesh (§8). What remains is maintenance, and the silo.
 
 ## Current state (backlog §9)
 
-| Item                             | Detail                                                                                                               |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| ✅ Zero orphans                  | every emitted content route has an inbound internal link                                                             |
-| ✅ Breadcrumbs                   | render **and** emit `BreadcrumbList` from the same crumb data on every nested route (13 routes)                      |
-| ✅ Header + footer               | 8 nav items reach every static page; the footer also lists all 5 services                                            |
-| ✅ Header reaches every service  | services dropdown (desktop) + inline list under שירותים (mobile) — every service is one hop from every page          |
-| ✅ Related services by relevance | `relatedServices` adjacency map in `lib/site.ts`, read by `app/services/[slug]/page.tsx`                             |
-| ✅ Contextual in-copy links      | per-service "קשור לנושא" blocks (`serviceDepth[slug].links`); prose links on `/faq/`, `/service-areas/`, `/contact/` |
-| ⚠️ Service-area chips            | 14 chips, deliberately unlinked until the silo exists; the section carries an onward link to `/service-areas/`       |
-| ❌ Service ↔ location            | no silo exists yet                                                                                                   |
+| Item                             | Detail                                                                                                                |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ✅ Zero orphans                  | every emitted content route has an inbound internal link                                                              |
+| ✅ No dead links                 | `scripts/check-links.mjs` (postbuild) fails the build on any internal link to a page that is not in the export        |
+| ✅ Breadcrumbs                   | render **and** emit `BreadcrumbList` from the same crumb data on every nested route (22 routes; 4 items on job pages) |
+| ✅ Header + footer               | 8 nav items reach every static page; the footer lists all 5 services and every job page ("עבודות נפוצות")             |
+| ✅ Header reaches every service  | services dropdown (desktop) + inline list under שירותים (mobile) — every service is one hop from every page           |
+| ✅ Related services by relevance | `relatedServices` adjacency map in `lib/site.ts`, read by `app/services/[slug]/page.tsx`                              |
+| ✅ Contextual in-copy links      | per-service "קשור לנושא" blocks (`serviceDepth[slug].links`); prose links on `/faq/`, `/service-areas/`, `/contact/`  |
+| ✅ Job mesh                      | pillar ↔ job, job ↔ sibling jobs, job ↔ guides, `/services/` hub, home row, footer — all derived from `jobs[]` (§8)   |
+| ⚠️ Service-area chips            | 14 chips, deliberately unlinked until the silo exists; the section carries an onward link to `/service-areas/`        |
+| ❌ Service ↔ location            | no silo exists yet                                                                                                    |
 
 ## 1. Relevance-based related services — done
 
@@ -102,7 +105,38 @@ every new page — see `/schema-structured-data`.
 `/services/` and `/service-areas/` are the natural hubs. `/services/` is a grid; `/service-areas/` is a
 chip list. Give each a real intro that links contextually into its children — for `/services/`, help
 the reader choose between ניסור and קידוח; for `/service-areas/`, say something true about working
-across גוש דן.
+across גוש דן. Since 2026-10-24 `/services/` also lists each pillar's jobs under it ("עבודות נפוצות:").
+
+## 8. The job-page mesh
+
+Job pages (`/services/<pillar>/<job>/`, `lib/jobs/`) are deep pages, so their equity has to be
+carried in deliberately. Every edge below is derived from the `jobs[]` registry — adding a job wires
+all of them; none is hand-maintained:
+
+| Edge                    | Where                                                                                                                 |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| pillar → its jobs       | "עבודות נפוצות" cards on the pillar (`jobsForService`), in the static HTML; only pillars that have jobs               |
+| job → pillar            | the 4-item breadcrumb, the "חלק מהשירות" line under the byline, the "השירות המלא" sidebar card, and ≥1 in-copy anchor |
+| job ↔ sibling jobs      | "עבודות קשורות" cards from `relatedJobs` — set it on **both** jobs                                                    |
+| job → guides            | "מדריכים בנושא" in the sidebar, from `relatedGuides` (1–3)                                                            |
+| guide → jobs (reverse)  | "עבודות קשורות" on the guide, from `jobsForGuide` — appears automatically when a job lists the guide                  |
+| `/services/` hub → jobs | the job list under each pillar card                                                                                   |
+| home → jobs             | the "עבודות נפוצות" link row in `ServicesGrid`                                                                        |
+| footer → jobs           | the "עבודות נפוצות" column, every page                                                                                |
+| sitemap                 | `app/sitemap.ts`, `<lastmod>` from the job's own `dateModified`                                                       |
+
+Rules:
+
+- **Link only to pages that exist.** `lib/jobs/index.ts` fails the build if a job's in-copy link,
+  related job or related guide does not resolve, and `check-links` fails it for every other surface.
+  Plan links for a page that is not built yet in the brief — add them in the commit that ships it.
+- **One URL owns each query** (`docs/keyword-map.md`). A job page links **up** to its pillar with the
+  pillar's head term and the pillar links **down** with the job's searched phrase; never anchor a
+  link to a sibling with the phrase this page owns.
+- In-copy job links use `paragraphLinks` blocks with descriptive Hebrew anchors and the trailing
+  slash (`/services/core-drilling/air-conditioner/`), never "לחצו כאן".
+- Frozen sentences (CLAUDE.md §14) are never split by a link — add the link in a new sentence beside
+  them (the core-drilling FAQ's two frozen sentences get their job link **after** them).
 
 ## Zero-orphan check
 
@@ -126,7 +160,10 @@ which is correct. **Target: nothing else ever.**
 - [ ] Every depth entry carries 2–3 contextual in-copy links with descriptive anchors.
 - [ ] Header service links present in the static HTML of every route (grep `out/`).
 - [ ] Breadcrumbs render **and** emit `BreadcrumbList` from the same array.
-- [ ] The orphan check returns nothing beyond `/404/` and `/_not-found/`.
+- [ ] Every job page: linked from its pillar, the hub, the home row and the footer; links up to its
+      pillar, to 2–3 siblings and 1–3 guides; the guides link back.
+- [ ] `npm run build` passes — the job registry and `check-links` found no link to an unbuilt page.
+- [ ] The orphan check returns nothing beyond `/404/`, `/_not-found/` and `/thank-you/`.
 
 ## Gotchas
 

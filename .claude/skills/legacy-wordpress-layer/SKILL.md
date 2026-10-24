@@ -29,8 +29,9 @@ under `app/`:
 
 The matching ignore entries in `.prettierignore` and `eslint.config.mjs`, and the
 `npm run snapshot:*`/`enrich:*` allowances in `.claude/settings.json`, are gone too. `scripts/` now
-holds only `check-titles.mjs` (the `postbuild` doubled-brand title gate), which is linted and
-formatted like any other source. There is no `content/` directory.
+holds only build gates — `check-titles.mjs`, `check-links.mjs`, `check-depth.mjs` and the byte-locked
+`scripts/live/` kit — linted and formatted like any other source. The old snapshot's `content/`
+directory is gone; today's `content/live/` holds only the live-kit registers (CLAUDE.md §14).
 
 ## If the old content is ever needed
 

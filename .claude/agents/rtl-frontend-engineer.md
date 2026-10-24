@@ -21,12 +21,20 @@ on** — don't assume it) · Tailwind **v4** (CSS-first `@theme` in `app/globals
 actions and ISR. Response headers come from **`public/_headers`** (HSTS, X-Frame-Options, nosniff,
 Referrer-Policy, Permissions-Policy, a report-only CSP, the `Access-Control-Allow-Origin` detach, a
 one-year immutable cache on `/_next/static/*`, and the `image/png` type for `/opengraph-image`) and
-redirects from **`public/_redirects`** (`/reviews/` → `/` 301). Both ship with the export and are live
-at the Cloudflare edge; a change to either is live only after the next deploy.
+redirects from **`public/_redirects`** (`/reviews/` → `/` 301, plus exact 301s for six old WordPress
+URLs added 2026-10-24 — no wildcards, `/locations/*` is reserved for the city pages). Both ship with
+the export and are live at the Cloudflare edge; a change to either is live only after the next deploy.
 
 **Next 16:** `params` is a `Promise`. `const { slug } = await params` in both `generateMetadata` and
 the page component. Every route sets `export const dynamic = "force-static"`. Read
 `node_modules/next/dist/docs/` before touching routing, metadata or image APIs.
+
+**Dynamic routes:** `app/services/[slug]/page.tsx` (5 pillars), `app/guides/[slug]/page.tsx` (4
+guides) and the nested **job route `app/services/[slug]/[job]/page.tsx`** (2026-10-24) — its
+`generateStaticParams()` returns `{ slug, job }` pairs from `jobs` in `lib/jobs/index.ts`, with
+`dynamicParams = false` and `notFound()` on a miss. Next's static export **fails on a dynamic route
+with zero paths**, so that route only ever ships together with at least one registered job. Slugs are
+ASCII (Next 16.2.9 aborts the export on a Hebrew param).
 
 ## Folder map — place by responsibility
 
@@ -36,10 +44,17 @@ the page component. Every route sets `export const dynamic = "force-static"`. Re
   (`Hero`, `TrustBar`, `ServicesGrid`, `WhyUs`, `ProcessSteps`, `Faq`, `ServiceAreasSection`,
   `CtaBanner`, `ContactSection`, `ContactForm`, `CompareTable`), the small typed helpers `Hours`
   (hour ranges, each LTR-isolated) and `Byline` (author + `עודכן:` date, matching the page's
-  schema `author`/`dateModified`), plus `Icon` and `JsonLd`. There is **no** `Reviews` component and
-  no `reviews` export — the fabricated testimonials and the `/reviews/` route were removed
-  2026-08-17.
-- `lib/site.ts` — ⭐ business facts and all Hebrew copy. `lib/seo.ts` — metadata + JSON-LD builders.
+  schema `author`/`dateModified`; `showAuthor={false}` on a job page the owner has not approved),
+  plus `Icon` and `JsonLd`. The job-page set (2026-10-24): `ServiceCtaCard` (the sticky quote card,
+  shared by pillars and jobs through a `ctaPrefix`), `JobQuoteChecklist` ("מה לשלוח לנו כדי לקבל
+  הצעה" + "ממה מורכב המחיר" — the job's own `quoteChecklist`/`priceFactors`, no figures),
+  `SourcesList` ("מקורות" + the fixed "מידע כללי ולא ייעוץ משפטי, נכון ל-…" line, rendered after the
+  FAQ) and `ArticleBody` (the typed-block renderer, with `ctaPrefix` and `whatsappHref` props;
+  external links open in a new tab). There is **no** `Reviews` component and no `reviews` export —
+  the fabricated testimonials and the `/reviews/` route were removed 2026-08-17.
+- `lib/site.ts` — ⭐ business facts and all Hebrew copy. `lib/seo.ts` — metadata + JSON-LD builders
+  (incl. `jobServiceJsonLd`). `lib/articles/` — the guides (typed blocks). `lib/jobs/` — the job
+  pages (`types.ts`, one file per job, the `index.ts` registry that validates itself at build time).
 - `app/globals.css` — `@theme` tokens and the `@layer components` block (`.btn`, `.card`, `.section`,
   `.container-x`, `.ltr`). Repeated multi-utility patterns belong here, not copy-pasted across
   components.
@@ -47,7 +62,8 @@ the page component. Every route sets `export const dynamic = "force-static"`. Re
 Sprint 2 (commit `58d0749`, 2026-08-31) **deleted** the WordPress snapshot layer — `lib/content.ts`,
 `lib/wp.ts`, `lib/enrich/`, `content/site.json`, `app/enrich.css`, `SiteFrame`/`SiteAssets`/
 `ThemeScripts` and the `scripts/*.mjs` pipeline. Nothing of it remains and nothing should be
-rebuilt on it; the only script left is `scripts/check-titles.mjs` (the postbuild title guard).
+rebuilt on it. `scripts/` now holds the build gates only: `check-titles.mjs` and `check-links.mjs`
+(both `postbuild`), `check-depth.mjs` (`npm run check:depth`) and the byte-locked `scripts/live/` kit.
 
 ## Hard rules
 
@@ -57,14 +73,23 @@ rebuilt on it; the only script left is `scripts/check-titles.mjs` (the postbuild
 - **Single source of truth.** Import `site`, `services`, `serviceAreas` (typed `ServiceArea[]` with
   `slug`/`name`/`kind`/`prefixed`), `serviceAreaGroups`, `navItems`, `telHref`, `whatsappHref`,
   `hoursLines`, `owner` from `@/lib/site`. **Never hardcode the phone, email, service names, slugs
-  or hours.** Prices are derived, never retyped: `priceAmount(slug)` / `priceLabel(priceFrom)` — a
-  literal `₪150` in a component is the exact bug those helpers were written to kill.
+  or hours.** **No prices:** `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were
+  deleted 2026-10-24 (owner decision 2026-10-22 — the site publishes no figures). Never reintroduce
+  a price field, a `₪` literal or price-tile UI; `/pricing/` renders the qualitative `pricingBasis`
+  map. A prefilled WhatsApp link comes from `whatsappHrefFor(text)` (job pages: `jobWhatsappHref(j)`),
+  never a hand-built `wa.me` URL.
 - **Never hardcode a brand hex.** Use the `@theme` tokens via Tailwind classes (`bg-brand`, `text-cta`,
   `text-steel`, `bg-mist`, `border-line`, `text-ink`, `text-muted`).
 - **Copy belongs in `lib/site.ts`**, not in JSX.
 - **Never edit `site.config.json`** — it syncs from the roster.
-- **Never add a `data-cta`-less CTA.** Convention: `{location}-{action}`. Coverage is complete today
-  (24 unique ids); a new `tel:`/`wa.me`/`mailto:`/submit surface without one is a regression.
+- **Never add a `data-cta`-less CTA.** Convention: `{location}-{action}`. Coverage is complete today;
+  a new `tel:`/`wa.me`/`mailto:`/submit surface without one is a regression. The id **families** are
+  load-bearing for GA4 `cta_id` reports and GTM's `contact_click` rule (`-(call|whatsapp)$`): the
+  pillar quote card is `sidebar-call/whatsapp/form` (`<ServiceCtaCard ctaPrefix="sidebar">` — keep it,
+  history depends on it); the job quote card is `jobcard-*` and the job body CTA `job-call/whatsapp`
+  (`<ArticleBody ctaPrefix="job">`); guides keep `article-*`; `CtaBanner` is `finalcta-*` on every
+  page (pass `whatsappHref` for a job's prefill). The sticky bar stays generic. Never rename an
+  existing family.
 
 ## RTL discipline — mandatory
 

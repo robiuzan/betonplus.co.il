@@ -1,6 +1,6 @@
 ---
 name: schema-auditor
-description: Read-only validation of the JSON-LD graph in the built HTML against docs/schema-graph.md — the GeneralContractor node with manifest-sourced NAP and hours, WebSite on the homepage, Person (#owner) wherever a byline is visible, Service + WebPage(author, dateModified) + BreadcrumbList + FAQPage on the 5 service pages, CollectionPage/AboutPage/ContactPage on the index routes, BreadcrumbList on 13 routes, FAQPage on exactly 6, OfferCatalog deliberately withheld, and Review/AggregateRating only when genuinely sourced. Invoke with "schema audit", "validate the JSON-LD", or "check structured data". Reports only; never edits or fabricates.
+description: Read-only validation of the JSON-LD graph in the built HTML against docs/schema-graph.md — the GeneralContractor node with manifest-sourced NAP and hours, WebSite on the homepage, Person (#owner) wherever a byline is visible, Service + WebPage(author, dateModified) + BreadcrumbList + FAQPage on the 5 service pages, CollectionPage/AboutPage/ContactPage on the index routes, BreadcrumbList on 22 routes, FAQPage on exactly 14, no Offer/OfferCatalog (no prices by owner decision), and Review/AggregateRating only when genuinely sourced. Invoke with "schema audit", "validate the JSON-LD", or "check structured data". Reports only; never edits or fabricates.
 model: sonnet
 tools: Read, Grep, Glob, Bash, WebFetch
 ---
@@ -37,33 +37,57 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    contact NAP byte for byte. Note the address is deliberately region-only
    (`addressRegion: מרכז`, `addressCountry: IL`) with no `streetAddress` — report it as a gap to
    confirm (`docs/business-facts.md` §A), not as an error.
-3. **BreadcrumbList.** Every nested route emits one matching its visible trail. **Target: 13 of 15
-   routes** — `/` is the root and `/thank-you/` is noindex and intentionally bare. Since 2026-08-31
-   `breadcrumbJsonLd()` prepends `בית` itself, so `PageHero` and the graph draw from one place —
-   flag any new page that builds crumbs separately, because that is how markup and graph drift.
+3. **BreadcrumbList.** Every nested route emits one matching its visible trail. **Target: 22** — all
+   23 content routes except `/` (the root); `/thank-you/` is noindex and intentionally bare, and
+   `/404/` and `/_not-found/` carry none. (It was 18 before the four job pages, expected in the
+   export from 2026-10-24.) Since 2026-08-31 `breadcrumbJsonLd()` prepends `בית` itself, so `PageHero`
+   and the graph draw from one place — flag any new page that builds crumbs separately, because that
+   is how markup and graph drift.
 4. **Service pages.** Each `/services/{slug}/` carries `Service` (tied to the provider `@id`), a
    `WebPage` node with `dateModified` from `routeUpdated` and `author: {@id #owner}`, the `Person`
    node itself, `BreadcrumbList` (3 items) and a per-service `FAQPage` from `serviceDepth[slug].faqs`.
+   **Job pages.** Each `/services/{pillar}/{job}/` (4 today, `lib/jobs/`) carries:
+   - `Service` from `jobServiceJsonLd()` (the kit's `serviceJsonLd` with an **explicit absolute
+     `url`** equal to the canonical) — `provider` → `#business`, never a second business node;
+   - `WebPage` whose `dateModified` comes from the **job's own** `dateModified` (not `routeUpdated`)
+     and equals the visible `עודכן:` date and the sitemap `<lastmod>`;
+   - `author: {@id #owner}` on that `WebPage` **and** the `Person` node **only when `ownerApproved` is
+     set** — then the byline shows too. Unapproved (all 4 today): no `author`, no `Person`, no name;
+   - `BreadcrumbList` with **4 items** — בית › שירותים › the pillar › the job — matching the visible
+     trail;
+   - `FAQPage` from the job's single `faq` block, every question visible on the page.
+
+   A job page with `author` but no byline, a byline but no `author`, or a 3-item trail is a finding.
+
 5. **Person and `author` — markup must match the visible surface.** `personJsonLd()` emits `#owner`
    (name, `jobTitle`, `worksFor` → `#business`, deliberately **not** `founder` because
-   `foundedYear: 2005` is unevidenced). It ships on `/about/` and on the 5 service pages. **Rule:**
+   `foundedYear: 2005` is unevidenced). It ships on `/about/`, the 5 service pages, the 4 guides, and
+   a job page only once that page is owner-approved. **Rule:**
    any page node carrying `author` must render a visible byline naming the same person
    (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) **and** emit the `Person`
    node on that same page so the `@id` resolves without a cross-page lookup. `author` without a
    byline, a byline without `author`, or a dangling `#owner` are each a finding.
-6. **Page-type nodes.** `CollectionPage` on `/services/` and `/service-areas/`, `AboutPage` on
-   `/about/`, `ContactPage` on `/contact/`, `WebPage` on service pages. Each carries `@id` from the
-   canonical, `inLanguage: he-IL`, `dateModified` (when `routeUpdated` has an entry), `isPartOf` →
-   `#website`, `about` → `#business`. A `dateModified` that equals build time is a defect.
-7. **FAQPage — exactly 6 routes.** `/faq/` (16 questions: the 6 global `faqs` + the 10 grouped
-   `faqGroups` items, all visible) and the 5 service pages. `/` and `/pricing/` still render the
-   global `faqs` visibly but **deliberately emit no `FAQPage`** since 2026-09-01 (the same questions
-   marked up on three routes was duplicate FAQ markup) — an `FAQPage` reappearing there is a
-   regression, not a gap. Every `Question`/`acceptedAnswer` must match the rendered text; no
-   schema-only questions.
-8. **OfferCatalog — deliberately withheld** (backlog §4.3): two `priceFrom` values are 🔶 and three are
-   non-numeric. Do not report its absence as a defect; report its **presence** with unconfirmed values
-   as one.
+6. **Page-type nodes.** `CollectionPage` on `/services/`, `/service-areas/` and `/guides/`,
+   `AboutPage` on `/about/`, `ContactPage` on `/contact/`, `WebPage` on service and job pages,
+   `Article` on guides. Each carries `@id` from the canonical, `inLanguage: he-IL`, `dateModified`
+   (from `routeUpdated`, or from the article's or job's own field), `isPartOf` → `#website`, `about`
+   → `#business`. A `dateModified` that equals build time is a defect.
+7. **FAQPage — exactly 14 routes:** `/faq/` + the 5 service pages + the 4 guides + the 4 job pages.
+   `/faq/` carries 15 questions since 2026-10-24 (the duplicate "מה קורה אם יש צנרת או חשמל בתוך
+   הקיר?" was removed there; it stays on `/services/wall-sawing/`). **Never on `/` or `/pricing/`:**
+   `/` still renders the global `faqs` visibly but deliberately emits no `FAQPage` since 2026-09-01
+   (the same questions marked up on several routes was duplicate FAQ markup), and `/pricing/` is a
+   cost-factors page — an `FAQPage` appearing on either is a regression, not a gap. Every
+   `Question`/`acceptedAnswer` must match the rendered text; no schema-only questions.
+8. **No `Offer` / `OfferCatalog` / price markup — not planned.** The owner decided on 2026-10-22 that
+   the site publishes no price figures (business-facts §C); `priceFrom` and its helpers were deleted
+   2026-10-24, so there is nothing visible an `Offer` could match. Do not report the absence as a
+   gap. Report the **presence** of `Offer`, `OfferCatalog`, `price` or `priceSpecification` anywhere
+   in the graph as **High** — it would mark up a figure the page does not show. The one exception
+   already in the graph is the business node's `priceRange: "₪₪"`, synced from the roster
+   (`schema.priceRange`): a relative price-level symbol, not a figure. Do not count it as a price;
+   note it once as an owner/roster question (does a price level fit "no prices on the site"?) and
+   never propose editing `site.config.json` to change it.
 9. **Review / AggregateRating — sourced only.** Correctly absent from the graph today, and this is
    **load-bearing**: the three invented testimonials this site once rendered were removed 2026-08-17
    (backlog §7.1). If either type ever appears without a verifiable public source,
@@ -80,9 +104,22 @@ into `out/**/index.html` against schema.org and against the page's own visible c
 2. For each route type, compare the emitted node set against schema-graph §2 and list what's absent.
 3. Diff schema values against `site.config.json` and against the visible text on the same page.
 4. Grep specifically for `aggregateRating` and `"@type": "Review"` and verify a real source exists.
-5. Count `BreadcrumbList` occurrences across the export — the target is 13; count `FAQPage` — the
-   target is 6; grep `"author"` and confirm each hit sits on a page whose HTML contains the byline.
-6. Recommend a Rich Results Test run on one URL per route type.
+5. Count and cross-check (the counts assume the four job pages are in the export — check
+   `ls out/services/*/*/index.html` first; with no job pages the targets are 18 and 10):
+
+   ```bash
+   grep -rl 'BreadcrumbList' out --include=index.html | wc -l      # expect 22
+   grep -rl 'FAQPage' out --include=index.html | wc -l             # expect 14
+   grep -l 'FAQPage' out/index.html out/pricing/index.html         # expect nothing
+   grep -rlE 'OfferCatalog|"@type":"Offer"|priceSpecification' out --include=index.html  # expect nothing
+   diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
+        <(grep -rlF '"author":{"@id"' out --include=index.html | sort)   # expect nothing
+   ```
+
+   The `diff` is the byline rule: every page with a visible "מאת אור שוורץ" carries `author`, and no
+   other page does.
+
+6. Recommend a Rich Results Test run on one URL per route type — including one job page.
 
 ## Output
 

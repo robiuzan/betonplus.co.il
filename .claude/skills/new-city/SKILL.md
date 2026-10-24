@@ -81,7 +81,15 @@ To pass, `localNotes` needs **three or more** true, specific items:
   for wet cutting, and that municipality's permitted working hours.
 - A real job reference from that city (with permission), or a photo.
 - Travel and scheduling reality — how far, whether same-day genuinely applies at that distance.
-- Local pricing reality if it differs.
+- City-specific procedures — the building-file archive, debris-container rules, renewal or
+  preservation plans — not national rules restated. (Never local price figures: the site publishes
+  no prices, owner decision 2026-10-22.)
+
+> **Wave-3 gates (approved SEO plan, 2026-10-24):** a city page ships only with a **verified Google
+> Business Profile**, **one real local job**, and **≥3 city-specific procedures**. Suggested order:
+> תל אביב, רמת גן, פתח תקווה, חולון → ראשון לציון → נתניה after research. ASCII slugs; the old
+> WordPress `/locations/תל-אביב/` 301 in `public/_redirects` gets re-pointed straight to
+> `/locations/tel-aviv/` when that page ships. Never a service × city grid.
 
 **If none of those can be said truthfully about a city, that city does not warrant a page.** Record
 that in `docs/business-facts.md` §E rather than padding. A page that exists to hold a keyword is

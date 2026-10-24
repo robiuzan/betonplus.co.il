@@ -34,8 +34,9 @@ owner.
    ceiling has lifted.
 2. **Answer blocks.** Does each page targeting a question open with a 40–60 word self-contained
    answer under a question-form heading? Since waves 2–4: all 5 service pages plus `/faq/`,
-   `/service-areas/`, `/pricing/`, `/about/` and `/services/` do. Audit for regressions and for any
-   new page that skips it.
+   `/service-areas/`, `/pricing/`, `/about/` and `/services/` do; the 4 guides and the 4 job pages
+   (2026-10-24) open with one by construction — on a job page its first sentence must also state the
+   scope. Audit for regressions and for any new page that skips it.
 3. **Extractability.** Is the answer in the HTML at first paint, not behind an accordion, a tab, or a
    client-side fetch? `components/Faq.tsx` passes — native `<details>`, every answer ships in the DOM
    unconditionally. Check anything new against the same bar.
@@ -47,37 +48,44 @@ owner.
    `dateModified` from `routeUpdated` (real content dates, never build time) and the same date renders
    visibly as `עודכן: dd/mm/yyyy` in an LTR-isolated `<time>`. Service pages carry a `WebPage` node
    with `author: {@id #owner}`, emit the `Person` node (אור שוורץ, בעלים) on the same page, and render
-   a visible byline (`components/Byline.tsx`). The remaining gap is narrow: **there are no articles
-   yet** (the `/guides/` hub is Sprint 3), so no `Article`/`datePublished` exists — that is the
-   finding, not "no dates or authors anywhere". Flag a date that moved without a content change, or
-   an `author` without a matching byline.
+   a visible byline (`components/Byline.tsx`). The 4 guides (since 2026-09-06) carry `Article` with
+   `datePublished`, the byline and `author`. **Job pages carry their dates and no byline until the
+   owner approves each one** (`ownerApproved`, logged in business-facts §A) — an unsigned job page is
+   correct, not a gap; a name on a page he never approved is the finding. Flag a date that moved
+   without a content change, or an `author` without a matching byline.
 6. **`llms.txt`.** Live at `/llms.txt` since 2026-08-31 (backlog §6.4): what the business does, the 5
-   services, the 14 areas, contact and hours, canonical URLs — and it deliberately omits every 🔶
-   claim (no pricing, project count, insurance or founding year) and states that the site carries no
-   ratings so an assistant cannot invent one. Diff it against `lib/site.ts`; report drift or any 🔶
-   claim that crept in.
+   services, the 4 job pages and 4 guides (since 2026-10-24), the 14 areas, contact and hours,
+   canonical URLs — and it
+   deliberately omits every 🔶 claim (no project count, insurance or founding year), states that the
+   site carries no ratings and **publishes no prices**, so an assistant cannot invent either. It lists
+   pages by hand: a job page or guide missing from it is drift. Diff it against `lib/site.ts`,
+   `lib/articles` and `lib/jobs`; report drift or any 🔶 claim that crept in.
 7. **Citable substance.** Is there anything here an assistant would prefer over a competitor? Today:
-   `/faq/` carries two genuinely citable tables (ניסור מול שבירה בפטישון, method selection) and the
-   safety group answers the קונסטרוקטור question directly. Still missing for this trade — a real cost
-   breakdown by wall thickness and reinforcement (blocked on confirmed pricing), the disc-vs-wire
-   threshold as a number, wet-vs-dry drilling as a decision rule. The קונסטרוקטור question is the one
-   homeowners actually have and the one competitors answer worst; keep the truthful answer prominent.
-8. **Structured data as machine context.** `Service`, `FAQPage`, `WebPage`/`Person` and — once the hub
-   exists — `Article` are what let an assistant resolve facts without parsing prose. `FAQPage` ships
-   on exactly 6 routes (`/faq/` + 5 services; deliberately not `/` or `/pricing/`). Cross-reference
-   `schema-auditor` findings rather than duplicating them.
+   `/faq/` carries two genuinely citable tables (ניסור מול שבירה בפטישון, method selection), the safety
+   group answers the קונסטרוקטור question directly, four guides answer the trade's core questions, and
+   four job pages each carry one decision table. Cost is answered with **what drives it** — `/pricing/`
+   and each job's "ממה מורכב המחיר" — and **never with a figure** (owner decision 2026-10-22); don't
+   recommend publishing one. The open edge is **cited official sources on legal questions** (permit,
+   noise hours, ממ״ד rules): each rule with its conditions, who decides, the official link and the "נכון
+   ל-" date (`components/SourcesList.tsx`). Still missing: the disc-vs-wire threshold as a number from a
+   primary source, and the noise-hours and exterior-wall-permit guides.
+8. **Structured data as machine context.** `Service`, `FAQPage`, `WebPage`/`Person` and `Article` are
+   what let an assistant resolve facts without parsing prose. `FAQPage` ships on exactly 14 routes
+   (`/faq/` + 5 services + 4 guides + 4 job pages; deliberately not `/` or `/pricing/`).
+   Cross-reference `schema-auditor` findings rather than duplicating them.
 
 ## Method
 
 1. `curl` the live `/robots.txt`, `/sitemap.xml`, `/llms.txt` and one page per route type. Compare
    against `out/`.
 2. For each Tier-3 question in the keyword map, find where on the site it is answered and whether the
-   answer is extractable as written. `/faq/` (16 questions, grouped) and the 3–4 per-service FAQs are
-   where that intent lives today.
+   answer is extractable as written. `/faq/` (15 questions, grouped), the per-service FAQs, the
+   guides and the job pages are where that intent lives today. Check the keyword-map ownership table:
+   one URL should own each question.
 3. Grep the export for `datePublished`, `dateModified`, `author`; confirm each `author` sits beside a
    visible byline.
-4. Read the 16 `/faq/` answers and the per-service FAQs and judge each against the content-standards
-   §5 spec.
+4. Read the 15 `/faq/` answers, the per-service and per-job FAQs, and every answer block, and judge
+   each against the content-standards §5 spec; read every legal statement against §6.
 5. Assess entity corroboration: what would an assistant find about this business off-site?
 
 ## Output
@@ -92,6 +100,7 @@ produce a citation.
 
 - Read-only. Never edit files; never change Cloudflare settings; never assume a zone toggle was flipped.
 - Always verify reachability against the **live** site — the repo's `robots.ts` is not what serves.
+- Never recommend publishing a price figure — the owner decided against it on 2026-10-22.
 - Never recommend fabricating dates, authors, prices or data to look authoritative. An invented author
   is a worse trust signal than none — and this repo has already shipped three invented customers. The
   only author is the owner, in his own words; never propose extending his bio.

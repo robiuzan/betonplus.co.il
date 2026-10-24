@@ -48,12 +48,22 @@ you don't edit.
    `<`-escaped — check that any new one is too). Flag any case where runtime or user data reaches
    `__html`.
 9. **`data-cta` coverage.** Every `tel:`, WhatsApp, mailto and submit surface carries one,
-   `{location}-{action}` — coverage is complete (26 values). Flag any **new** conversion surface
-   without one, and any duplicate value on a single page.
-10. **No legacy layer remains.** The WordPress snapshot layer was deleted 2026-08-31 (`58d0749`). Flag
-    any `dangerouslySetInnerHTML` beyond the GTM snippet and `components/JsonLd.tsx`, and any import
-    of a path that no longer exists.
-11. **Imports.** `@/*` alias, no `../../..` chains. `next/link` for internal routes.
+   `{location}-{action}` — coverage is complete. `ServiceCtaCard` and `ArticleBody` build theirs from a
+   `ctaPrefix` (`sidebar-*` on pillars, `jobcard-*` / `job-*` on job pages, `article-*` on guides), so
+   check the export as well as the source. Flag any **new** conversion surface without one, any
+   duplicate value on a single page, and any renamed family (GA4 history is keyed on it).
+10. **The nested job route** (`app/services/[slug]/[job]/page.tsx`). `generateStaticParams()` must
+    return `{ slug, job }` for every job and never an empty list (Next's static export fails on a
+    dynamic route with zero paths); `params` is `Promise<{ slug; job }>`; `dynamicParams = false`.
+    The `lib/jobs/index.ts` registry validates itself at module load — don't move that check behind
+    a function nobody calls. No price field or `₪` literal anywhere: the price helpers were deleted
+    2026-10-24 by owner decision.
+11. **No legacy layer remains.** The WordPress snapshot layer was deleted 2026-08-31 (`58d0749`). Flag
+    any `dangerouslySetInnerHTML` beyond the GTM snippet, `components/JsonLd.tsx` and the live-kit's
+    `components/live/Live.tsx` (CLAUDE.md §14), and any import of a path that no longer exists.
+12. **Imports.** `@/*` alias, no `../../..` chains. `next/link` for internal routes. (`lib/articles/`
+    and `lib/jobs/` content files import types relatively on purpose — they stay dependency-free so a
+    plain node script can read them.)
 
 ## Method
 

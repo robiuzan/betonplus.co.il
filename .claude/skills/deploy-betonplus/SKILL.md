@@ -89,8 +89,15 @@ curl -o /dev/null -w '%{http_code}\n' "https://www.googletagmanager.com/gtm.js?i
 
 Check: the page is the new build; the title carries the brand exactly once; `robots.txt` matches the
 intended AI-crawler stance (**Cloudflare prepends a managed block** — see `/aeo-answer-content`); the
-sitemap lists 19 URLs (14 before the guides hub); GTM returns 200; and any new `public/_headers` entries actually appear in the
-response (`/web-security-headers`).
+sitemap lists 19 URLs up to the wave-0 deploy and **23** once the job pages ship (14 before the
+guides hub); GTM returns 200; and any new `public/_headers` entries actually appear in the response
+(`/web-security-headers`). After the deploy that carries the old-WordPress 301s, curl one redirect
+per target and `/reviews/` (`/qa-build-gate` §13), check each new job URL answers 200, and request
+indexing in Search Console.
+
+**Deploy order for the 2026-10 SEO work** (each step needs the user's OK): wave 0 first, alone, after
+a Search Console export (page × query + indexing); the job pages a few days later, after the owner
+has signed off their bylines — or unsigned.
 
 ## Rollback
 

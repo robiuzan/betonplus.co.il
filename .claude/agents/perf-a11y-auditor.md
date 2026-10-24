@@ -61,7 +61,8 @@ Line numbers below were correct on 2026-09-06 — confirm each with `grep -n` be
    **5.17:1 ✅**, muted on white **7.56:1 ✅**, footer white on brand **14.54:1 ✅**, WhatsApp button
    **7.51:1 ✅**. The trap: **white on `--color-cta` is 2.15:1 and fails** — flag any new use of it as
    Critical. Also recompute any new opacity modifier (`text-white/80` on a mid surface, etc.).
-2. **Semantics.** Landmarks, one `<h1>` per page (currently correct on all 15 routes), unbroken heading
+2. **Semantics.** Landmarks, one `<h1>` per page (expected correct on all 24 H1 routes, the 4 job
+   pages included), unbroken heading
    order, and the skip link (`href="#main"`, `app/layout.tsx` ~:103-108). Watch for wrapper `<div>`s
    interposed between a list and its `<li>`s.
 3. **Keyboard.** Visible focus is defined globally (`:focus-visible` → 3px steel outline). The mobile

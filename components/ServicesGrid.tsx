@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import { services } from "@/lib/site";
+import { jobs, jobPath } from "@/lib/jobs";
 
 export default function ServicesGrid({
   eyebrow = "מה אנחנו עושים",
@@ -34,6 +35,21 @@ export default function ServicesGrid({
             </span>
           </Link>
         ))}
+      </div>
+      <div className="mt-10 text-center">
+        <p className="font-heading font-bold text-brand">עבודות נפוצות</p>
+        <ul className="mt-3 flex flex-wrap justify-center gap-2">
+          {jobs.map((j) => (
+            <li key={jobPath(j)}>
+              <Link
+                href={jobPath(j)}
+                className="inline-block rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-steel hover:border-steel"
+              >
+                {j.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

@@ -7,6 +7,7 @@ import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import { services, servicesAnswer, serviceChooser, getService } from "@/lib/site";
+import { jobsForService, jobPath } from "@/lib/jobs";
 import { pageMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -117,6 +118,23 @@ export default function ServicesIndexPage() {
                   </li>
                 ))}
               </ul>
+              {jobsForService(s.slug).length > 0 && (
+                <div className="mt-4">
+                  <p className="text-sm font-bold text-brand">עבודות נפוצות:</p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {jobsForService(s.slug).map((j) => (
+                      <li key={j.slug}>
+                        <Link
+                          href={jobPath(j)}
+                          className="inline-block rounded-full border border-line px-3 py-1.5 text-sm font-semibold text-steel hover:border-steel"
+                        >
+                          {j.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <Link href={`/services/${s.slug}/`} className="btn btn-outline mt-6 w-full">
                 פרטים נוספים
                 <Icon name="arrow" className="h-4 w-4" />

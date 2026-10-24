@@ -32,6 +32,17 @@ export type Block =
   /** Closing call to action — phone + WhatsApp buttons with `data-cta="article-*"`. */
   | { kind: "cta"; text: string };
 
+/**
+ * An official source a page cites (law text, Home Front Command, gov.il, a municipal page, a
+ * maker's manual). Rendered as a "מקורות" list after the FAQ — a page-level slot, not a body
+ * block, so it always sits last. Competitor or directory pages are never a source (content-
+ * standards §6).
+ */
+export interface Source {
+  label: string;
+  href: string;
+}
+
 export interface Article {
   /** ASCII slug, hyphen-separated — becomes `/guides/<slug>/`. Hebrew slugs break Next 16's static export (see lib/articles/index.ts). */
   slug: string;
@@ -47,4 +58,6 @@ export interface Article {
   blocks: Block[];
   /** Service slugs this article supports; the service pages link back from these. */
   relatedServices: readonly string[];
+  /** Official sources cited in the body, listed after the FAQ. */
+  sources?: readonly Source[];
 }

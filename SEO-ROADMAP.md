@@ -1,5 +1,12 @@
 # SEO Sitemap Roadmap — betonplus.co.il
 
+> ⛔ **SUPERSEDED (2026-10-24) — describes the deleted WordPress snapshot workflow;** see
+> [docs/keyword-map.md](docs/keyword-map.md), [docs/keyword-universe.md](docs/keyword-universe.md)
+> and [docs/content-calendar.md](docs/content-calendar.md). The snapshot layer (`content/site.json`,
+> `npm run snapshot`, the Hebrew `/שירותים/`-style routes) was deleted on 2026-08-31 (`58d0749`); six
+> meaningful old WordPress URLs get exact 301s to their new pages in `public/_redirects` (2026-10-24,
+> not deployed yet). Kept for history only — do not plan from it.
+
 מסמך תכנון לארכיטקטורת התוכן (IA) של האתר, מבוסס על מחקר מילות המפתח (ניסור וקידוח בטון).
 
 ---

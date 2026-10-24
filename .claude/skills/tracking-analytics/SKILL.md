@@ -62,6 +62,7 @@ for them**, which is why the attribute is load-bearing. Convention: `{location}-
 | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | Header / Hero    | `header-call` · `hero-call` · `hero-form`                                                                                                       |
 | Service sidebar  | `sidebar-call` · `sidebar-whatsapp` · `sidebar-form`                                                                                            |
+| Job pages        | `jobcard-call` · `jobcard-whatsapp` · `jobcard-form` (quote card) · `job-call` · `job-whatsapp` (body CTA) — since 2026-10-24                   |
 | Pricing          | `pricing-call` · `pricing-whatsapp` · `pricing-form`                                                                                            |
 | Contact section  | `contact-call` · `contact-whatsapp` · `contact-email`                                                                                           |
 | Form             | `form-submit` · `form-whatsapp-fallback`                                                                                                        |
@@ -71,7 +72,11 @@ for them**, which is why the attribute is load-bearing. Convention: `{location}-
 | Footer           | `footer-call` · `footer-whatsapp` · `footer-email`                                                                                              |
 | Sticky bar / CTA | `sticky-call` · `sticky-whatsapp` (mobile bar) · `bubble-whatsapp` (desktop bubble, renamed 2026-08-31) · `finalcta-call` · `finalcta-whatsapp` |
 
-26 unique values, each used once in source (`grep -rhoE 'data-cta="[^"]+"' app components | sort -u`).
+Several ids are built from a prefix (`ServiceCtaCard` and `ArticleBody` take a `ctaPrefix`), so count
+them in the export, not the source: `grep -rhoE 'data-cta="[^"]+"' out --include=index.html | sort -u`
+(the live-kit's `topbar-*`, `popup-*` and `update-link` appear there too). The job ids end in `-call` /
+`-whatsapp`, so the `contact_click` rule below counts them with no container change; on job pages the
+`jobcard-whatsapp`, `job-whatsapp` and `finalcta-whatsapp` links carry the job's prefilled text.
 
 A new CTA without an attribute is permanently invisible — audit before shipping:
 

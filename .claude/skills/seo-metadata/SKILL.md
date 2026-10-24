@@ -15,7 +15,7 @@ Open Graph and Twitter in one call, and points OG/Twitter at the build-time shar
 
 ```ts
 export const metadata: Metadata = pageMetadata({
-  title: "מחירון ניסור וקידוח בטון",
+  title: "כמה עולה ניסור בטון? ממה מורכב המחיר",
   description: "…150–160 chars…",
   path: "/pricing/", // leading AND trailing slash
 });
@@ -30,7 +30,7 @@ Never hand-write `alternates`, `openGraph` or `twitter` on a page. If something 
 
 ```ts
 title: {
-  default: `${site.name} | ניסור בטון וקידוח יהלום מדויק`,
+  default: `${site.name} | ניסור וקידוח בטון ביהלום`, // search-language title since 2026-10-24
   template: `%s | ${site.name}`,
 }
 ```
@@ -38,9 +38,10 @@ title: {
 So there are two valid patterns, and exactly one wrong one:
 
 ```ts
-// ✅ static pages — bare subject, template appends the brand
-pageMetadata({ title: "מחירון ניסור וקידוח בטון", … })
-//    renders: מחירון ניסור וקידוח בטון | בטון פלוס
+// ✅ static pages, guides and job pages — bare subject, template appends the brand
+pageMetadata({ title: "כמה עולה ניסור בטון? ממה מורכב המחיר", … })
+//    renders: כמה עולה ניסור בטון? ממה מורכב המחיר | בטון פלוס
+pageMetadata({ title: job.metaTitle, … })   // "קידוח בטון למזגן" → קידוח בטון למזגן | בטון פלוס
 
 // ✅ service pages — metaTitle already carries the brand, so bypass the template
 pageMetadata({ title: svc.metaTitle, absoluteTitle: true, … })
@@ -60,15 +61,24 @@ exist in the export now; the gate greps for them on every build.
 
 ## Titles
 
-| Route    | What you write                                      |
-| -------- | --------------------------------------------------- |
-| Home     | the absolute title, set once in `app/layout.tsx`    |
-| Service  | `services[].metaTitle` + `absoluteTitle: true`      |
-| Location | `ניסור בטון ב${city}` (silo doesn't exist yet)      |
-| Static   | the page's own subject — `מחירון ניסור וקידוח בטון` |
-| Article  | the question verbatim                               |
+| Route    | What you write                                                        |
+| -------- | --------------------------------------------------------------------- |
+| Home     | the absolute title, set once in `app/layout.tsx`                      |
+| Service  | `services[].metaTitle` + `absoluteTitle: true`                        |
+| Job      | `job.metaTitle` — **bare**, the searched phrase; the template appends |
+| Location | `ניסור בטון ב${city}` (silo doesn't exist yet)                        |
+| Static   | the page's own subject — `כמה עולה ניסור בטון? ממה מורכב המחיר`       |
+| Article  | the question verbatim                                                 |
 
-Keep the **rendered** title under ~60 chars. `/service-areas/` is currently over (backlog §2.2).
+Keep the **rendered** title under ~60 chars. The longest today are two question-form guides at 56
+(measured 2026-10-24); the old `/service-areas/` overrun is gone.
+
+**Titles use the words people search** (wave 0, 2026-10-24): `קידוח בטון ביהלום` rather than
+`קידוח יהלום / קידוח ליבות`, `פירוק והריסת אלמנטי בטון` rather than `הריסה מבוקרת ופירוק אלמנטי
+בטון`, `ניסור בטון במרכז ובגוש דן — אזורי שירות` for `/service-areas/`, and `/pricing/` as the
+question `כמה עולה ניסור בטון? ממה מורכב המחיר` — with no price in any title or description (owner
+decision 2026-10-22). The old titles are recorded in `docs/keyword-map.md` for rollback; one URL owns
+each query there, so check the ownership table before giving two pages the same head phrase.
 
 ## Descriptions
 
@@ -77,7 +87,7 @@ differentiator, then an action with the phone. Include `055-6601006` — this is
 and the SERP snippet is a conversion surface.
 
 Only claim what `docs/business-facts.md` confirms. `+1,000 פרויקטים` and ביטוח צד ג׳ are 🔶 and must
-stay out of metadata.
+stay out of metadata, and so must any price figure or promise word ("מענה מהיר", "ללא התחייבות").
 
 ## Canonicals
 
@@ -90,12 +100,13 @@ Verified state: every content route carries exactly one self-referencing canonic
 
 ## Sitemap
 
-`app/sitemap.ts` derives everything (since 2026-08-17): service URLs from `services` and static
-routes from the exported **`staticRoutes`** const in `lib/site.ts`. A new static page must be added to
-`staticRoutes` — that is the single registry, and the build gate's parity check catches drift.
-`/thank-you/` is noindex and deliberately absent from it.
+`app/sitemap.ts` derives everything (since 2026-08-17): service URLs from `services`, static
+routes from the exported **`staticRoutes`** const in `lib/site.ts`, guide URLs from `articles` and
+job URLs from `jobs` (`lib/jobs`) — 23 URLs. A new static page must be added to `staticRoutes` — that
+is the single registry, and the build gate's parity check catches drift. `/thank-you/` is noindex and
+deliberately absent from it.
 
-It emits `lastModified` from `routeUpdated` in `lib/site.ts` (real content dates; articles carry their own `dateModified`) since 2026-08-25. Adding build time would be worse than nothing — every
+It emits `lastModified` from `routeUpdated` in `lib/site.ts` (real content dates; articles and job pages carry their own `dateModified`) since 2026-08-25. Adding build time would be worse than nothing — every
 URL would look freshly changed on every deploy. Use a real per-route date or leave it out.
 
 **Never hand-maintain a second URL list anywhere.**

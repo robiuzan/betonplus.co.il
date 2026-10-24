@@ -10,8 +10,14 @@ now in place (wave 1, 2026-08-17); the remaining gaps are proof and per-page dep
 
 ## The current machine — don't regress any of it
 
-- `FloatingCTA` is fixed bottom on mobile (call + WhatsApp), with the `pb-16 lg:pb-0` spacer on
-  `<main>` so it never covers the footer. Click-to-call is above the fold on every page.
+- `FloatingCTA` is fixed bottom on mobile (call + WhatsApp), with the `pb-16 lg:pb-0` spacer on the
+  wrapper around `<Footer />` (not on `<main>`) so it never covers the footer. Click-to-call is above
+  the fold on every page.
+- **Job pages** (`/services/<pillar>/<job>/`, 2026-10-24) carry the sticky quote card
+  (`ServiceCtaCard`, `jobcard-*`), a body CTA (`job-*`) and `CtaBanner` (`finalcta-*`) — and all three
+  WhatsApp links open with the job's own prefilled text (`whatsappText`), so a lead says which page it
+  came from; the sticky bar stays generic. Each also has the "מה לשלוח לנו כדי לקבל הצעה" / "ממה מורכב
+  המחיר" block (`JobQuoteChecklist`): what to send for a quote and what moves the price, in words.
 - **The form** (`components/ContactForm.tsx`): per-field Hebrew errors tied via `aria-invalid` +
   `aria-describedby`, focus moves to the first invalid field, and `normalizeIsraeliPhone()` accepts
   every real Israeli format (05X / 0X landline / +972 prefixed, any separator) while rejecting
@@ -25,22 +31,26 @@ now in place (wave 1, 2026-08-17); the remaining gaps are proof and per-page dep
   and never in the dev simulation. No PII in `dataLayer`. Keep all three properties.
 - The consent line links to `/privacy/`.
 - **`data-cta` coverage is complete** — every `tel:`/`wa.me`/mailto/submit surface carries one,
-  `{location}-{action}`: `header-call`, `hero-call`, `sidebar-*`, `contact-*`, `footer-*`,
-  `sticky-*`, `finalcta-*`, `form-submit`, `form-whatsapp-fallback`, `thankyou-*`. A new CTA without
-  one is invisible to GTM forever (`/tracking-analytics`).
+  `{location}-{action}`: `header-call`, `hero-call`, `sidebar-*` (pillar quote card), `jobcard-*` and
+  `job-*` (job pages), `article-*` (guides), `pricing-*`, `contact-*`, `footer-*`, `sticky-*`,
+  `finalcta-*`, `form-submit`, `form-whatsapp-fallback`, `thankyou-*`. A new CTA without one is
+  invisible to GTM forever (`/tracking-analytics`). Never rename a family — GA4 history is keyed on it.
 
 ## Remaining gaps
 
-### `/pricing/` under-converts its intent (backlog §8.5)
+### `/pricing/` answers the cost question without a figure
 
-The highest-buying-intent page has only the shared `CtaBanner` at the bottom. Add an inline quote CTA
-next to the price table — the reader is doing the arithmetic right there.
+Since 2026-10-24 `/pricing/` is "כמה עולה ניסור בטון? ממה מורכב המחיר" (nav "כמה זה עולה?"): cost
+factors per service, how the **trade commonly** prices (`pricingBasis`, no "we" until the owner names
+his unit), what to send for a quote, and its own `pricing-call/whatsapp/form` CTAs. The owner decided
+on 2026-10-22 to publish **no figures**, so price searches convert through the factors and the "send
+a photo" path, never through a number. Don't add one back to "help conversions".
 
 ### One undifferentiated journey (growth plan, Phase 3)
 
 Contractors and homeowners want different things. Contractors: availability, subcontractor terms,
-insurance certificate, per-m² rates, a fast quote from a photo. Homeowners: is the building safe, how
-much mess, what does it cost. Concrete additions worth building when asked: a "send a photo on
+insurance certificate, how the job is priced, a quote from a photo. Homeowners: is the building safe,
+how much mess, what drives the cost. Concrete additions worth building when asked: a "send a photo on
 WhatsApp for a quote" path, a stated response-time promise (**owner must confirm the promise first**),
 and per-audience proof placement.
 
@@ -60,6 +70,15 @@ copy, badges or counters, check `docs/business-facts.md`:
 - `+1,000 פרויקטים` and ביטוח צד ג׳ are 🔶 — unverified, and displayed as headline stats. Substantiate
   or soften; don't amplify.
 - **No invented urgency** — no "X לקוחות החודש", no countdown timers.
+- **No unsourced promises.** "מענה מהיר", "במהירות" (as a promise of our speed) and "ללא התחייבות"
+  were removed from `CtaBanner`, the quote card, `ContactSection`, `/contact/` and `/thank-you/` on
+  2026-10-24 — no such policy is on record (business-facts §C). They return only with the owner's
+  confirmation.
+- **No price figure** in or near a CTA — the site publishes none (owner decision 2026-10-22).
+- **No byline the owner hasn't approved** — job pages show "מאת אור שוורץ" only once `ownerApproved`
+  is set and logged (business-facts §A).
+- **No legal shortcut as a hook** — "לא צריך היתר" next to a button without its conditions, who
+  decides and the official source (`docs/content-standards.md` §6).
 - The highest-value CRO change available is not a button colour — it is replacing absent proof with
   real proof. Escalate to the owner rather than substituting.
 
@@ -71,4 +90,6 @@ copy, badges or counters, check `docs/business-facts.md`:
 - [ ] Phone validation still accepts every real Israeli format.
 - [ ] WhatsApp fallback intact on POST failure; `/thank-you/` still noindex and sitemap-excluded.
 - [ ] `trackEvent` fires only on confirmed success.
-- [ ] No trust signal on the page that `docs/business-facts.md` doesn't confirm.
+- [ ] No trust signal on the page that `docs/business-facts.md` doesn't confirm — no promise words,
+      no price figure, no unapproved byline.
+- [ ] Job pages: WhatsApp prefill names this job; quote checklist present.

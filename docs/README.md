@@ -8,26 +8,29 @@ them, not the other way round. When a doc and the code disagree, fix the code. W
 
 ## The register layer — what is true right now
 
-| File                                                   | Owns                                                                                                                 |
-| ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
-| [business-facts.md](business-facts.md)                 | Every claim the site makes, its source, and whether it is ✅ confirmed or 🔶 unconfirmed. **The gate for all copy.** |
-| [optimization-backlog.md](optimization-backlog.md)     | The ranked register of everything known to be wrong, thin or missing, by section number.                             |
-| [implementation-roadmap.md](implementation-roadmap.md) | The sequenced plan — which sprint ships what, in what order, and which items are owner-blocked.                      |
+| File                                                   | Owns                                                                                                                                                                                                                                |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [business-facts.md](business-facts.md)                 | Every claim the site makes, its source, and whether it is ✅ confirmed or 🔶 unconfirmed. **The gate for all copy.** Also: which jobs the business does, legal watch rows, the byline sign-off log, the open owner questions Q1–Q11 |
+| [optimization-backlog.md](optimization-backlog.md)     | The ranked register of everything known to be wrong, thin or missing, by section number.                                                                                                                                            |
+| [implementation-roadmap.md](implementation-roadmap.md) | The sequenced plan — which sprint ships what, in what order, and which items are owner-blocked. Sprint 9 = the job pages and content growth                                                                                         |
+| [content-calendar.md](content-calendar.md)             | The page-by-page publishing order for Sprint 9 (S2, S3, wave 2, wave 3) — each page's owned queries and what it waits on                                                                                                            |
+| [competitors.md](competitors.md)                       | Dated competitor register, the query watchlist and the monthly AI probe set with its log                                                                                                                                            |
 
 ## The standards layer — what "good" means
 
-| File                                                                 | Owns                                                                                                                 |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| [content-standards.md](content-standards.md)                         | Depth floors, the doorway test, required blocks, brand voice, the answer-block spec, claim rules                     |
-| [keyword-map.md](keyword-map.md)                                     | Keyword tiers, route→keyword mapping, title/H1/description formulas                                                  |
-| [schema-graph.md](schema-graph.md)                                   | The target JSON-LD graph                                                                                             |
-| [seo-geo-aeo-strategy.md](seo-geo-aeo-strategy.md)                   | The strategy above all of the above — demand model, silo architecture, local SEO, AEO doctrine, technical invariants |
-| [eeat-and-trust.md](eeat-and-trust.md)                               | Author bios, case studies, galleries, the review policy, trust badges, the honesty gate                              |
-| [ux-cro-security.md](ux-cro-security.md)                             | Navigation, the conversion funnel, the `data-cta` inventory, form integrity, headers and CSP                         |
-| [performance-guidelines.md](performance-guidelines.md)               | Core Web Vitals budgets, the critical path, the JS budget, the image pipeline, caching                               |
-| [accessibility-and-i18n.md](accessibility-and-i18n.md)               | WCAG 2.1 AA + ת״י 5568, ARIA policy, RTL discipline, the multilingual architecture                                   |
-| [mobile-ux-and-personalization.md](mobile-ux-and-personalization.md) | Thumb-zone layout, sticky conversion, and what personalization a static export may attempt                           |
-| [data-tracking-infrastructure.md](data-tracking-infrastructure.md)   | GTM/GA4, the dataLayer contract, server-side analytics options, CRM integration, consent                             |
+| File                                                                 | Owns                                                                                                                                                                                            |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [content-standards.md](content-standards.md)                         | Depth floors, the doorway test, required blocks (incl. the job page), brand voice, the answer-block spec, claim rules — no prices, the sourcing rule, the legal-content policy, byline sign-off |
+| [keyword-map.md](keyword-map.md)                                     | Keyword tiers, route→keyword mapping, title/H1/description formulas — and the query-ownership table (one URL per query)                                                                         |
+| [keyword-universe.md](keyword-universe.md)                           | Research appendix: every searched phrase found, with its evidence. Owns no query — ownership is keyword-map's                                                                                   |
+| [schema-graph.md](schema-graph.md)                                   | The target JSON-LD graph                                                                                                                                                                        |
+| [seo-geo-aeo-strategy.md](seo-geo-aeo-strategy.md)                   | The strategy above all of the above — demand model, silo architecture, local SEO, AEO doctrine, technical invariants                                                                            |
+| [eeat-and-trust.md](eeat-and-trust.md)                               | Author bios, case studies, galleries, the review policy, trust badges, the honesty gate                                                                                                         |
+| [ux-cro-security.md](ux-cro-security.md)                             | Navigation, the conversion funnel, the `data-cta` inventory, form integrity, headers and CSP                                                                                                    |
+| [performance-guidelines.md](performance-guidelines.md)               | Core Web Vitals budgets, the critical path, the JS budget, the image pipeline, caching                                                                                                          |
+| [accessibility-and-i18n.md](accessibility-and-i18n.md)               | WCAG 2.1 AA + ת״י 5568, ARIA policy, RTL discipline, the multilingual architecture                                                                                                              |
+| [mobile-ux-and-personalization.md](mobile-ux-and-personalization.md) | Thumb-zone layout, sticky conversion, and what personalization a static export may attempt                                                                                                      |
+| [data-tracking-infrastructure.md](data-tracking-infrastructure.md)   | GTM/GA4, the dataLayer contract, server-side analytics options, CRM integration, consent                                                                                                        |
 
 ## Elsewhere in the repo
 
@@ -37,7 +40,9 @@ them, not the other way round. When a doc and the code disagree, fix the code. W
   stems; fleet live-kit, owner decision 2026-10-11 (CLAUDE.md §14). Their own gates enforce
   [business-facts.md](business-facts.md) on every line.
 - [brief.md](../brief.md) — the original client brief the designed site was built from.
-- [SEO-ROADMAP.md](../SEO-ROADMAP.md) — the Hebrew sitemap expansion plan (service/city page inventory).
+- [SEO-ROADMAP.md](../SEO-ROADMAP.md) — **superseded 2026-10-24.** It describes the deleted WordPress
+  snapshot workflow; kept for history only. Use [keyword-map.md](keyword-map.md),
+  [keyword-universe.md](keyword-universe.md) and [content-calendar.md](content-calendar.md).
 
 ---
 
@@ -73,5 +78,5 @@ report them.
 1. **Never fabricate a business fact.** If it is not in the roster manifest or `lib/site.ts`, it is not
    a fact — mark it `// 🔶 confirm` and add a row to [business-facts.md](business-facts.md). No
    testimonial, no rating, no project count, no certification, ever.
-2. **No page ships under the bar in [content-standards.md](content-standards.md).** A service or
+2. **No page ships under the bar in [content-standards.md](content-standards.md).** A service, job or
    location page that a find-and-replace could regenerate is a doorway page.

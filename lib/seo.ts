@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import * as kit from "@ishub/site-kit/seo";
 import { site, services, faqs, manifest, owner, ownerJobTitle, updatedFor } from "@/lib/site";
 import type { Article } from "@/lib/articles/types";
+import type { Job } from "@/lib/jobs/types";
 
 /**
  * Absolute, percent-encoded URL. Every route is ASCII today (Hebrew dynamic segments break
@@ -116,6 +117,26 @@ export function serviceJsonLd(slug: string): JsonLd | null {
   });
 }
 
+/**
+ * Service schema for a job page (`/services/<pillar>/<job>/`). The kit builds `url` from a
+ * slug as `/services/<slug>/`, which is wrong one level down, so the absolute URL is passed
+ * explicitly. Same provider and areaServed as every other Service node.
+ */
+export function jobServiceJsonLd(
+  job: Pick<Job, "title" | "metaDescription">,
+  path: string,
+): JsonLd {
+  return {
+    // `@id` lets the page node point at this Service as its main entity.
+    "@id": `${absolute(path)}#service`,
+    ...kit.serviceJsonLd(manifest, {
+      name: job.title,
+      description: job.metaDescription,
+      url: absolute(path),
+    }),
+  };
+}
+
 /** FAQPage schema from a list of Q/A pairs (defaults to the global FAQ list). */
 export function faqJsonLd(items: { q: string; a: string }[] = faqs): JsonLd {
   return kit.faqJsonLd(items);
@@ -154,6 +175,15 @@ interface PageNodeOptions {
    * via `personJsonLd()` so the graph resolves without a cross-page lookup.
    */
   author?: boolean;
+  /**
+   * The page's own content date, for pages whose date lives with their data (job pages) rather
+   * than in `routeUpdated` — one source for the node, the visible date line and the sitemap.
+   */
+  dateModified?: string;
+  /** First publication date, when the page shows one (job pages print "פורסם"). */
+  datePublished?: string;
+  /** `@id` of the node this page is about (a job page points at its `#service`). */
+  mainEntityId?: string;
 }
 
 function pageNode(
@@ -163,7 +193,7 @@ function pageNode(
   description: string,
   opts: PageNodeOptions = {},
 ): JsonLd {
-  const updated = updatedFor(path);
+  const updated = opts.dateModified ?? updatedFor(path);
   return {
     "@context": "https://schema.org",
     "@type": type,
@@ -174,7 +204,9 @@ function pageNode(
     inLanguage: "he-IL",
     // Real content dates from `routeUpdated`, never build time — a date that moves on
     // every deploy is a freshness signal that means nothing (backlog §6.3).
+    ...(opts.datePublished ? { datePublished: opts.datePublished } : {}),
     ...(updated ? { dateModified: updated } : {}),
+    ...(opts.mainEntityId ? { mainEntity: { "@id": opts.mainEntityId } } : {}),
     ...(opts.author ? { author: { "@id": `${site.url}/#owner` } } : {}),
     isPartOf: { "@id": `${site.url}/#website` },
     about: { "@id": `${site.url}/#business` },

@@ -1,6 +1,6 @@
 ---
 name: schema-structured-data
-description: Emit the JSON-LD graph with the lib/seo.ts wrappers over @ishub/site-kit/seo — GeneralContractor from the manifest, Service per service page, BreadcrumbList on every nested route, FAQPage matched to visible FAQs, OfferCatalog on pricing, WebSite on the homepage, and Review/AggregateRating only when genuinely sourced. Use when wiring or auditing structured data, or before a Rich Results Test. Triggers: "add schema", "JSON-LD", "BreadcrumbList", "structured data", "rich results", "Offer".
+description: Emit the JSON-LD graph with the lib/seo.ts wrappers over @ishub/site-kit/seo — GeneralContractor from the manifest, Service per service page, BreadcrumbList on every nested route, FAQPage matched to visible FAQs, no Offer/OfferCatalog (the site publishes no prices), WebSite on the homepage, and Review/AggregateRating only when genuinely sourced. Use when wiring or auditing structured data, or before a Rich Results Test. Triggers: "add schema", "JSON-LD", "BreadcrumbList", "structured data", "rich results", "Offer".
 ---
 
 # Structured data
@@ -43,36 +43,55 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
   same page, matching the visible `<Byline>`) + `BreadcrumbList` + their own `FAQPage`.
 - Every article emits `Article` (author, publisher, dates from the article's own fields) + `Person` +
   `BreadcrumbList` + `FAQPage` derived from its `faq` block (`lib/articles`).
-- `BreadcrumbList` on every nested route (18 of 19 content routes; the homepage correctly does not).
+- Every **job page** (`/services/<pillar>/<job>/`, `lib/jobs`, since 2026-10-24) emits:
+  - `Service` via `jobServiceJsonLd(job, path)` — the kit's `serviceJsonLd` with an explicit
+    absolute `url` (the canonical), `provider` → the business `@id`;
+  - `WebPage` via `webPageJsonLd(path, …, { author: approved, dateModified: job.dateModified })` —
+    `PageNodeOptions.dateModified` lets the job's own date drive the node, the visible `עודכן:` line
+    and the sitemap `<lastmod>`;
+  - `personJsonLd()` **only when `ownerApproved` is set** — the same condition that shows the byline
+    and adds `author`. Unapproved pages (all 4 today) carry dates and no author;
+  - `BreadcrumbList` with 4 items (בית › שירותים › pillar › job), from the same array `PageHero` renders;
+  - `FAQPage` from `jobFaq(job)` — the job's single `faq` block, rendered visibly by `<Faq>`.
+- `BreadcrumbList` on every nested route (22 of 23 content routes; the homepage correctly does not).
   `breadcrumbJsonLd()` prepends בית itself, because `PageHero` renders that crumb outside the
   `crumbs` prop — the two surfaces cannot drift.
-- `FAQPage` on exactly the routes that own a distinct Q&A set: `/faq/` (16), the 5 service pages, the
-  articles. **Not** on `/` or `/pricing/` — removed 2026-09-01 because three URLs marking up the same
-  six Q&As competed for one entity.
+- `FAQPage` on exactly the routes that own a distinct Q&A set — **14**: `/faq/` (15 questions since
+  2026-10-24), the 5 service pages, the 4 articles, the 4 job pages. **Not** on `/` or `/pricing/` —
+  removed 2026-09-01 because three URLs marking up the same six Q&As competed for one entity.
+- **The "מקורות" list adds no node.** `components/SourcesList.tsx` renders a page's official sources
+  and the "מידע כללי ולא ייעוץ משפטי, נכון ל-…" line as visible HTML only. Don't invent `citation` or
+  `isBasedOn` markup for it without a decision recorded in `docs/schema-graph.md`.
 - No `Review` or `AggregateRating` anywhere. This is correct and load-bearing — see the gating rules.
 
 ## The gaps
 
-| Route       | Missing                                                                                  | Backlog |
-| ----------- | ---------------------------------------------------------------------------------------- | ------- |
-| `/pricing/` | `OfferCatalog` — deliberately withheld while two prices are 🔶 and three are non-numeric | §4.3    |
-| site-wide   | `sameAs` is `[]` — needs the Google Business Profile URL in the roster                   | §4.5    |
-| site-wide   | `Review`/`AggregateRating` — only after real, publicly verifiable reviews exist          | §7      |
+| Route     | Missing                                                                         | Backlog |
+| --------- | ------------------------------------------------------------------------------- | ------- |
+| site-wide | `sameAs` is `[]` — needs the Google Business Profile URL in the roster          | §4.5    |
+| site-wide | `Review`/`AggregateRating` — only after real, publicly verifiable reviews exist | §7      |
+
+**`OfferCatalog` / `Offer` is not a gap — it is not planned.** The owner decided on 2026-10-22 that
+the site publishes no price figures (`docs/business-facts.md` §C); `priceFrom` and its helpers were
+deleted 2026-10-24, and `/pricing/` is now a cost-factors page with nothing an `Offer` could match.
+Never add price markup. The business node's `priceRange: "₪₪"` comes from the roster manifest — a
+price-level symbol, not a figure; any change to it is a roster decision, not a page edit.
 
 ## Per route type
 
-| Route                 | Emit                                                                                   |
-| --------------------- | -------------------------------------------------------------------------------------- |
-| `/`                   | `GeneralContractor` (layout) + `WebSite` — no `FAQPage` (owned by `/faq/`)             |
-| `/services/{slug}/`   | `Service` + `WebPage`(author, dateModified) + `Person` + `BreadcrumbList` + `FAQPage`  |
-| `/services/`          | `CollectionPage` + `BreadcrumbList`                                                    |
-| `/pricing/`           | `WebPage` + `BreadcrumbList` (`OfferCatalog` after 1.9; no `FAQPage` since 2026-09-01) |
-| `/faq/`               | `FAQPage` (16 visible questions) + `BreadcrumbList`                                    |
-| `/guides/`            | `CollectionPage` + `BreadcrumbList`                                                    |
-| `/guides/{slug}/`     | `Article` + `Person` + `BreadcrumbList` + `FAQPage` from the `faq` block               |
-| `/service-areas/`     | `CollectionPage` + `BreadcrumbList`                                                    |
-| `/about/` `/contact/` | `AboutPage` / `ContactPage` + `BreadcrumbList`                                         |
-| `/locations/{slug}/`  | `Service` with `areaServed` + `BreadcrumbList` (silo not built)                        |
+| Route                     | Emit                                                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                       | `GeneralContractor` (layout) + `WebSite` — no `FAQPage` (owned by `/faq/`)                                                                   |
+| `/services/{slug}/`       | `Service` + `WebPage`(author, dateModified) + `Person` + `BreadcrumbList` + `FAQPage`                                                        |
+| `/services/{slug}/{job}/` | `Service` (absolute `url`) + `WebPage`(dateModified; author only if approved) + `Person` only if approved + `BreadcrumbList` (4) + `FAQPage` |
+| `/services/`              | `CollectionPage` + `BreadcrumbList`                                                                                                          |
+| `/pricing/`               | `WebPage` + `BreadcrumbList` — no `FAQPage` (since 2026-09-01), no `Offer`/`OfferCatalog` (no prices)                                        |
+| `/faq/`                   | `FAQPage` (15 visible questions) + `BreadcrumbList`                                                                                          |
+| `/guides/`                | `CollectionPage` + `BreadcrumbList`                                                                                                          |
+| `/guides/{slug}/`         | `Article` + `Person` + `BreadcrumbList` + `FAQPage` from the `faq` block                                                                     |
+| `/service-areas/`         | `CollectionPage` + `BreadcrumbList`                                                                                                          |
+| `/about/` `/contact/`     | `AboutPage` / `ContactPage` + `BreadcrumbList`                                                                                               |
+| `/locations/{slug}/`      | `Service` with `areaServed` + `BreadcrumbList` (silo not built)                                                                              |
 
 ## Location pages, when the silo is built
 
@@ -103,7 +122,9 @@ Fourteen of them would imply fourteen premises that don't exist and is a recogni
    structured-data policy violation and a Rich Results failure. Do not add the markup — not even to
    "test it". Real reviews first (see `docs/business-facts.md` §B), schema after.
 2. **Schema must match visible content.** A `FAQPage` question not rendered on the page is a
-   violation. `Offer` values must equal the visible price table. Never mark up hidden content.
+   violation. There is no visible price anywhere, so there is no `Offer`, `price` or
+   `priceSpecification` anywhere. `author` appears only where the byline is visible. Never mark up
+   hidden content.
 3. **`FAQPage` only where FAQs are visible.** `/`, `/faq/` and `/pricing/` all render the full `faqs`
    array unconditionally, so all three _qualify_ — but since 2026-09-01 only `/faq/` emits it, because
    three URLs marking up the same six Q&As competed for one entity. One `FAQPage` per distinct Q&A set. If `components/Faq.tsx` ever becomes a conditionally
@@ -123,8 +144,9 @@ Fourteen of them would imply fourteen premises that don't exist and is a recogni
 
 - [ ] Every nested route emits `BreadcrumbList` built from the same array the UI renders.
 - [ ] Every `FAQPage` question is visible on the page.
-- [ ] `author` on a `WebPage`/`Article` node only where a visible byline names the same person, with the `Person` node emitted on that page.
-- [ ] `Offer` values equal the rendered price table.
+- [ ] `author` on a `WebPage`/`Article` node only where a visible byline names the same person, with the `Person` node emitted on that page — on job pages only once `ownerApproved` is set.
+- [ ] Job pages: `Service` with the absolute canonical `url`, `dateModified` from the job, a 4-item `BreadcrumbList`.
+- [ ] No `Offer`, `OfferCatalog`, `price` or `priceSpecification` anywhere.
 - [ ] No `Review` or `AggregateRating` without a public source URL.
 - [ ] The business node appears exactly once, from the layout.
 - [ ] `@id`s match the canonical.
@@ -133,8 +155,14 @@ Fourteen of them would imply fourteen premises that don't exist and is a recogni
 
 ```bash
 grep -rL 'application/ld+json' out --include=index.html          # pages with no schema
-grep -rl 'BreadcrumbList' out --include=index.html | wc -l       # expect 18
+grep -rl 'BreadcrumbList' out --include=index.html | wc -l       # expect 22
+grep -rl 'FAQPage' out --include=index.html | wc -l              # expect 14 — never / or /pricing/
 grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html   # expect none
+grep -rlE 'OfferCatalog|"@type":"Offer"|priceSpecification' out --include=index.html  # expect none
+diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
+     <(grep -rlF '"author":{"@id"' out --include=index.html | sort)   # expect no output
 ```
+
+(Before the job pages are in the export the counts are 18 and 10.)
 
 Then run Google's Rich Results Test on one URL per route type. Zero errors is the bar.

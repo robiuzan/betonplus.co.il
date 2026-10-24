@@ -12,12 +12,23 @@ CTA banner).
 
 | Page type                               | Floor | Current state                                                                      |
 | --------------------------------------- | ----- | ---------------------------------------------------------------------------------- |
-| Service page                            | 450   | ✅ 456–574 unique-to-page words since 2026-08-17 (`serviceDepth` in `lib/site.ts`) |
-| Location page                           | 350   | — the silo does not exist yet                                                      |
+| Service page (pillar)                   | 450   | ✅ 456–574 unique-to-page words since 2026-08-17 (`serviceDepth` in `lib/site.ts`) |
+| Job page (`/services/<pillar>/<job>/`)  | 600   | 🟡 4 built 2026-10-24 on branch `seo-job-pages-wave-1`, not deployed (`lib/jobs/`) |
+| Location page                           | 350   | — the silo does not exist yet (Sprint 9 wave 3, gated — roadmap)                   |
 | Index (`/services/`, `/service-areas/`) | 250   | ✅ 377 / 434 unique words (waves 3–4)                                              |
-| `/pricing/` `/about/` `/faq/`           | 300   | ✅ 602 / 525 / 850 unique words (waves 3–4)                                        |
+| `/pricing/` `/about/` `/faq/`           | 300   | ✅ 602 / 525 / 850 unique words (waves 3–4); `/pricing/` rewritten 2026-10-24      |
 | Article (`/guides/`)                    | 900   | ✅ hub + 4 articles shipped 2026-09-06, each over the floor (`lib/articles/`)      |
 | Legal pages                             | none  | ✅ `/privacy/`, `/accessibility/` are fine as they are                             |
+
+`/pricing/` lost its price table on 2026-10-24 (§6) and became "ממה מורכב המחיר" — re-measure it
+against its 300 floor before the next deploy.
+
+**The job-page floor is measured on the export, not on the data.** `npm run check:depth` (after
+`npm run build`) reads every `out/services/<pillar>/<job>/index.html`, splits the text inside `<main>`
+into its text runs, and drops every run that also appears on another job page or on a pillar page —
+the CTA card, the shared checklist headings, the sibling-job cards, the breadcrumb. What remains is the
+copy only that page carries; it must reach 600 words. The script exits 1 below the floor. Run it before
+every deploy that adds or edits a job page.
 
 Word count alone is not the bar — **generic reassurance does not count toward it.** "מקצועיים,
 אמינים, בזמן" is chrome wearing the costume of content. What counts: tolerances, concrete thickness
@@ -26,7 +37,7 @@ neighbour experiences, what gets left behind, what the customer must prepare.
 
 ---
 
-## 2. The doorway test — mandatory for every service and location page
+## 2. The doorway test — mandatory for every service, job and location page
 
 > Replace the service name (or the city name) with a different one. Is the page now correct and
 > publishable for that other service/city? **If yes, it does not ship.**
@@ -36,6 +47,13 @@ only true for that service (a lintel and a bearing-wall decision for openings; w
 post-tensioned cables for coring; two-floor work and the piece-that-must-not-fall for slabs; the
 no-depth-limit cable and pulley safety zone for wire sawing; separate-then-dismantle for demolition).
 Re-run the swap test whenever a page is edited — it is easy to regress into shared reassurance.
+
+For a **job** page, the swap is against its **sibling jobs**: replace "פתיחת דלת" with "פתיחת חלון"
+(or "קידוח בטון למזגן" with a dryer vent). If the page still reads as correct, it is a template, not a
+page. Each job page must carry substance that is only true for that job — for a door, the rough
+opening against the door leaf and the threshold cut; for a window, the facade as common property; for
+an AC hole, the installer's lines and the outward slope; for a wall removal, the partition-or-bearing
+check and the debris route.
 
 For a **location** page (none exist yet), passing requires **three or more** true, specific items:
 
@@ -65,10 +83,46 @@ in [business-facts.md](business-facts.md) §E rather than padding.
 6. Dust, water, noise and vibration — what the customer and the neighbours actually experience.
 7. Safety and structure — when a קונסטרוקטור sign-off is required. **Never imply one isn't needed.**
 8. Process (already present — keep).
-9. Price, **interpolated from `services[].priceFrom`**, never restated as a literal.
+9. **No price figure** (§6). What drives the price is answered on `/pricing/` and in each job page's
+   checklist; link there.
 10. 3–5 service-specific FAQs → `FAQPage`.
-11. Related services + (once they exist) related locations.
-12. CTA.
+11. **"עבודות נפוצות"** — a card for each of its job pages, in the static HTML (`jobsForService()`).
+12. Related services + (once they exist) related locations.
+13. CTA — the `ServiceCtaCard` keeps the `sidebar-*` ids.
+
+### Job page (`/services/<pillar>/<job>/`, since 2026-10-24)
+
+One page per real job people search for, under the pillar it belongs to. Data in
+`lib/jobs/<name>.ts`, registered in `lib/jobs/index.ts`, which **fails the build** on an unknown
+pillar, a non-ASCII slug, an answer block that is not first, a missing or second `faq` block, an
+unknown related job or guide, or an in-copy link to a page that is not built.
+
+1. `<h1>` = the searched phrase this page owns. The phrase is recorded in the query-ownership table in
+   [keyword-map.md](keyword-map.md) **before drafting** — one URL owns each query.
+2. `metaTitle` is the **bare** subject; the layout template adds `| בטון פלוס`. Never append the
+   brand and never pass `absoluteTitle`.
+3. **Answer block first** (§5) — its first sentence states the scope: which job, in what element, and
+   what this page does not cover.
+4. **One decision table** (`table` block → `CompareTable`) — the choice this job turns on, e.g.
+   partition vs bearing wall. One table per question; never repeat a table another page already owns.
+5. **Rules section** — permits, consent, Home Front Command, noise — written under the legal-content
+   policy in §6.
+6. **Method for this job** — not the pillar's method restated.
+7. **Included / not included.**
+8. **Prep, "what to send us" and price factors** — `quoteChecklist` and `priceFactors`, rendered by
+   the shared `JobQuoteChecklist` ("מה לשלוח לנו כדי לקבל הצעה" · "ממה מורכב המחיר"). Qualitative
+   only — **never a figure**.
+9. **4–6 FAQs** (one `faq` block) → `FAQPage`.
+10. **Sources** — `sources` → `SourcesList` ("מקורות"), rendered after the FAQ with the fixed line
+    "מידע כללי ולא ייעוץ משפטי, נכון ל-dd/mm/yyyy" (§6).
+11. **Related** — up to its pillar (breadcrumb, the "חלק מהשירות" line under the hero, and at least
+    one in-copy anchor), sideways to 2–3 sibling jobs (`relatedJobs`), out to 1–3 guides
+    (`relatedGuides`; the guide shows the job back under "עבודות קשורות").
+12. **CTA** — `ServiceCtaCard` with the `jobcard-*` ids, body CTAs `job-*`, the final banner
+    `finalcta-*`; the WhatsApp link is prefilled with the job (`whatsappText`), so the lead says which
+    page it came from.
+13. Visible dates (`datePublished`, `dateModified`) — and the byline **only after the owner signs the
+    page off** (§6).
 
 ### Location page (when the silo is built)
 
@@ -92,6 +146,11 @@ municipal hours — and link contextually into its children.
   מסירה נקייה · הצעת מחיר ברורה.
 - **Avoid:** "זול", unevidenced superlatives ("המובילים בישראל"), exclamation spam, and — specifically
   for this trade — any phrasing that implies structural work can skip engineering approval.
+- **Avoid promises nobody has confirmed:** "מענה מהיר", "במהירות", "ללא התחייבות" — removed from
+  `CtaBanner`, the CTA card, `ContactSection`, `/contact/` and `/thank-you/` on 2026-10-24. They return
+  only if the owner confirms a real policy ([business-facts.md](business-facts.md) §C, Q8).
+- **"קבלן"** only in neutral use — "מחפשים קבלן ניסור בטון?" — never a claim about licensing or
+  registration the business has not documented.
 - Emoji: a `✓` inside a UI element is fine; never in body copy.
 - **Register reference:** _"פותחים את הפתח בדיוק במקום ובמידה — חיתוך יהלום נקי, בלי סדקים ובלי לסכן
   את יציבות הקיר."_
@@ -100,13 +159,17 @@ municipal hours — and link contextually into its children.
 
 ## 5. The answer block (AEO)
 
-Every service page, location page and article opens with one:
+Every service page, job page, location page and article opens with one:
 
 - Directly under a **question-form heading** (`<h2>כמה עולה ניסור בטון?`).
 - **40–60 words.** Shorter reads thin; longer stops being liftable.
 - **Complete in the first sentence.** No "יש כמה גורמים" preamble.
 - Self-contained — no pronouns pointing outside the block.
-- Contains the concrete number, range or duration where one exists **and is confirmed**.
+- Contains the concrete number, range or duration where one exists **and is confirmed** — never a
+  price (§6).
+
+The example shows the **format** only. Its duration is not a confirmed fact about this business —
+typical durations are owner question Q6 ([business-facts.md](business-facts.md) §K). Do not copy it.
 
 ```
 ## כמה זמן לוקח לפתוח פתח בקיר בטון?
@@ -123,13 +186,88 @@ hidden. `components/Faq.tsx` renders every answer unconditionally today — keep
 
 ## 6. Claims — what may be stated as fact
 
-**Free to state** (sourced in the roster manifest or `lib/site.ts`):
+**Free to state** (identity and NAP from the roster manifest, ✅ in
+[business-facts.md](business-facts.md)):
 
 - The brand name, the phone, the email, the hours as published.
-- The services offered and what each one is.
-- "משנת 2005" / "מעל 20 שנה" — **only while `foundedYear: 2005` stands**; it is owner-asserted.
+- The services offered and what each one is — and the jobs the owner has confirmed (business-facts
+  §H).
 - The service area as `schema.areaServed` states it.
-- The starting prices **exactly as `services[].priceFrom` holds them**, with the disclaimer.
+
+"משנת 2005" / "מעל 20 שנה" stays on the surfaces that already carry it **only while
+`foundedYear: 2005` stands** — it is owner-asserted and 🔶 (business-facts §A, Q7). **No new page
+promotes it.**
+
+### No price figures (owner decision 2026-10-22)
+
+The site publishes **no price figure anywhere** — not in copy, titles, meta descriptions, FAQs,
+tables, schema, `llms.txt` or a WhatsApp prefill. The two 🔶 prices that used to ship
+(`₪150 למ״ר`, `₪190 למ׳`) were removed 2026-10-24 together with `services[].priceFrom` and the
+`priceOf` / `priceLabel` / `priceAmount` helpers.
+
+What a page **may** say about price:
+
+- **What drives it** — thickness, reinforcement, access, water and power, debris removal, the number
+  of openings — qualitatively (job pages: `priceFactors`).
+- **How the trade commonly prices** — `pricingBasis` on `/pricing/`, worded "איך נהוג לתמחר בענף",
+  never "we": the unit this business quotes is still 🔶 (business-facts §C, Q2).
+- **What to send for a quote** (job pages: `quoteChecklist`).
+
+A figure comes back only with a **new owner decision recorded in business-facts §C first**. Both
+greps must print nothing:
+
+```bash
+grep -rnE '₪ ?[0-9]|[0-9] ?(₪|ש״ח|ש"ח|שקל)' out/
+grep -rnE 'החל מ-|מחיר התחלתי|מחירי פתיחה|מחירי התחלה|המחיר ההתחלתי' app components lib
+```
+
+### Where a new fact may come from (the sourcing rule)
+
+A fact in a new or edited page comes from exactly one of three places:
+
+1. A **✅ row** in [business-facts.md](business-facts.md).
+2. A **primary source, cited by URL** — the law via Nevo or the Knesset legislation database,
+   oref.org.il, gov.il, a municipal page, a manufacturer's manual.
+3. **The owner**, recorded in business-facts before the copy ships.
+
+**Never** from a 🔶 line in `lib/site.ts`, a competitor's page, a directory (Midrag, d.co.il, pro.co.il)
+or a forum poll — the Sprint 9 research (2026-10-22/24) found competitors and directories
+contradicting themselves on prices, wall thicknesses and ממ״ד rules. A number without a primary source
+is written qualitatively: "the duct size is in your dryer's manual — we drill to it", not a guessed
+diameter.
+
+**Owner-confirmed jobs only.** Nothing may imply drilling or sawing an **existing** ממ״ד, a hydraulic
+tool, stitch drilling, block-wall jobs, a pricing unit or a list of bit sizes until the owner answers
+the matching question (business-facts §H and §K, Q1–Q5).
+
+### Legal content — rules, permits, Home Front Command, noise
+
+Every sentence that states a rule has four parts:
+
+1. **The rule with its conditions** — never the headline alone. The exempt-works regulations' AC
+   opening (reg 19) is stated together with reg 2's general conditions and reg 4(a) (an exemption is
+   no defence against a civil claim); the model bylaws' s.2 together with s.64 (they apply only where
+   no registered bylaw covers the point).
+2. **Who decides** — הוועדה המקומית, פיקוד העורף, האסיפה הכללית, the structural engineer. Never this
+   business, and never the reader alone.
+3. **The line "מידע כללי ולא ייעוץ משפטי, נכון ל-dd/mm/yyyy"** — rendered by `SourcesList` with the
+   page's `dateModified` whenever the page has `sources`.
+4. **A link to the official text** in the page's `sources` (Nevo, the Knesset legislation database,
+   oref.org.il, gov.il, the municipality).
+
+**Time-limited rules** (a temporary order, an expiring track) get a **watch row** in business-facts §I
+and are re-checked at source **before every deploy that touches that copy**. The first one: the ממ״ד
+permit-exemption temporary order, valid until 26.10.2026.
+
+### The byline — sign-off before signature
+
+A page shows **"מאת אור שוורץ"** — and carries `author` → `#owner` plus the `Person` node — **only
+after he has read and approved that page**, logged in business-facts §J. Until then the page ships
+**unsigned** with its dates, or waits. Job pages implement this with `ownerApproved` in
+`lib/jobs/<name>.ts`. The four guides and the five service pages already carry his byline; whether he
+reviewed them is not on record (§J, Q9).
+
+### Gated claims and hard nos
 
 **Gated — needs a row in [business-facts.md](business-facts.md) and a `// 🔶 confirm` marker:**
 
@@ -139,6 +277,7 @@ hidden. `components/Faq.tsx` renders every answer unconditionally today — keep
 - Any coverage claim beyond `areaServed` — especially "פריסה ארצית".
 - Any warranty term.
 - Any superlative or comparative against competitors.
+- Any duration, response time or availability promise ("מענה מהיר", "ללא התחייבות" — §4).
 
 **Never, under any circumstance:**
 
@@ -146,6 +285,7 @@ hidden. `components/Faq.tsx` renders every answer unconditionally today — keep
   the build gate greps for their names — any reappearance is a stop-ship.
 - Present a stock or generated image as this business's own work.
 - Fill a 🔶 with an industry-typical number because it "sounds right".
+- Put the owner's name on a page he has not approved.
 
 ---
 
@@ -153,21 +293,34 @@ hidden. `components/Faq.tsx` renders every answer unconditionally today — keep
 
 - Hebrew only in user-facing strings; no mid-sentence language mixing. An English equipment term gets
   its own clause (as `ניסור בכבל יהלום (Wire Saw)` already does).
-- Israeli formats: `055-6601006`, `₪` with the number, `dd/mm/yyyy`, en dashes in ranges (`2–4 שעות`).
+- Israeli formats: `055-6601006`, `dd/mm/yyyy`, en dashes in ranges (`2–4 שעות`). (`₪` goes with
+  the number — but no price figure is published, §6.)
 - Hebrew abbreviations use גרש `׳` and גרשיים `״` — `למ״ר`, `למ׳`, `ס״מ`, `צד ג׳`. Never ASCII `'` `"`.
-- Write the plain value in `lib/site.ts` — the component adds `dir="ltr"` isolation. Never put markup
-  in the content file.
-- Copy lives in `lib/site.ts`, never in JSX.
+- Write the plain value in the content file — the component adds `dir="ltr"` isolation. Never put
+  markup in the content file.
+- Copy lives in `lib/site.ts`, `lib/articles/` or `lib/jobs/` — never in JSX.
 
 ---
 
 ## 8. Before publishing
 
-- [ ] Meets the §1 floor with **specific** content.
-- [ ] Passes the §2 substitution test.
-- [ ] Opens with a §5 answer block.
-- [ ] Every claim is either free (§6) or carries a 🔶 and a business-facts row.
-- [ ] Prices interpolated, never retyped.
-- [ ] 2–3 contextual in-copy links with descriptive Hebrew anchors.
+- [ ] Meets the §1 floor with **specific** content — job pages: `npm run check:depth` passes (≥600
+      unique-to-page words on `out/`).
+- [ ] Passes the §2 substitution test — job pages against their sibling jobs.
+- [ ] Opens with a §5 answer block — job pages: the scope in its first sentence.
+- [ ] Owns its query in the [keyword-map.md](keyword-map.md) §8 ownership table, and no other URL targets
+      it.
+- [ ] Every claim is either free (§6) or carries a 🔶 and a business-facts row; every new fact comes
+      from a ✅ row, a primary source cited by URL, or the owner.
+- [ ] **No price figure** — both §6 greps print nothing.
+- [ ] No unconfirmed promise ("מענה מהיר", "במהירות", "ללא התחייבות").
+- [ ] Every legal sentence has its conditions, who decides, the "מידע כללי ולא ייעוץ משפטי, נכון ל-"
+      line and an official link; a time-limited rule has its business-facts §I watch row.
+- [ ] A byline only if the owner's sign-off is logged in business-facts §J.
+- [ ] No frozen sentence touched — the sentences the approved announcement-bar lines quote
+      (`content/live/_campaigns.mjs`, each line's `source`) stay verbatim, unsplit by a link, and
+      visible; `node scripts/live/check-live-register.mjs` passes after any content edit.
+- [ ] 2–3 contextual in-copy links with descriptive Hebrew anchors — to pages that are built
+      (`scripts/check-links.mjs` fails the build otherwise).
 - [ ] Hebrew punctuation correct; LTR islands isolated.
 - [ ] `npm run lint && npm run typecheck && npm run format:check && npm run build` clean.

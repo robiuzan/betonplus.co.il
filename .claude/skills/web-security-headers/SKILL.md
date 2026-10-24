@@ -92,9 +92,14 @@ bug.
 
 ## `public/_redirects`
 
-Also available on Cloudflare Pages, and also absent. Relevant the moment any route is renamed — a
-rename without a 301 discards every ranking signal the old URL holds. Betonplus's slugs are ASCII and
-stable, so there is nothing to redirect today.
+Read by Cloudflare Pages like `_headers`, and live. It holds `/reviews/` → `/` (2026-08-17, with and
+without the slash) and, since 2026-10-24, one **exact** 301 per meaningful old WordPress URL —
+`/מחירון/`→`/pricing/`, `/אודות/`→`/about/`, `/שירותים/`→`/services/`, `/אזורי-שירות/`→`/service-areas/`,
+`/services/שירות-1/`→`/services/`, `/locations/תל-אביב/`→`/service-areas/` — each written in upper-
+and lower-case percent-hex, with and without the trailing slash, because the request form is not
+guaranteed. **No wildcard**: `/locations/*` is reserved for the city pages, and out-of-area old city
+URLs stay 404. A rename without a 301 discards every ranking signal the old URL holds, so any future
+rename adds its rule here in the same commit. Verify with `curl` after deploy (`/qa-build-gate` §13).
 
 ## The lead form
 

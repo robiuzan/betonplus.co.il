@@ -18,9 +18,9 @@ export default function CompareTable({
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>
           <tr className="bg-brand text-white">
-            {head.map((h) => (
+            {head.map((h, i) => (
               <th
-                key={h}
+                key={i}
                 scope="col"
                 className="p-4 text-start font-heading text-sm font-bold sm:text-base"
               >
@@ -30,19 +30,20 @@ export default function CompareTable({
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
-          {rows.map((row) => (
-            <tr key={row[0]} className="bg-white">
+          {/* Index keys: decision tables repeat cell values (כן / לא / —), and the order is fixed. */}
+          {rows.map((row, r) => (
+            <tr key={r} className="bg-white">
               {row.map((cell, i) =>
                 i === 0 ? (
                   <th
-                    key={cell}
+                    key={i}
                     scope="row"
                     className="p-4 text-start align-top font-semibold text-brand"
                   >
                     {cell}
                   </th>
                 ) : (
-                  <td key={cell} className="p-4 align-top text-sm leading-relaxed text-ink/90">
+                  <td key={i} className="p-4 align-top text-sm leading-relaxed text-ink/90">
                     {cell}
                   </td>
                 ),

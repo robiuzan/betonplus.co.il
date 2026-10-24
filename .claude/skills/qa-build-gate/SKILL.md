@@ -23,18 +23,28 @@ way. Deleting files from `out/` afterwards is NOT the fix.
 All four commands must pass. `format:check` is included because a Stop hook formats changed files — an
 unformatted file means something bypassed it.
 
+`npm run build` is itself several gates. `prebuild` runs the live-kit checks (`check-live-copy` →
+`check-live-register` → `check-live-schedule`); loading `lib/jobs/index.ts` validates the job registry
+(unknown pillar, non-ASCII slug, missing related job or guide, misplaced answer/faq block, an in-copy
+link to an unbuilt route — each throws); `postbuild` runs `check-titles.mjs`, **`check-links.mjs`**
+(any `href="/…"` in `out/` whose target page is not in the export fails the build) and
+`check-live-out`. Never build with `LIVE_DRAFT=1` for a deploy.
+
 ## 2. Route count
 
 ```bash
-find out -name index.html | wc -l          # expect 22 (19 content incl. /guides/ + 4 articles, + /thank-you/ + /404/ + /_not-found/)
-grep -c '<url>' out/sitemap.xml            # expect 19 (9 static + 5 services + hub + 4 articles; Hebrew locs percent-encoded)
+find out -name index.html | wc -l          # expect 26: 23 content routes + /thank-you/ + /404/ + /_not-found/
+find out -name '*.html' | wc -l            # expect 27: the 26 above + out/404.html
+ls out/services/*/*/index.html | wc -l     # expect 4 job pages
+grep -c '<url>' out/sitemap.xml            # expect 23: 10 static (incl. /guides/) + 5 services + 4 guides + 4 jobs
 test -f out/robots.txt && echo ok
 test -f out/_headers && test -f out/_redirects && echo ok   # edge files ship with the export
 ```
 
-If the counts move, something was added or dropped. Reconcile before shipping. The sitemap derives
-from `staticRoutes` in `lib/site.ts` plus `services` (since 2026-08-17) — a new static page must be
-added to `staticRoutes` or it silently misses the sitemap; this parity check is what catches that.
+Before the job pages (wave 0 alone) the numbers were 22 / 23 / 0 / 19. If the counts move, something
+was added or dropped. Reconcile before shipping. The sitemap derives from `staticRoutes` in
+`lib/site.ts`, `services`, `articles` (`lib/articles`) and `jobs` (`lib/jobs`) — a new static page must
+be added to `staticRoutes` or it silently misses the sitemap; this parity check is what catches that.
 
 ## 3. Titles — uniqueness and the brand count
 
@@ -49,6 +59,20 @@ The second command must return **nothing** — the historical `/about/` doubled-
 
 Note the homepage title legitimately appears three times: `/`, `/404/` and `/_not-found/` inherit the
 layout default.
+
+**The search-language titles of 2026-10-24 must hold.** The retired titles are kept in
+`docs/keyword-map.md` for a deliberate rollback only; none may reappear by accident:
+
+```bash
+grep -rhoE '<title>[^<]*</title>|<h1[^>]*>[^<]*</h1>' out --include=index.html \
+  | grep -F -e 'ניסור בטון וקידוח יהלום מדויק' -e 'קידוח יהלום / קידוח ליבות' \
+            -e 'הריסה מבוקרת ופירוק אלמנטי בטון' -e 'אזורי שירות — ניסור בטון בגוש דן' \
+            -e 'מחירון ניסור וקידוח בטון'                      # expect nothing
+grep -o '<title>[^<]*</title>' out/index.html                  # בטון פלוס | ניסור וקידוח בטון ביהלום
+```
+
+Job pages use the layout template (their `metaTitle` is bare); pillar pages use `absoluteTitle`.
+The longest rendered title is 56 characters (two guides, 2026-10-24) — keep new ones under ~60.
 
 ## 4. Canonicals
 
@@ -72,14 +96,29 @@ Expect no output.
 
 ```bash
 grep -rL 'application/ld+json' out --include=index.html   # expect empty
-grep -rl 'BreadcrumbList' out --include=index.html | wc -l  # expect 18 (all content but / and /thank-you/)
+grep -rl 'BreadcrumbList' out --include=index.html | wc -l  # expect 22 (all 23 content routes but /)
+grep -o '"@type":"ListItem"' out/services/wall-sawing/door-opening/index.html | wc -l  # expect 4 (בית › שירותים › pillar › job)
 grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html  # expect NONE
-grep -rL '"author":{"@id"' out/services out/guides --include=index.html      # expect only the hub index — bylines (roadmap 5.3)
-grep -rl 'FAQPage' out --include=index.html | wc -l                          # expect 10 (/faq/ + 5 services + 4 articles; never / or /pricing/)
+grep -rl 'FAQPage' out --include=index.html | wc -l       # expect 14 (/faq/ + 5 services + 4 guides + 4 jobs)
+grep -l 'FAQPage' out/index.html out/pricing/index.html   # expect NONE — never / or /pricing/
+grep -rlE 'OfferCatalog|"@type":"Offer"|priceSpecification' out --include=index.html  # expect NONE — no prices
 ```
 
 Any `Review` or `AggregateRating` without a verifiable public source is a **stop-ship**, not a warning
 (`docs/schema-graph.md` §4).
+
+**Bylines follow approval.** A page may show "מאת אור שוורץ" — and carry `author` + the `Person` node —
+only after the owner has approved it (logged in `docs/business-facts.md` §A; on a job page,
+`ownerApproved` in `lib/jobs/<slug>.ts`). The visible byline and the schema `author` must cover
+exactly the same pages:
+
+```bash
+diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
+     <(grep -rlF '"author":{"@id"' out --include=index.html | sort)   # expect no output
+grep -n 'ownerApproved' lib/jobs/*.ts    # each hit needs a matching row in the sign-off log
+```
+
+Today the 5 pillars and 4 guides carry the byline and the 4 job pages do not (none approved yet).
 
 ## 7. The fabricated-review check — betonplus-specific
 
@@ -91,6 +130,47 @@ These are the three **invented** testimonials that were removed 2026-08-17 toget
 `/reviews/` route (backlog §7.1). The grep must return **nothing** — any hit means fabricated content
 came back, which is a **stop-ship**, full stop. A fabricated review is a Google spam-policy violation
 and a consumer-protection exposure; reviews may only return as real, attributed quotes.
+
+## 7b. Frozen sentences
+
+Eight sentences are quoted by the owner-approved announcement-bar lines (`content/live/`, CLAUDE.md
+§14). `check-live-out` fails the build if one disappears, but run this after any content edit so the
+miss is named — every line must print `ok`:
+
+```bash
+check() { if grep -qF -- "$1" "out$2index.html"; then echo "ok   $2"; else echo "MISS $2 :: $1"; fi; }
+check 'שלחו תמונה של הקיר בוואטסאפ ונגיד לכם אם זה ניסור, הריסה, או קודם מהנדס.' /guides/sawing-vs-demolition/
+check 'מתי צריך אישור קונסטרוקטור לפתיחת פתח?' /guides/engineer-approval/
+check 'במחיצה שאינה נושאת אין צורך במהנדס, אבל כשיש ספק אם הקיר נושא, הספק עצמו הוא הסיבה להזמין אותו.' /guides/engineer-approval/
+check 'ניסור יהלום שקט יחסית ובלי רעידות, אבל הוא עדיין עבודה שנשמעת, ותיאום מראש חוסך תלונות באמצע היום.' /guides/engineer-approval/
+check 'אמרו לנו מה צריך לעבור בחור ואנחנו נתאים את קוטר הקידוח, כולל מרווח לשרוול ולאיטום.' /services/core-drilling/
+check 'מקטרים קטנים למעבר כבל או צינור בודד ועד קטרים גדולים למעברי תעלות מיזוג ואוורור.' /services/core-drilling/
+check 'תוכנית קודם, ניסור לפיה, ואז המבנה בטוח.' /guides/opening-and-stability/
+check 'ניסור בטון או הריסה — מה מתאים לפתח שלי?' /guides/sawing-vs-demolition/
+node scripts/live/check-live-register.mjs
+```
+
+A `MISS` means a sentence was edited, split by a link or moved off its page. Restore it verbatim —
+never edit `content/live/*.mjs` to match new copy; that needs a new owner approval.
+
+## 7c. No prices, no unsourced promises
+
+The owner decided on 2026-10-22 that the site publishes **no price figures** (`docs/business-facts.md`
+§C); `public/llms.txt` tells answer engines so. A figure anywhere contradicts both. Every command must
+print **nothing** — currency before the number, currency after it, the starting-price phrases, then
+the promise words removed 2026-10-24:
+
+```bash
+grep -rlE '₪ ?[0-9]|[0-9] ?(₪|ש״ח|ש"ח|שקל)' out --include=index.html
+grep -rnE '₪ ?[0-9]|[0-9] ?(₪|ש״ח|ש"ח|שקל)' app components lib
+grep -rnE 'החל מ-|מחיר התחלתי|מחירי פתיחה|מחירי התחלה|המחיר ההתחלתי' app components lib
+grep -rnE 'מענה מהיר|ללא התחייבות' app components lib
+```
+
+`במהירות` is not in the last grep because the copy uses it descriptively ("הכבל נע במהירות"); review
+it by hand (`grep -rn 'במהירות' app components lib`) — it is a defect only where it promises our
+response or turnaround. The business node's `priceRange: "₪₪"` comes from the roster manifest and is a
+price-level symbol, not a figure; it does not match these greps.
 
 ## 8. Sitemap parity
 
@@ -119,6 +199,10 @@ comm -23 /tmp/emitted.txt /tmp/linked.txt
 Currently prints only `/404/`, `/_not-found/` and `/thank-you/` (reached by form navigation, not
 links — by design), which is correct. Anything else is a new orphan.
 
+The opposite direction — a link to a page that does not exist — is already a build failure:
+`check-links.mjs` runs in `postbuild` and reads every `href="/…"` in `out/`. If you build some other
+way, run it by hand: `node scripts/check-links.mjs` (expect `every target exists`).
+
 ## 10. Output weight
 
 ```bash
@@ -130,8 +214,19 @@ du -sh out                                            # ~3.9 MB baseline
 
 Spot-check that no page regressed below `docs/content-standards.md` §1. Every content page cleared its
 floor in waves 2–4 (service pages 456–574, `/faq/` 850, `/pricing/` 602, `/about/` 525, `/service-areas/`
-434, `/services/` 377). Measure **unique-to-page** words — strip tags, then subtract the vocabulary
+434, `/services/` 377 — measured before the 2026-10-24 rewrites of `/pricing/` and `/faq/`;
+re-measure those two). Measure **unique-to-page** words — strip tags, then subtract the vocabulary
 common to every page — because raw counts flatter a shared template.
+
+**Job pages are measured by script** — floor 600 unique-to-page words (text shared with any other job
+page or any pillar is dropped):
+
+```bash
+npm run check:depth        # node scripts/check-depth.mjs; exits 1 if any job page is under 600
+```
+
+Then do the swap test by reading: put a sibling job's noun in place of this one's ("חלון" for
+"דלת"). If the page still reads true, it fails the doorway test whatever the count says.
 
 ## 12. No hard-coded font preloads
 
@@ -158,18 +253,31 @@ The GTM check must return **200**. The live `robots.txt` must match `out/robots.
 Cloudflare's managed AI-crawler block is gone since 2026-08-25, and a zone change could silently
 re-inject it with no repo change (`/aeo-answer-content`). Diff, don't assume.
 
+After the deploy that carries the old-WordPress 301s (`public/_redirects`, 2026-10-24), check one
+redirect per target and that `/reviews/` still redirects — each must print `301` and the new path:
+
+```bash
+for p in /%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F/ /%d7%90%d7%95%d7%93%d7%95%d7%aa /services/%D7%A9%D7%99%D7%A8%D7%95%D7%AA-1/ /locations/%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91/ /reviews/; do
+  curl -s -o /dev/null -w "%{http_code} %{redirect_url}  $p\n" "https://betonplus.co.il$p"
+done
+```
+
+New pages (job URLs) must answer **200**; then request indexing for them in Search Console.
+
 ## 14. Auditor sweep
 
 For a substantive change, run the relevant agents against the fresh `out/`:
 
-| Changed                     | Run                  |
-| --------------------------- | -------------------- |
-| metadata, routes, sitemap   | `seo-auditor`        |
-| JSON-LD                     | `schema-auditor`     |
-| copy, claims, imagery       | `eeat-trust-auditor` |
-| components, images, colours | `perf-a11y-auditor`  |
-| headers, form, deps         | `security-auditor`   |
-| any TS/React                | `ts-react-reviewer`  |
+| Changed                         | Run                                                                         |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| metadata, routes, sitemap       | `seo-auditor`                                                               |
+| JSON-LD                         | `schema-auditor`                                                            |
+| copy, claims, imagery           | `eeat-trust-auditor`                                                        |
+| a batch of job pages or guides  | `seo-auditor`, `schema-auditor`, `eeat-trust-auditor`, `aeo-geo-strategist` |
+| CTAs, the form, quote checklist | `cro-conversion-auditor`                                                    |
+| components, images, colours     | `perf-a11y-auditor`                                                         |
+| headers, form, deps             | `security-auditor`                                                          |
+| any TS/React                    | `ts-react-reviewer`                                                         |
 
 ## Stop-ship list
 
@@ -180,8 +288,14 @@ For a substantive change, run the relevant agents against the fresh `out/`:
 - **A new fabricated testimonial, name or quote.**
 - A route in `out/` missing from `sitemap.xml`.
 - Any unreferenced file over 1 MB under `out/_next/`.
-- `lint`, `typecheck`, `format:check` or `build` failing.
+- `lint`, `typecheck`, `format:check` or `build` failing (which includes `check-links` and the job
+  registry validation).
 - A live claim that `docs/business-facts.md` marks 🔶.
+- **Any price figure or starting-price phrase** (§7c), or `Offer`/`OfferCatalog` markup.
+- **A frozen sentence missing or changed** (§7b).
+- **A byline or `author` on a page the owner has not approved**, or the two lists disagreeing (§6).
+- A job page under 600 unique words (`npm run check:depth`) or failing the swap test.
+- A retired title back in a `<title>` or `<h1>` (§3).
 
 ## Then
 

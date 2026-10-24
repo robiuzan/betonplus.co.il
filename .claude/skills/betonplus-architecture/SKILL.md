@@ -7,8 +7,9 @@ user-invocable: true
 # betonplus.co.il architecture
 
 בטון פלוס — diamond concrete cutting, coring and controlled demolition, גוש דן והמרכז. Hebrew RTL
-marketing site, 14 indexable routes (+ a noindex `/thank-you/`), Next.js 16 App Router compiled to
-static HTML. Read this before changing anything.
+marketing site, 23 indexable routes (+ a noindex `/thank-you/`) — 9 static pages, the `/guides/` hub
+and its 4 guides, 5 service pillars and, since 2026-10-24, 4 job pages under them — Next.js 16 App
+Router compiled to static HTML. Read this before changing anything.
 
 ## The thing that will confuse you first
 
@@ -19,8 +20,10 @@ betonplus marketing site"), and the migration machinery — `scripts/*.mjs`, `co
 the `snapshot`/`enrich` npm scripts and five dependencies — was **deleted 2026-08-31 in `58d0749`**
 (Sprint 2). Any reference to it you still meet is stale; see `/legacy-wordpress-layer`.
 
-**`lib/site.ts` is the content source — the only one.** `lib/` holds exactly two files: `site.ts`
-(manifest facade + every Hebrew string) and `seo.ts` (metadata + JSON-LD builders).
+**`lib/site.ts` is the content source for the site's facts and shared copy.** `lib/` holds `site.ts`
+(manifest facade + every shared Hebrew string), `seo.ts` (metadata + JSON-LD builders), `articles/`
+(the guides as typed blocks), `jobs/` (the job pages as typed blocks, with a registry that validates
+itself at build time) and `live/` (the byte-locked live-kit, CLAUDE.md §14).
 
 ## The stack, and what it forbids
 
@@ -41,8 +44,9 @@ transpilePackages: ["@ishub/site-kit"],
 `output: "export"` **forbids** `headers()`, `redirects()`, `rewrites()`, middleware, API routes, ISR
 and server actions. Response headers come from `public/_headers` at the Cloudflare edge (HSTS,
 X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, report-only CSP — **live**) and
-redirects from `public/_redirects` (`/reviews/` → `/` 301). If a task seems to need one of the
-forbidden APIs, the answer is at the edge, not in Next (`/web-security-headers`).
+redirects from `public/_redirects` (`/reviews/` → `/` 301, plus exact 301s for six old WordPress
+URLs, 2026-10-24). If a task seems to need one of the forbidden APIs, the answer is at the edge, not
+in Next (`/web-security-headers`).
 
 **Next 16 specifics.** `params` is a `Promise` — `const { slug } = await params` in both
 `generateMetadata` and the page component. Every route sets `export const dynamic = "force-static"`.
@@ -58,14 +62,21 @@ site.config.json          SiteManifest              ← NEVER edit directly
         │
         ▼
 lib/site.ts    manifest · site · services[5] · serviceDepth · relatedServices · serviceAreas[14]
-        │      serviceAreaGroups · navItems · staticRoutes[9] · routeUpdated · owner · faqs
-        │      telHref · whatsappHref · hoursLines · priceLabel/priceAmount · trustStats …
+        │      serviceAreaGroups · navItems · staticRoutes[10] · routeUpdated · owner · faqs
+        │      telHref · whatsappHref · whatsappHrefFor() · hoursLines · pricingBasis · trustStats …
+        ├─► lib/articles/   the 4 guides (typed blocks) + registry
+        ├─► lib/jobs/       the 4 job pages (typed blocks) + registry, validated at build time
         ├─► lib/seo.ts   pageMetadata() · localBusinessJsonLd() · personJsonLd() · serviceJsonLd()
-        │                faqJsonLd() · breadcrumbJsonLd() · webPage/collectionPage/aboutPage/
-        │                contactPageJsonLd() · webSiteJsonLd()   (over @ishub/site-kit/seo)
+        │                jobServiceJsonLd() · articleJsonLd() · faqJsonLd() · breadcrumbJsonLd()
+        │                webPage/collectionPage/aboutPage/contactPageJsonLd() · webSiteJsonLd()
+        │                (over @ishub/site-kit/seo)
         ▼
 app/**/page.tsx  →  components/**
 ```
+
+**No prices.** The owner decided on 2026-10-22 that the site publishes no price figures;
+`priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were deleted 2026-10-24 and
+`/pricing/` explains what drives the cost (`pricingBasis`, in words).
 
 **Identity and NAP go up to the roster. Wording goes in `lib/site.ts`. Layout goes in components.**
 A phone number or service name typed into a component is a bug.
@@ -74,41 +85,50 @@ A phone number or service name typed into a component is a bug.
 
 ```
 app/         layout.tsx (explicit <head> for GTM, LocalBusiness JSON-LD, lang/dir) · page.tsx
-             services/page.tsx · services/[slug]/page.tsx · pricing/ service-areas/ about/ faq/
+             services/page.tsx · services/[slug]/page.tsx · services/[slug]/[job]/page.tsx
+             guides/page.tsx · guides/[slug]/page.tsx · pricing/ service-areas/ about/ faq/
              contact/ privacy/ accessibility/ · thank-you/ (noindex) · not-found.tsx (Hebrew 404)
              sitemap.ts · robots.ts · opengraph-image.tsx · icon.svg · globals.css (.ltr helper)
 components/  ui.tsx (Section, SectionHeading, Button, Logo) · Header (client) · Footer · FloatingCTA
              PageHero · CtaBanner · ContactSection · ContactForm (client) · Hero · TrustBar
              ServicesGrid · WhyUs · ProcessSteps · Faq · ServiceAreasSection · CompareTable
-             Hours (LTR-isolated time ranges) · Byline (author + עודכן date) · Icon · JsonLd
-lib/         site.ts ⭐ · seo.ts ⭐
-scripts/     check-titles.mjs — runs as `postbuild`; fails the build on a doubled brand title
-public/      _headers · _redirects · llms.txt · brand/
+             Hours (LTR-isolated time ranges) · Byline (author + dates) · Icon · JsonLd
+             ArticleBody (typed-block renderer) · ServiceCtaCard (quote card, ctaPrefix)
+             JobQuoteChecklist · SourcesList · live/Live.tsx
+lib/         site.ts ⭐ · seo.ts ⭐ · articles/ · jobs/ · live/ (byte-locked)
+scripts/     check-titles.mjs + check-links.mjs (postbuild) · check-depth.mjs (npm run check:depth)
+             · live/ (the live-kit gates, byte-locked)
+public/      _headers · _redirects · llms.txt · brand/ · assets/live.js
 docs/        the acceptance bars (see below)
 ```
 
 ## Routes
 
-| Route                                                                                                  | Source                                                 | Count |
-| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ | ----- |
-| `/`                                                                                                    | `app/page.tsx`                                         | 1     |
-| `/services/{slug}/`                                                                                    | `app/services/[slug]/page.tsx`                         | 5     |
-| `/services/` `/pricing/` `/service-areas/` `/about/` `/faq/` `/contact/` `/privacy/` `/accessibility/` | own dirs under `app/` — with `/`, the 9 `staticRoutes` | 8     |
-| `/thank-you/`                                                                                          | `app/thank-you/page.tsx` — noindex, not in the sitemap | 1     |
-| `/404/` `/_not-found/`                                                                                 | `app/not-found.tsx`                                    | —     |
-| `/sitemap.xml` `/robots.txt` `/opengraph-image`                                                        | `app/sitemap.ts` `robots.ts` `opengraph-image.tsx`     | —     |
+| Route                                                                                                             | Source                                                  | Count |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----- |
+| `/`                                                                                                               | `app/page.tsx`                                          | 1     |
+| `/services/{slug}/`                                                                                               | `app/services/[slug]/page.tsx`                          | 5     |
+| `/services/{slug}/{job}/`                                                                                         | `app/services/[slug]/[job]/page.tsx` ← `lib/jobs/`      | 4     |
+| `/services/` `/pricing/` `/service-areas/` `/about/` `/faq/` `/contact/` `/privacy/` `/accessibility/` `/guides/` | own dirs under `app/` — with `/`, the 10 `staticRoutes` | 9     |
+| `/guides/{slug}/`                                                                                                 | `app/guides/[slug]/page.tsx` ← `lib/articles/`          | 4     |
+| `/thank-you/`                                                                                                     | `app/thank-you/page.tsx` — noindex, not in the sitemap  | 1     |
+| `/404/` `/_not-found/`                                                                                            | `app/not-found.tsx`                                     | —     |
+| `/sitemap.xml` `/robots.txt` `/opengraph-image`                                                                   | `app/sitemap.ts` `robots.ts` `opengraph-image.tsx`      | —     |
 
-**14 sitemap URLs** (`staticRoutes` 9 + 5 services, derived in `app/sitemap.ts`) and **15 routes
-with an H1** (those 14 + `/thank-you/`). All emitted slugs are ASCII. `/reviews/` was removed
-2026-08-17 (fabricated testimonials) — there is no `reviews` export and no `Reviews` component.
-**There is no location silo** — `serviceAreas` is a typed `ServiceArea[]` (Hebrew `slug`, `name`,
-`kind`, `prefixed`) rendered as deliberately unlinked chips; `slug` is reserved for
-`/locations/[city]/`. That is the biggest structural gap (`/local-seo-il`, `/new-city`).
+**23 sitemap URLs** (`staticRoutes` 10 + 5 services + 4 guides + 4 jobs, derived in
+`app/sitemap.ts`; 19 before the job pages) and **24 routes with an H1** (those 23 + `/thank-you/`);
+the export holds 26 `index.html` files. All emitted slugs are ASCII — Next 16.2.9's static export
+aborts on a Hebrew dynamic param. `/reviews/` was removed 2026-08-17 (fabricated testimonials) —
+there is no `reviews` export and no `Reviews` component. **There is no location silo** —
+`serviceAreas` is a typed `ServiceArea[]` (`slug`, `name`, `kind`, `prefixed`) rendered as
+deliberately unlinked chips; its `slug` values must become ASCII before `/locations/[city]/` exists.
+That is the biggest structural gap left (`/local-seo-il`, `/new-city`).
 
 ## The two metadata mechanisms
 
-`app/layout.tsx` sets `title.template = "%s | בטון פלוס"`. Static pages pass a bare subject to
-`pageMetadata()` and let the template append the brand. **Service pages pass `absoluteTitle: true`**
+`app/layout.tsx` sets `title.template = "%s | בטון פלוס"`. Static pages, guides and job pages pass a
+bare subject to `pageMetadata()` and let the template append the brand. **Service pages pass
+`absoluteTitle: true`**
 with a `metaTitle` that already carries the brand. Both are correct; mixing them produces a doubled
 suffix — which `scripts/check-titles.mjs` now catches at `postbuild`. See `/seo-metadata`.
 
@@ -128,7 +148,9 @@ The page-type nodes (`WebSite`, `Person`, `WebPage`…) have no kit builder and 
 ## Commands
 
 ```
-npm run dev · build (→ postbuild: scripts/check-titles.mjs) · lint · typecheck · format · format:check
+npm run dev · build (prebuild: live-kit gates → next build → postbuild: check-titles, check-links,
+check-live-out) · check:depth (job pages ≥600 unique words, after a build) · lint · typecheck
+· format · format:check
 ```
 
 Build gate: `npm run lint && npm run typecheck && npm run format:check && npm run build`.

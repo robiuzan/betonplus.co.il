@@ -43,9 +43,16 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    the fake reviews.
 4. **The named human — exists; guard it.** אור שוורץ, בעלים, is named on `/about/` in his own words
    (owner-supplied 2026-08-30, name and photo consent given), with a `Person` node `#owner`
-   (`worksFor` the business — deliberately **not** `founder`). Service pages render a visible byline
-   (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) and their `WebPage` node
-   carries `author: {@id #owner}`. What you guard: (a) the four biographical paragraphs in `owner`
+   (`worksFor` the business — deliberately **not** `founder`). Service pages and guides render a
+   visible byline (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) and their page
+   node carries `author: {@id #owner}`. **Job pages (`/services/<pillar>/<job>/`) carry no byline
+   until the owner approves each one** — `ownerApproved` in `lib/jobs/<slug>.ts` turns on the name,
+   the `author` link and the `Person` node together; until then the page shows its dates only.
+   **Sign-off rule (owner policy, 2026-10-24): a page may say "מאת אור שוורץ" only after he has read and
+   approved it**, logged in the byline sign-off log in `docs/business-facts.md` §A. A byline — or an
+   `ownerApproved` date — on a page with no logged approval is a **High** finding; that includes the 5
+   service pages and 4 guides if the log has no entry for them. What you guard: (a) the four
+   biographical paragraphs in `owner`
    (`lib/site.ts`, ~:712) are first-person claims by a real person — **nothing in them may be
    embellished, extended or "improved"**; diff them against the last committed version and flag any
    change not attributed to the owner. (b) His own phrase **"למעלה מעשור" stays out** — it conflicts
@@ -68,11 +75,16 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    the fold on the highest-traffic page) — with no insurer, policy or cover amount; all four are
    🔶-marked. רישיון, תעודה and מוסמך appear **zero** times — no licence, certification, association
    membership or ח.פ. anywhere.
-8. **Internal contradictions.** Prices are single-sourced: the FAQ answer interpolates
-   `priceOf(slug)` (`lib/site.ts` ~:879), the hero uses `priceAmount()`, `/pricing/` uses
-   `priceLabel()` — all read `services[].priceFrom` (₪150 למ״ר / ₪190 למ׳, both 🔶). The old
-   hand-duplicated literals are gone (backlog §7.7), so the finding to look for is a **new** price
-   literal anywhere outside `services[]`. Then check the coverage story: `schema.areaServed`
+8. **Internal contradictions.** **The site publishes no prices** (owner decision 2026-10-22,
+   business-facts §C). `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were deleted
+   2026-10-24, the two 🔶 figures (₪150 למ״ר / ₪190 למ׳) went with them, `/pricing/` became "כמה עולה
+   ניסור בטון? ממה מורכב המחיר" (cost factors, no figures), and `public/llms.txt` tells answer engines
+   that the site carries no price. So **any** price figure — `₪`, ש״ח or שקל beside a digit, in either
+   order — or a "starting price" phrase (החל מ-, מחיר התחלתי, מחירי פתיחה) anywhere in `lib/`, `app/`,
+   `components/` or `out/` is a **High** finding: it contradicts the owner's decision and the site's
+   own statement. `/pricing/` describing how the **trade commonly** prices is fine; a "we charge"
+   sentence there is a finding until the owner names his pricing unit. Then check the coverage story:
+   `schema.areaServed`
    (גוש דן והמרכז) vs the visible 14-area list vs the FAQ coverage answer vs the hero stat — reconciled
    2026-08-30 (business-facts §E) and they **should agree**. Any disagreement is drift. The clause
    "שהלקוחות חוזרים אליו וממליצים" was removed 2026-09-01 because it asserted repeat business and
@@ -83,21 +95,56 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
 10. **Transparency surface.** No street address (region only), no map, no complaints or cancellation
     path. Hours render via `components/Hours.tsx` in the footer, the contact section and
     `/thank-you/` and are themselves 🔶 (`lib/site.ts` ~:50).
+11. **Promise words.** "מענה מהיר", "במהירות" (when it promises _our_ response or turnaround — "הכבל
+    נע במהירות" is a description, not a promise) and "ללא התחייבות" were removed from every CTA
+    surface on 2026-10-24 because no response-time or no-obligation policy is on record
+    (business-facts §C). Any of them back in a CTA, a checklist or a job page without a confirmed
+    row is a **Medium** finding.
+12. **Legal and regulatory sentences.** Job pages and guides now state permit, building-law and Home
+    Front Command rules. Each such sentence must carry **its conditions** (an exemption with the
+    regulation's conditions, not the exemption alone), **who decides** (הוועדה המקומית, פיקוד העורף,
+    האסיפה הכללית), and an **official source** in the page's `sources` — and the page must render
+    the disclaimer "מידע כללי ולא ייעוץ משפטי, נכון ל-dd/mm/yyyy" (`components/SourcesList.tsx`).
+    A legal sentence missing any of the three is **High** (a reader acts on it); a source that is a
+    competitor or a directory instead of the law, oref.org.il, gov.il or a municipal page is **High**
+    too (`docs/content-standards.md` §6).
+13. **Owner-unconfirmed capabilities.** No page may imply drilling or sawing an _existing_ ממ״ד, a
+    specific hydraulic tool, stitch drilling, block-wall jobs, a pricing unit, the bit sizes carried
+    or typical durations until the owner confirms them — and never asphalt or floor-joint sawing,
+    which the business does not do (owner, 2026-10-22).
 
 ## Method
 
 1. Grep the repo for every superlative and quantified claim: `\d+\+? שנים`, `\+?[\d,]+ פרויקטים`,
-   מוביל, הטוב, מומחה, אחריות, מוסמך, רישיון, ביטוח, `2005`, `20 שנה`, `מעשור`, and every `₪`
-   literal — plus the three fabricated names.
+   מוביל, הטוב, מומחה, אחריות, מוסמך, רישיון, ביטוח, `2005`, `20 שנה`, `מעשור` — plus the three
+   fabricated names.
 2. For each hit, trace it to `site.config.json`, `lib/site.ts`, `docs/business-facts.md`, or nothing.
    "Nothing" is the finding. A claim without a `🔶` marker in code is a finding even when the
    register lists it.
-3. Confirm every `₪` amount outside `services[]` is derived (`priceOf`/`priceAmount`/`priceLabel`),
-   not retyped.
-4. Diff `schema.areaServed` against `serviceAreas` and against the FAQ coverage answer.
-5. Inventory `public/` and every `<img>`/`Image` in the export to establish what visual proof exists.
-6. Diff `owner` in `lib/site.ts` against `git show HEAD:lib/site.ts` to confirm the bio is unchanged.
-7. Check what a visitor could verify independently — with `sameAs` empty, the answer is currently
+3. Prices and promises — every command must print nothing (currency in both orders, then the
+   starting-price phrases, then the promise words; judge each `במהירות` hit by context):
+
+   ```bash
+   grep -rnE '₪ ?[0-9]|[0-9] ?(₪|ש״ח|ש"ח|שקל)' lib app components out --include='*.ts' --include='*.tsx' --include='*.html'
+   grep -rnE 'החל מ-|מחיר התחלתי|מחירי פתיחה|מחירי התחלה|המחיר ההתחלתי' lib app components
+   grep -rnE 'מענה מהיר|במהירות|ללא התחייבות' lib app components
+   ```
+
+4. Bylines against approvals: list the pages that render "מאת אור שוורץ" and the pages whose schema
+   carries `author`, diff the two lists (expect no output), then check every page on the first list
+   against the byline sign-off log in business-facts §A:
+
+   ```bash
+   diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
+        <(grep -rlF '"author":{"@id"' out --include=index.html | sort)
+   grep -n 'ownerApproved' lib/jobs/*.ts
+   ```
+
+5. Read every legal or regulatory sentence on the job pages and guides against item 12.
+6. Diff `schema.areaServed` against `serviceAreas` and against the FAQ coverage answer.
+7. Inventory `public/` and every `<img>`/`Image` in the export to establish what visual proof exists.
+8. Diff `owner` in `lib/site.ts` against `git show HEAD:lib/site.ts` to confirm the bio is unchanged.
+9. Check what a visitor could verify independently — with `sameAs` empty, the answer is currently
    nothing.
 
 ## Output

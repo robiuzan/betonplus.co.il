@@ -37,10 +37,11 @@ Sprint 1 (owner intake)  ──┬── 1.1 coverage    ANSWERED 2026-08-30 -> 
                            ├── 1.3 named human ANSWERED 2026-08-30 -> Sprint 5 partly unblocked
                            ├── 1.4 GA4 id      ANSWERED 2026-08-30 -> Sprint 7 unblocked
                            ├── 1.2 photos      pending            -> Sprints 5, 6 still blocked
-                           └── 1.5 GBP         pending            -> reviews + sameAs still blocked
+                           ├── 1.5 GBP         pending            -> reviews + sameAs + Sprint 9 wave 3 blocked
+                           └── 1.9 pricing     DECIDED 2026-10-22 -> no figures; OfferCatalog not planned
 
-Sprint 2 (technical) ──> Sprint 3 (AEO content) ──> Sprint 4 (local silo)
-                     └──> Sprint 8 (security close-out)
+Sprint 2 (technical) ──> Sprint 3 (AEO content) ──> Sprint 9 (job pages, guides) ──> wave 3 cities
+                     └──> Sprint 8 (security close-out)            (supersedes Sprint 4's city order)
 ```
 
 **Unblocked as of 2026-08-30: Sprints 2, 3, 4, 7 and 8.** Only Sprint 6 (image pipeline) and most of
@@ -70,16 +71,16 @@ Sprint 2 shipped 2026-08-31, so Sprint 4 has no remaining technical dependency.
 | 1.2 | **Photos:** can you supply photographs of real completed work — openings, core holes, the kit on site?                                                                                                                                                                                                                       | Sprints 5, 6                                |
 | 1.3 | ✅ **Answered 2026-08-30 — אור שוורץ, owner**, consents to publishing his name and photos. Bio published on `/about/` in his own words; bylines on service pages since 2026-09-06. 🔶 Still withheld: his "למעלה מעשור" sentence, which conflicts with the 2005 claim (1.8 — business-facts §A lists the three resolutions). | Sprint 5 — **unblocked except 5.1/5.4–5.6** |
 | 1.4 | ✅ **Answered 2026-08-30 — `G-VMVP7XQKMG`.** In the roster, synced to `site.config.json` 2026-09-06, and the live container already routes the hostname to it (page views flow). Remaining: event tags in the container (7.3).                                                                                               | Sprint 7 — **unblocked**                    |
-| 1.5 | **Google עסק שלי:** does a profile exist? If not, create and verify it.                                                                                                                                                                                                                                                      | Sprints 4, 5 (reviews, sameAs)              |
+| 1.5 | **Google עסק שלי:** does a profile exist? If not, create and verify it. _Asked again 2026-10-22: the owner does not know (business-facts §K, Q11)._                                                                                                                                                                          | Sprints 4, 5 (reviews, sameAs), 9 wave 3    |
 
 **Second tier — each either becomes a trust asset or comes out of the copy. There is no third option:**
 
-| #   | Claim                              | Currently                                                                                    |
-| --- | ---------------------------------- | -------------------------------------------------------------------------------------------- |
-| 1.6 | ביטוח צד ג׳                        | Claimed at **four** copy sites (incl. the hero chip) with no insurer, policy or cover amount |
-| 1.7 | `+1,000 פרויקטים`                  | Displayed as a headline stat, unverified                                                     |
-| 1.8 | `foundedYear: 2005` → "מעל 20 שנה" | Drives 4 copy sites **and** `foundingDate` in the JSON-LD                                    |
-| 1.9 | Pricing — `₪150 למ״ר`, `₪190 למ׳`  | Unconfirmed; blocks `OfferCatalog` and the FAQ cost table                                    |
+| #   | Claim                              | Currently                                                                                                                                                                                                                                                                                              |
+| --- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1.6 | ביטוח צד ג׳                        | Claimed at **four** copy sites (incl. the hero chip) with no insurer, policy or cover amount                                                                                                                                                                                                           |
+| 1.7 | `+1,000 פרויקטים`                  | Displayed as a headline stat, unverified                                                                                                                                                                                                                                                               |
+| 1.8 | `foundedYear: 2005` → "מעל 20 שנה" | Drives 4 copy sites **and** `foundingDate` in the JSON-LD                                                                                                                                                                                                                                              |
+| 1.9 | Pricing — `₪150 למ״ר`, `₪190 למ׳`  | ✅ **Decided 2026-10-22 — the owner chose not to publish prices.** Both figures, `priceFrom` and its helpers removed 2026-10-24 (branch, not deployed). `OfferCatalog` and the cost table are **not planned**. Still 🔶: the pricing unit, minimum charge, multi-hole discount (business-facts §C, Q2) |
 
 **Exit gate:** every 🔶 row in [business-facts.md](business-facts.md) §§A–C and §E is either ✅ with a
 source, or the claim has been removed from `lib/site.ts`.
@@ -137,7 +138,7 @@ and it is what makes the site citable by AI assistants.
 | 3.2 | ✅ **Done.** Four articles, each over the 900-word floor with the answer block first, question-form `<h2>`s, a comparison table, a 4-question FAQ and a closing CTA: sawing-vs-demolition · opening-and-stability · engineer-approval · wet-vs-dry-drilling. General trade facts only — no price, no project count, no business-specific number (content-standards §6). Author: the owner (`Byline` + `author`).                                                                                  | ✅  | 3–4 d  |
 | 3.3 | ✅ **Done.** One `table` block per article, rendered through `CompareTable` (סוגי קירות · ניסור מול הריסה · מתי נדרש מהנדס · יבש מול רטוב).                                                                                                                                                                                                                                                                                                                                                       | ✅  | in 3.2 |
 | 3.4 | ✅ **Done.** Articles link into the services in-copy (`paragraphLinks`) and list them in a sidebar; each service page renders a "מדריכים בנושא" block from `articlesForService()`; one article ↔ article link.                                                                                                                                                                                                                                                                                    | ✅  | ¼ d    |
-| 3.5 | **Cost table by thickness/reinforcement on `/faq/`** — the highest-value missing answer block. 🔴 **Blocked on 1.9.**                                                                                                                                                                                                                                                                                                                                                                             | 🟡  | ½ d    |
+| 3.5 | ✖ **Won't do while no prices are published** (owner decision 2026-10-22, roadmap 1.9). Cost questions are answered with what drives the price — `/pricing/` "ממה מורכב המחיר" and each job page's price factors.                                                                                                                                                                                                                                                                                  | ⚪  | —      |
 
 **Exit gate:** every article clears the 900-word floor with _specific_ content (no generic reassurance
 counts) · passes the doorway substitution test · opens with a 40–60 word answer block under a
@@ -149,6 +150,12 @@ question-form `<h2>` · `aeo-geo-strategist` and `eeat-trust-auditor` clean · e
 ## Sprint 4 — The location silo 🟢 (fully unblocked — 2.1 and 2.3 shipped 2026-08-31)
 
 **Goal:** own the place axis — the single largest untapped tier for a trade chosen by proximity.
+
+> **2026-10-24 — the city pages moved into Sprint 9 as wave 3, with harder gates.** A city page now
+> needs a **verified GBP**, **one real local job** and **three or more city-specific procedures**; the
+> order is תל אביב, רמת גן, פתח תקווה, חולון → ראשון לציון → נתניה (after its own research). 4.3's
+> eight-city list below is superseded, and **no service × city grid** is ever built. 4.2's
+> technical half (ASCII slugs, the route) still applies when wave 3 starts.
 
 ✅ **1.1 answered and shipped.** Coverage is **גוש דן והמרכז**, 14 cities, all four surfaces agreeing.
 The gate this sprint waited on is closed; 4.1 below is already done, and the typed `ServiceArea[]`
@@ -272,13 +279,70 @@ page, `/contact/` and `/thank-you/` · GTM and the form still work under enforce
 
 ---
 
+## Sprint 9 — job pages & content growth 🟡 (S1 built 2026-10-24 on branch `seo-job-pages-wave-1`, not deployed)
+
+**Goal:** more traffic that becomes calls, WhatsApp messages and form leads, by (1) a **job-page
+layer** under the five pillars, (2) **guides** that answer the trade's questions with cited official
+sources, (3) **city pages** later, only where demand and real local proof exist — every new page
+linking up into its pillar. Strategy: [seo-geo-aeo-strategy.md](seo-geo-aeo-strategy.md) §1–§2;
+page-by-page order: [content-calendar.md](content-calendar.md); query ownership:
+[keyword-map.md](keyword-map.md); evidence: [keyword-universe.md](keyword-universe.md),
+[competitors.md](competitors.md).
+
+**Why now.** Real demand sits in job-specific searches ("קידוח בטון למזגן", "פתיחת דלת בקיר בטון",
+"הורדת קיר בטון"); the site had no job pages, and the five competitors read in depth run 12–36 each.
+_(WebSearch tool / Google autocomplete, 2026-10-22/24 — not a Google.co.il SERP; no search volumes.)_
+
+**Owner answers 2026-10-22 (via the user):** no price figures on the site; the business also does
+quiet hydraulic demolition, elevator shafts in existing buildings, openings for **new** ממ״ד rooms,
+concrete core samples and anchor drilling — **not** asphalt or floor-joint sawing; GBP status unknown.
+Recorded in [business-facts.md](business-facts.md) §C and §H. The open questions Q1–Q11 are §K.
+
+| #   | Step                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Gate (must be true before it starts or ships)                                                                                                                                                                                                    | State                                                     |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
+| 9.0 | **Wave 0** — prices off everywhere (1.9); search-language titles (home, core-drilling "קידוח בטון ביהלום", demolition "פירוק והריסת אלמנטי בטון", `/service-areas/` "ניסור בטון במרכז ובגוש דן"); `/pricing/` → "כמה עולה ניסור בטון? ממה מורכב המחיר"; promise words removed; `llms.txt` lists the guides; the duplicate FAQ removed from `/faq/`; exact 301s for 6 old WordPress URLs (`public/_redirects`, no wildcard).                                                                                                                                                                                                     | A Search Console export (page × query + indexing) **before** it deploys — the baseline                                                                                                                                                           | ✅ built — commits `039f28e`, `e3c6235`; **not deployed** |
+| 9.1 | **S1 — the job layer + 4 pages.** Route `app/services/[slug]/[job]/page.tsx`; registry `lib/jobs/` (build-time validation); `ServiceCtaCard`, `JobQuoteChecklist`, `SourcesList`; schema per [schema-graph.md](schema-graph.md) §7; pillar "עבודות נפוצות" cards, jobs on `/services/`, the home and the footer, reverse links from guides, sitemap; `scripts/check-links.mjs` (postbuild) and `scripts/check-depth.mjs`. Pages: `wall-sawing/door-opening`, `wall-sawing/window-opening`, `core-drilling/air-conditioner`, `demolition/wall-removal`; plus the "איך יודעים אם קיר תומך (נושא)?" H2 in `opening-and-stability`. | Every phrase in the keyword-map ownership table first · ממ״ד: one neutral HFC pointer only, until Q1 · no hydraulic method or block walls until Q4/Q5 · deploys a few days **after** wave 0, **after** the owner signs the bylines — or unsigned | 🟡 built on the branch, **not deployed**                  |
+| 9.2 | **S2 — guides + small drilling jobs.** Guides: "פתיחת חלון או דלת בקיר חיצוני — צריך היתר?" (owns the exterior-wall permit queries; `engineer-approval` keeps the engineer queries), "האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף", "עד איזו שעה מותר לקדוח ולנסר בטון?". Jobs: `core-drilling/dryer-vent`, `core-drilling/range-hood` (each with "האם בכלל צריך חור?"), `core-drilling/4-inch` (all diameters 2–10 inch, exact 25.4 mm conversion). Then links from the S1 pages to them.                                                                                                                                       | ממ״ד guide after **Q1**, consistent with the bio · noise guide only after reading the six demand cities' noise by-laws · `4-inch` after **Q3**                                                                                                   | ⏳ not started                                            |
+| 9.3 | **S3 — B2B and slabs.** `floor-ceiling-sawing/elevator-shaft` (shaft-cutting terms only) + guide "הוספת מעלית לבניין קיים" (the ועד queries; Land Law s.59ו); `wall-sawing/connect-new-mamad` "חיבור ממ״ד חדש לבית קיים — פתיחת הפתח בקיר"; `core-drilling/floor-and-ceiling` "קידוח ברצפה ובתקרה לצנרת ולחשמל"; stair opening / roof exit; a "מה בודקים לפני הקידוח — ומי אחראי אם פוגעים בצינור" block from the owner's real practice.                                                                                                                                                                                        | Elevator methods = wire saw, wall saw, core drilling unless **Q4** · the ממ״ד page written for the state after 26.10.2026 (business-facts §I watch row, re-checked before deploy) · the pre-drilling block only from the owner                   | ⏳ not started                                            |
+| 9.4 | **Wave 2.** Stairs removal · column/beam removal · a floor cut to move a toilet or sewer point · service-balcony / laundry-screen openings · the installers' page ("we drill, you install") · anchors · core samples (scope vs accredited labs) · apartment merging and existing-ממ״ד work · guides: noise/dust/water at home, post-tensioned slabs, choosing a contractor, cracks, a glossary, concrete weight by thickness.                                                                                                                                                                                                   | Apartment merging and existing-ממ״ד work **only if confirmed** (Q1, Q5) · anchors: the maker-approved method per the owner                                                                                                                       | ⏳ not started                                            |
+| 9.5 | **Wave 3 — cities.** תל אביב, רמת גן, פתח תקווה, חולון → ראשון לציון → נתניה (after its own research). ASCII slugs (4.2); re-point `/locations/תל-אביב/` straight to `/locations/tel-aviv/`; the hub's chips become links.                                                                                                                                                                                                                                                                                                                                                                                                      | **All three, per city:** a verified GBP (1.5) · one real local job · ≥3 city-specific procedures (building-file archive, debris-container rules, renewal/preservation plans — not national rules restated). Never a service × city grid          | 🔒 blocked on 1.5                                         |
+
+**Exit checks for every batch** (S1 in full; the same list for each later batch, with its own counts):
+
+1. `npm run format`, then `npm run lint && npm run typecheck && npm run format:check && npm run build`
+   — `postbuild` runs `check-titles`, `check-links` and the live-kit gates; never `LIVE_DRAFT`.
+2. `node scripts/live/check-live-register.mjs` after any content edit — the eight frozen sentences the
+   approved announcement-bar lines quote stay verbatim and visible.
+3. On `out/` — **S1 expected:** 27 HTML files (was 23), 23 sitemap URLs (was 19), one `<h1>` each,
+   self canonicals, `BreadcrumbList` on 22 (4 items on each job page), `FAQPage` on 14 (`/faq/` + 5
+   pillars + 4 guides + 4 jobs — never `/` or `/pricing/`), no internal link to a missing page, both
+   price greps in [content-standards.md](content-standards.md) §6 print nothing, `llms.txt` lists every
+   URL, no fabricated name.
+4. `npm run check:depth` — every job page ≥600 unique-to-page words; the swap test against sibling
+   jobs; every legal sentence with its conditions, a decider, the disclaimer line and an official link.
+5. `npm run dev` at 360 px — the CTA card in reach, tables scroll, the WhatsApp text matches the job.
+6. Deploy **only on the user's OK**, wave 0 first and alone: `deploy-site.ps1 -DryRun`, then
+   `-Confirm`. After it: the 6 redirects `curl -sI`-checked (and `/reviews/` still 301), new URLs 200,
+   indexing requested in Search Console.
+
+**Measurement** ([seo-geo-aeo-strategy.md](seo-geo-aeo-strategy.md) §7): at 30 / 60 / 90 days — two
+URLs ranking for one query → merge; impressions without clicks → a new title; a job page with no leads
+by day 90 → review. Monthly AI probe set: [competitors.md](competitors.md) §8.
+
+**Runs in parallel, owner-led (👤):** the GBP (1.5); photos and 20–40 s phone videos of real jobs
+(1.2) → job pages and dated case studies; directory listings with identical NAP (d.co.il, b144,
+easy.co.il) → `sameAs`; Bing Webmaster Tools + sitemap; Cloudflare Crawler Hints (🌩️); answers to
+Q1–Q11.
+
+---
+
 ## Deferred — not scheduled
 
 | Item                              | Why deferred                                                                                                                                                                |
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **English `/en/` tree**           | No evidence of English demand. Revisit only on a real Search Console signal or a real client need — see `/i18n-multilingual` step 0                                         |
-| **`OfferCatalog` on `/pricing/`** | Two prices are 🔶 and three are non-numeric. Emit only after 1.9                                                                                                            |
-| **Service × location cells**      | Only after Sprint 4 proves the silo, and only for ניסור קירות and קידוח יהלום                                                                                               |
+| **`OfferCatalog` on `/pricing/`** | **Not planned** — the owner decided on 2026-10-22 that the site publishes no prices (1.9). Only with a new owner decision and a business-facts §C row                       |
+| **Service × location cells**      | **Never** — not a deferral. City pages come one city at a time behind the Sprint 9 wave 3 gates; a service × city (or job × city) grid is a doorway network                 |
 | **Server-side GTM (sGTM)**        | Justified by ad-spend attribution, which does not exist yet. Cloudflare Zaraz is the cheaper first step                                                                     |
 | **Call tracking (DNI)**           | Publishes a phone number that differs from the manifest, the JSON-LD and the GBP — the NAP cost outweighs the data                                                          |
 | **Time-of-day CTA adaptation**    | Ready to build (see [mobile-ux-and-personalization.md](mobile-ux-and-personalization.md) §6) but the "נחזור אליכם בבוקר" message is a commitment needing owner confirmation |
@@ -295,8 +359,12 @@ page, `/contact/` and `/thank-you/` · GTM and the form still work under enforce
    sitemap (19 URLs) — deployed 2026-09-16; then the remaining Tier-3 topics. _(Was:)_ the guides hub and the first two articles — the largest ranking and AEO
    gain available without the owner, and the next thing to start.
 
+4. **Sprint 9 (2026-10-24):** take the Search Console export, then deploy wave 0 **alone** (9.0); send
+   the owner business-facts §K (Q1–Q11) as one list; get אור's sign-off on the four job pages (or ship
+   them unsigned) and deploy them a few days later (9.1).
+
 Do **not** start the location silo in that week. It is the biggest opportunity on the site and the
-easiest thing to get badly wrong.
+easiest thing to get badly wrong — and since 2026-10-24 it is gated on a verified GBP (9.5).
 
 ---
 

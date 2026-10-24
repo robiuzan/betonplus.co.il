@@ -3,12 +3,21 @@
 The search model for a diamond-cutting contractor in גוש דן. Titles, H1s and descriptions are all
 generated from the formulas in §3–§5; the `seo-metadata` skill is the mechanics.
 
+**§8 is the query-ownership table — the only place that says which URL owns which query.** Write a
+page's row there before anyone drafts the page. The research behind it lives in
+[keyword-universe.md](keyword-universe.md) (every searched phrase, no ownership), the competitors and
+the watchlist in [competitors.md](competitors.md), and the order of work in
+[content-calendar.md](content-calendar.md).
+
+> Evidence: WebSearch tool / Google autocomplete, 2026-10-22/24, not a Google.co.il SERP. No search
+> volumes or rankings are claimed anywhere in this file — autocomplete presence is the demand signal.
+
 ---
 
 ## 1. The head term
 
 **ניסור בטון** is the head. It carries the volume, and it is the term contractors and homeowners both
-use. **קידוח יהלום** is a near-equal second head with a different buyer — plumbers, electricians and
+use. **קידוח בטון** is a near-equal second head with a different buyer — plumbers, electricians and
 HVAC installers looking for a penetration, not an opening.
 
 The site's own framing is `ניסור וקידוח בטון`, which is right: the two heads sit together in the root
@@ -16,68 +25,116 @@ title and split at the service level.
 
 Note the vocabulary split that matters for matching:
 
-- **ניסור** / **חיתוך** בטון — used interchangeably by searchers. Cover both.
-- **קידוח יהלום** / **קידוח ליבות** / **קידוח קורים** — the same job, three names.
-- **פתיחת פתח** — the _outcome_ homeowners search for ("פתח לדלת בקיר בטון"), and the highest-intent
-  phrasing on the site.
+- **ניסור** / **חיתוך** בטון — used interchangeably by searchers (`חיתוך בטון ביהלום` autocompletes).
+  Cover both.
+- **קידוח בטון** is what people type. **קידוח יהלום** works only next to `בטון` or a job
+  (`קידוח יהלום בבטון`, `קידוח יהלום למזגן`); next to a city it means the diamond trade (§6).
+  **קידוח ליבות** / **קידוח קורים** are trade words with no autocomplete — copy, not titles.
+- **הריסה מבוקרת** has no autocomplete. Searchers say `הורדת` / `שבירת` / `הריסת קיר בטון` and
+  `פירוק בטון` — so the pillar title changed on 2026-10-24 (§3.1) and `הריסה מבוקרת` stays in copy.
+- **פתיחת פתח** — the _outcome_ homeowners search for. Since 2026-10-24 the outcome is served at job
+  level: `פתיחת דלת בקיר בטון`, `פתיחת חלון בקיר בטון` (§2, Tier 1b).
+- **צול** — hole sizes are searched in inches (`קידוח בטון 4 צול`, `כמה זה 4 צול בס״מ`). The word is
+  absent from the site until the S2 4-inch page, which waits for the owner's bit sizes.
+- **קבלן** only in neutral use (`מחפשים קבלן ניסור בטון?`) — never as a claim about the business.
 
 ---
 
 ## 2. Keyword tiers
 
-**Tier 1 — head/commercial.** The service pages own these.
+**Tier 1 — head/commercial.** The home page and the five pillars own these.
 
-| Term                        | Route                             |
-| --------------------------- | --------------------------------- |
-| ניסור בטון                  | `/services/` + `/`                |
-| ניסור קירות בטון            | `/services/wall-sawing/`          |
-| פתיחת פתח בקיר בטון         | `/services/wall-sawing/`          |
-| קידוח יהלום / קידוח ליבות   | `/services/core-drilling/`        |
-| ניסור רצפות / תקרות בטון    | `/services/floor-ceiling-sawing/` |
-| ניסור בכבל יהלום / wire saw | `/services/wire-saw/`             |
-| הריסה מבוקרת                | `/services/demolition/`           |
+| Term                                                    | Route                             |
+| ------------------------------------------------------- | --------------------------------- |
+| ניסור בטון · קבלן ניסור בטון · חברת ניסור בטון          | `/`                               |
+| ניסור קירות בטון · ניסור קיר בטון · פתיחת פתח בקיר בטון | `/services/wall-sawing/`          |
+| קידוח בטון ביהלום · קידוח יהלום בבטון                   | `/services/core-drilling/`        |
+| ניסור תקרת בטון · ניסור רצפת בטון                       | `/services/floor-ceiling-sawing/` |
+| ניסור בכבל יהלום · כבל יהלום                            | `/services/wire-saw/`             |
+| פירוק בטון · פירוק והריסת אלמנטי בטון                   | `/services/demolition/`           |
 
-**Tier 2 — local commercial.** `<service> ב<city>`. **Nothing targets these today** — there is no
-location silo, only a chip list on `/service-areas/`. This is the largest untapped tier for a trade
-that is chosen by proximity. See `/new-city` and `/local-seo-il` before building it.
+**Tier 1b — jobs (since 2026-10-24, built in the repo, not deployed).** One real job per URL under its
+pillar, the searched phrase as the `<h1>`. This is the layer every contractor site we deep-read runs
+(12–36 job pages each) and the site had none of. Route: `app/services/[slug]/[job]/page.tsx`; data:
+`lib/jobs/`. Each job links up to its pillar, to 2–3 sibling jobs and to 1–3 guides.
+
+| Term                 | Route                                      |
+| -------------------- | ------------------------------------------ |
+| פתיחת דלת בקיר בטון  | `/services/wall-sawing/door-opening/`      |
+| פתיחת חלון בקיר בטון | `/services/wall-sawing/window-opening/`    |
+| קידוח בטון למזגן     | `/services/core-drilling/air-conditioner/` |
+| הורדת קיר בטון בדירה | `/services/demolition/wall-removal/`       |
+
+The next jobs (S2, S3) are reserved in §8.2 so nothing else takes their queries first.
+
+**Tier 2 — local commercial.** `<service> ב<city>`. **No page targets these today** — there is no
+location silo, only a chip list on `/service-areas/`, which owns the one regional phrase that
+autocompletes (`ניסור בטון במרכז`). Demand is narrower than the 14-city list suggests (§6). See
+`/new-city` and `/local-seo-il` before building it.
 
 **Tier 3 — informational / long tail.** The AEO targets. Since 2026-09-06 the `/guides/` hub answers
-four of them at article depth (marked ✅); the rest are the next articles to write:
+four of them at article depth (marked ✅); the rest are owned in §8 or planned:
 
-- כמה עולה ניסור בטון למ״ר?
+- כמה עולה ניסור בטון למ״ר? → `/pricing/` answers _what builds the price_, with no figure — an
+  expected loss (§8.4)
 - ✅ ניסור בטון או הריסה — מה מתאים לפתח שלי? → `/guides/sawing-vs-demolition/`
 - ✅ האם פתיחת פתח בקיר פוגעת ביציבות המבנה? → `/guides/opening-and-stability/`
+- ✅ איך יודעים אם קיר תומך (נושא)? → an H2 in `/guides/opening-and-stability/` (built 2026-10-24,
+  not deployed)
 - ✅ מתי צריך אישור קונסטרוקטור לפתיחת פתח? → `/guides/engineer-approval/`
-- כמה רעש ואבק יש בניסור בטון בדירה מאוכלסת?
 - ✅ קידוח יבש או רטוב — מה ההבדל? → `/guides/wet-vs-dry-drilling/`
-- כמה זמן לוקח לפתוח פתח לדלת בקיר בטון?
-- מה ההבדל בין ניסור דיסק לניסור בכבל יהלום?
+- עד איזו שעה מותר לקדוח ולנסר בטון? → planned S2 guide
+- האם מותר לקדוח בקיר ממ״ד? → planned S2 guide, after the owner answers (Q1)
+- פתיחת חלון או דלת בקיר חיצוני — צריך היתר? → planned S2 guide
+- כמה רעש ואבק יש בניסור בטון בדירה מאוכלסת? → Wave 2 guide (noise, dust and water)
+- כמה זמן לוקח לפתוח פתח לדלת בקיר בטון? → the door-opening job, once the owner gives ranges (Q6)
+- מה ההבדל בין ניסור דיסק לניסור בכבל יהלום? → candidate
 
-These are the natural spine of a `/guides/` hub (`/new-article`). Several are also the questions a
-B2B buyer uses to qualify a contractor, which makes them commercial as well as informational.
+Several are also the questions a B2B buyer uses to qualify a contractor, which makes them commercial
+as well as informational. New Tier-3 questions get an owner row in §8 first, then an article or a job
+section, then a `/faq/` entry.
 
 ---
 
 ## 3. Title formulas
 
 The root `template` in `app/layout.tsx` appends `| בטון פלוס`. **Never append the brand yourself**
-unless you also set `absoluteTitle: true`, which is what the service pages do (their `metaTitle`
-already carries the brand).
+unless you also set `absoluteTitle: true`, which is what the pillar pages and the homepage do (their
+`metaTitle` already carries the brand). Job pages use the template: `Job.metaTitle` is bare.
 
-| Route    | Formula                                 | Example                                      |
-| -------- | --------------------------------------- | -------------------------------------------- |
-| Home     | brand + head terms, absolute            | `בטון פלוס \| ניסור בטון וקידוח יהלום מדויק` |
-| Service  | `<service term>` (+ one differentiator) | `ניסור קירות בטון ופתיחת פתחים`              |
-| Location | `ניסור בטון ב<city>`                    | `ניסור בטון ברמת גן`                         |
-| Static   | the page's own subject                  | `מחירון ניסור וקידוח בטון`                   |
-| Article  | the question, verbatim                  | `כמה עולה ניסור בטון למ״ר?`                  |
+| Route    | Formula                                 | Example                                  |
+| -------- | --------------------------------------- | ---------------------------------------- |
+| Home     | brand + head terms, absolute            | `בטון פלוס \| ניסור וקידוח בטון ביהלום`  |
+| Service  | `<service term>` (+ one differentiator) | `ניסור קירות בטון ופתיחת פתחים`          |
+| Job      | the searched job phrase, bare           | `קידוח בטון למזגן`                       |
+| Location | `ניסור בטון ב<city>`                    | `ניסור בטון ברמת גן`                     |
+| Static   | the page's own subject                  | `כמה עולה ניסור בטון? ממה מורכב המחיר`   |
+| Article  | the question, verbatim                  | `מתי צריך אישור קונסטרוקטור לפתיחת פתח?` |
 
-Keep the **rendered** title under ~60 characters. Nothing currently exceeds it — the longest is
-`/service-areas/` at 51 characters and the homepage is 41 — so this is a constraint to preserve, not a
-defect to fix.
+Keep the **rendered** title under ~60 characters. Nothing currently exceeds it — the longest are two
+guide titles at 56 characters, the homepage is 36 and the job pages are 28–32 — so this is a
+constraint to preserve, not a defect to fix.
 
-⚠️ `/about/` renders `אודות בטון פלוס | בטון פלוס`. The subject shouldn't contain the brand when the
-template is going to add it — use `אודות` or `על החברה`.
+✅ `/about/` used to render `אודות בטון פלוס | בטון פלוס`; its subject has been the bare `אודות` since
+2026-08-17. The subject never contains the brand when the template is going to add it.
+
+### 3.1 Title changes of 2026-10-24 — the rollback record
+
+Wave 0 (commit `039f28e`, not deployed) moved these titles to the words people search. The URLs did not
+change, so a rollback is a string edit in the file named, with no redirect. Judge them in Search
+Console at 30/60/90 days after the deploy (§8, rule 5).
+
+| Surface (file)                                 | Before (until 2026-10-24)                      | After                                                  |
+| ---------------------------------------------- | ---------------------------------------------- | ------------------------------------------------------ |
+| Home `<title>` (`app/page.tsx`, absolute)      | `בטון פלוס \| ניסור בטון וקידוח יהלום מדויק`   | `בטון פלוס \| ניסור וקידוח בטון ביהלום`                |
+| core-drilling `title` (`lib/site.ts`, = H1)    | `קידוח יהלום / קידוח ליבות`                    | `קידוח בטון ביהלום`                                    |
+| core-drilling `metaTitle`                      | `קידוח יהלום וקידוח ליבות בבטון \| בטון פלוס`  | `קידוח בטון ביהלום וקידוח ליבות \| בטון פלוס`          |
+| demolition `title` (`lib/site.ts`, = H1)       | `הריסה מבוקרת ופירוק אלמנטי בטון`              | `פירוק והריסת אלמנטי בטון`                             |
+| demolition `metaTitle`                         | `הריסה מבוקרת ופירוק אלמנטי בטון \| בטון פלוס` | `פירוק והריסת אלמנטי בטון — הריסה מבוקרת \| בטון פלוס` |
+| `/service-areas/` title (`app/service-areas/`) | `אזורי שירות — ניסור בטון בגוש דן והמרכז`      | `ניסור בטון במרכז ובגוש דן — אזורי שירות`              |
+| `/service-areas/` H1                           | `אזורי שירות`                                  | `ניסור בטון במרכז ובגוש דן`                            |
+| `/pricing/` title and H1 (`app/pricing/`)      | `מחירון ניסור וקידוח בטון`                     | `כמה עולה ניסור בטון? ממה מורכב המחיר`                 |
+| Nav label for `/pricing/` (`lib/site.ts`)      | `מחירון`                                       | `כמה זה עולה?`                                         |
 
 ---
 
@@ -89,11 +146,14 @@ One `<h1>` per page, matching the title's intent — not necessarily its words.
 | -------- | -------------------------------------------- |
 | Home     | the value proposition, containing ניסור בטון |
 | Service  | `services[].title` — already correct         |
+| Job      | `Job.title` — the searched phrase            |
 | Location | `ניסור וקידוח בטון ב<city>`                  |
 | Static   | the page name                                |
 | Article  | the question                                 |
 
-The H1 may be longer and more human than the title. It should never be a bare keyword.
+The H1 may be longer and more human than the title. It should never be a bare keyword — the job pages
+are the exception by design: their H1 _is_ the searched job phrase, and the answer block under it
+carries the human sentence.
 
 ---
 
@@ -113,7 +173,12 @@ Rules:
 - Only claim what [business-facts.md](business-facts.md) confirms. "+1,000 פרויקטים" and
   ביטוח צד ג׳ are 🔶 — keep them out of metadata.
 - Include the phone. This is a call-first business and the SERP snippet is a conversion surface.
-- Don't restate a price in a description unless it is `services[].priceFrom` verbatim.
+- **No price in any description** — owner decision 2026-10-22: the site publishes no price figures
+  anywhere (`services[].priceFrom` and its helpers were deleted on 2026-10-24). A description may say
+  what builds the price; it never gives a number.
+- No unsourced promise words — `מענה מהיר`, `במהירות`, `ללא התחייבות` — unless the owner confirms the
+  policy behind them.
+- Job pages: name the job, one true detail of the method for _this_ job, and the phone.
 
 ---
 
@@ -121,13 +186,25 @@ Rules:
 
 5 services × 14 areas = 70 possible cells. **Do not build them.** Order of operations:
 
-1. The 5 **service** pages reach the 450-word bar in [content-standards.md](content-standards.md) §1.
-2. Resolve the coverage contradiction in [business-facts.md](business-facts.md) §E — ירושלים and
-   מודיעין are in the visible list but outside `areaServed`.
-3. Build a **first tier of location pages** for the areas with real substance — realistically תל אביב,
-   רמת גן, גבעתיים, בני ברק, פתח תקווה, ראשון לציון, חולון, בת ים. Each must pass the doorway test.
-4. Only then consider service × location cells, and only for the two heads (ניסור קירות, קידוח יהלום)
-   where local intent genuinely exists. Nobody searches "ניסור בכבל יהלום בגבעתיים".
+1. ✅ The 5 **service** pages reach the 450-word bar in [content-standards.md](content-standards.md) §1
+   (456–574 unique-to-page words since 2026-08-17).
+2. ✅ The coverage contradiction is resolved (owner decision 2026-08-30, [business-facts.md](business-facts.md)
+   §E): ירושלים and מודיעין left the list, and the area is גוש דן והמרכז.
+3. **City pages only where demand and real local proof exist (Wave 3).** Autocomplete completes
+   `ניסור בטון` + city for only six of the 14 areas: תל אביב, רמת גן, פתח תקווה, ראשון לציון, חולון
+   (only the no-ב form `ניסור בטון חולון`) and נתניה. It completes nothing, in any form, for גבעתיים,
+   בני ברק, בת ים, גבעת שמואל, הרצליה, רעננה, כפר סבא or ראש העין. Hard gates per city: a verified
+   Google Business Profile, one real local job, and three or more _city-specific_ procedures (building
+   file archive, debris rules, renewal or preservation plans — not national rules restated). Order:
+   תל אביב, רמת גן, פתח תקווה, חולון → ראשון לציון → נתניה. ASCII slugs. Each must pass the doorway
+   test.
+4. **No service × location cells.** Autocomplete completed no sub-service × city phrase in the 8 cities
+   tested; `קידוח בטון` + city completes only for פתח תקווה and נתניה. Revisit only with Search Console
+   evidence, never on competitor supply alone.
+
+Two phrasing rules for any local copy: write `קידוח בטון ב<city>`, never `קידוח יהלום ב<city>` (that
+phrase returns the diamond exchange and prospecting news); and `ניסור בטון במרכז` is the regional
+phrase — `גוש דן` and `השרון` have no autocomplete, so they are body copy.
 
 Scaling a thin pattern multiplies risk, not reach.
 
@@ -135,19 +212,144 @@ Scaling a thin pattern multiplies risk, not reach.
 
 ## 7. Route → primary keyword
 
-| Route                             | Primary keyword                 |
-| --------------------------------- | ------------------------------- |
-| `/`                               | ניסור בטון                      |
-| `/services/`                      | שירותי ניסור וקידוח בטון        |
-| `/services/wall-sawing/`          | ניסור קירות בטון / פתיחת פתח    |
-| `/services/core-drilling/`        | קידוח יהלום                     |
-| `/services/floor-ceiling-sawing/` | ניסור רצפות ותקרות              |
-| `/services/wire-saw/`             | ניסור בכבל יהלום                |
-| `/services/demolition/`           | הריסה מבוקרת                    |
-| `/pricing/`                       | מחירון ניסור בטון               |
-| `/service-areas/`                 | ניסור בטון גוש דן               |
-| `/faq/`                           | Tier-3 questions (interim host) |
-| `/about/` `/reviews/` `/contact/` | brand / navigational            |
+| Route                                      | Primary keyword                                      |
+| ------------------------------------------ | ---------------------------------------------------- |
+| `/`                                        | ניסור בטון                                           |
+| `/services/`                               | שירותי ניסור וקידוח בטון                             |
+| `/services/wall-sawing/`                   | ניסור קירות בטון / פתיחת פתח בקיר בטון               |
+| `/services/wall-sawing/door-opening/`      | פתיחת דלת בקיר בטון                                  |
+| `/services/wall-sawing/window-opening/`    | פתיחת חלון בקיר בטון                                 |
+| `/services/core-drilling/`                 | קידוח בטון ביהלום                                    |
+| `/services/core-drilling/air-conditioner/` | קידוח בטון למזגן                                     |
+| `/services/floor-ceiling-sawing/`          | ניסור תקרת בטון / ניסור רצפת בטון                    |
+| `/services/wire-saw/`                      | ניסור בכבל יהלום                                     |
+| `/services/demolition/`                    | פירוק והריסת אלמנטי בטון                             |
+| `/services/demolition/wall-removal/`       | הורדת קיר בטון בדירה                                 |
+| `/pricing/`                                | כמה עולה ניסור בטון (no figures — §8.4)              |
+| `/service-areas/`                          | ניסור בטון במרכז                                     |
+| `/faq/`                                    | Tier-3 short answers (interim host)                  |
+| `/guides/`                                 | מדריכים לניסור וקידוח בטון (hub)                     |
+| `/guides/sawing-vs-demolition/`            | ניסור בטון או הריסה                                  |
+| `/guides/opening-and-stability/`           | פתיחת פתח ויציבות המבנה + איך יודעים אם קיר תומך     |
+| `/guides/engineer-approval/`               | מתי צריך אישור קונסטרוקטור                           |
+| `/guides/wet-vs-dry-drilling/`             | קידוח יבש או רטוב                                    |
+| `/about/` `/contact/`                      | brand / navigational                                 |
+| `/privacy/` `/accessibility/`              | none (legal pages)                                   |
+| `/thank-you/`                              | none (noindex conversion target, not in the sitemap) |
 
-`/faq/` carries the short Tier-3 answers and the two comparison tables; `/guides/` (since 2026-09-06)
-carries the long-form answers. New Tier-3 questions get an article first and a `/faq/` entry second.
+`/reviews/` is gone (301 to `/` since 2026-08-17). `/faq/` carries the short Tier-3 answers and the two
+comparison tables; `/guides/` (since 2026-09-06) carries the long-form answers; the job pages (since
+2026-10-24) carry the job-specific ones.
+
+---
+
+## 8. Query ownership
+
+**One URL owns each query.** The rules:
+
+1. The owner is the only page that uses the query's wording in its `<title>`, `<h1>` or an `<h2>`.
+   Every other page that touches the subject links to the owner, with that wording in the anchor.
+2. A page's row goes in this table **before anyone drafts the page**. Planned owners (§8.2) and
+   candidates (§8.3) are written now, so earlier pages do not take their queries.
+3. An _interim holder_ may answer a reserved query briefly until its owner ships. When the owner ships,
+   the interim page links to it and drops the wording from its headings in the same commit.
+4. Price variants follow the query: the `מחיר` / `כמה עולה` form of a **job** query belongs to that job
+   page (answered with "ממה מורכב המחיר", no figure); the price form of a **head or pillar** query
+   belongs to `/pricing/`. All of them are tracked as an expected loss (§8.4).
+5. Measured in Search Console at 30/60/90 days after each deploy: two URLs ranking for one query →
+   merge, or re-point one of them; impressions without clicks → a new title (old one recorded in §3.1);
+   a job page with no leads by day 90 → review it.
+6. Links are added only when the target exists — `scripts/check-links.mjs` fails the build on an
+   internal link to a page that was not built.
+
+### 8.1 Live and built
+
+`live` = deployed (a wording change may still be waiting for the Wave 0 deploy). `built` = in the repo
+since 2026-10-24, not deployed.
+
+| Query (searched wording, with its close variants)                                                                                                                               | Owner                                      | Status                                     |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------ |
+| ניסור בטון · חיתוך בטון ביהלום · קבלן ניסור בטון · חברת ניסור בטון · בטון פלוס (brand)                                                                                          | `/`                                        | live                                       |
+| שירותי ניסור וקידוח בטון                                                                                                                                                        | `/services/`                               | live — hub, links to every pillar and job  |
+| ניסור קירות בטון · ניסור קיר בטון · פתיחת פתח בקיר בטון                                                                                                                         | `/services/wall-sawing/`                   | live                                       |
+| פתיחת דלת בקיר בטון · ניסור דלת בטון · פתיחת קיר לדלת · הרחבת / הגדלת פתח דלת · פתח בניה לדלת 80 · כמה עולה לפתוח דלת בקיר בטון                                                 | `/services/wall-sawing/door-opening/`      | built                                      |
+| פתיחת חלון בקיר בטון · פתיחת חלון בקיר · ניסור חלון בטון · הגדלת / הרחבת חלון · הפיכת חלון לדלת · עלות פתיחת חלון בקיר חיצוני                                                   | `/services/wall-sawing/window-opening/`    | built                                      |
+| קידוח בטון ביהלום · קידוח יהלום בבטון · קידוח בטון · מה זה קידוח יהלום                                                                                                          | `/services/core-drilling/`                 | live                                       |
+| קידוח בטון למזגן · קידוח חור למזגן · קידוח יהלום למזגן · קוטר קידוח למזגן · חור בקיר למזגן · כמה עולה קידוח בטון למזגן                                                          | `/services/core-drilling/air-conditioner/` | built — not the `…בממ״ד` variants (§8.5)   |
+| ניסור תקרת בטון · ניסור תקרה · ניסור רצפת בטון                                                                                                                                  | `/services/floor-ceiling-sawing/`          | live                                       |
+| ניסור בכבל יהלום · כבל יהלום · מסור כבל יהלום                                                                                                                                   | `/services/wire-saw/`                      | live                                       |
+| פירוק בטון · פירוק והריסת אלמנטי בטון · הריסה מבוקרת · קבלן הריסה (neutral use)                                                                                                 | `/services/demolition/`                    | live                                       |
+| הורדת קיר בטון (בדירה) · שבירת קיר בטון · הריסת קיר בטון · פירוק קיר בטון · שבירת קיר בין המטבח לסלון · הריסת קירות פנימיים · כמה עולה להוריד / לשבור קיר בטון · הורדת קיר תומך | `/services/demolition/wall-removal/`       | built                                      |
+| כמה עולה ניסור בטון · ניסור בטון מחיר (למטר / למ״ר) · מחירון ניסור בטון · קידוח בטון מחיר · קידוח יהלום מחיר                                                                    | `/pricing/`                                | live — no figures (§8.4)                   |
+| ניסור בטון במרכז · `ניסור בטון ב<city>` (interim, until Wave 3)                                                                                                                 | `/service-areas/`                          | live — city chips are not links            |
+| ניסור בטון או הריסה · לנסר או לשבור בטון                                                                                                                                        | `/guides/sawing-vs-demolition/`            | live                                       |
+| האם פתיחת פתח בקיר פוגעת ביציבות המבנה · איך יודעים אם קיר תומך · איך יודעים אם אפשר לשבור קיר · מה זה קיר נושא                                                                 | `/guides/opening-and-stability/`           | live — the `קיר תומך` H2 built 2026-10-24  |
+| מתי צריך אישור קונסטרוקטור · אישור מהנדס לשבירת קיר · האם צריך אישור קונסטרוקטור לקידוח בטון                                                                                    | `/guides/engineer-approval/`               | live — title is a frozen sentence          |
+| קידוח יבש או רטוב · קידוח רטוב · מה זה קידוח יבש                                                                                                                                | `/guides/wet-vs-dry-drilling/`             | live                                       |
+| Tier-3 questions that have no guide or job yet                                                                                                                                  | `/faq/`                                    | live — interim host, owns nothing reserved |
+
+### 8.2 Planned — S2 and S3
+
+Reserved now. Gates are the owner questions Q1–Q11 in [content-calendar.md](content-calendar.md).
+
+| Query                                                                                                                               | Planned owner                                                                           | Batch · gate                                                      |
+| ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| פתיחת חלון בקיר חיצוני היתר · פתיחת חלון / דלת בקיר חיצוני בבניין משותף · האם צריך היתר לפתיחת פתח בקיר                             | guide "פתיחת חלון או דלת בקיר חיצוני — צריך היתר?" (`/guides/<slug TBD>/`)              | S2 · sources checked at deploy; interim: the window and door jobs |
+| האם מותר לקדוח בקיר ממ״ד · האם מותר לקדוח חורים בממ״ד · מזגן בממ״ד פיקוד העורף · חציבה בקיר ממ״ד                                    | guide "האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף" (`/guides/<slug TBD>/`)              | S2 · Q1, Q10                                                      |
+| עד איזו / איזה שעה מותר לקדוח · שעות מותרות לקידוח / לשיפוצים · האם מותר לקדוח בין 14 ל-16 · האם מותר לקדוח בשישי · חוק רעש שיפוצים | guide "עד איזו שעה מותר לקדוח ולנסר בטון?" (`/guides/<slug TBD>/`)                      | S2 · the six demand cities' noise by-laws read first              |
+| קידוח חור למייבש כביסה · חור בקיר למייבש כביסה · פתח יציאה למייבש כביסה · מייבש כביסה בלי צינור (section)                           | `/services/core-drilling/dryer-vent/`                                                   | S2                                                                |
+| קידוח לקולט אדים · קידוח חור לקולט אדים · קידוח לונטה / חור לוונטה (H2) · האם צריך חור לקולט אדים                                   | `/services/core-drilling/range-hood/`                                                   | S2                                                                |
+| קידוח בטון 4 צול · קידוח יהלום 4 צול · קידוח בטון 2 / 3 / 6 / 8 / 10 צול · כמה זה 4 צול בס״מ · צול בממ                              | `/services/core-drilling/4-inch/` "קידוח בטון 4 צול — וכל הקטרים מ-2 עד 10 צול"         | S2 · Q3                                                           |
+| ניסור פיר מעלית · פתיחת פיר מעלית · פיר מעלית בבניין קיים                                                                           | `/services/floor-ceiling-sawing/elevator-shaft/`                                        | S3 · Q4 (methods)                                                 |
+| הוספת מעלית לבניין קיים · התקנת מעלית בבניין קיים / ישן / משותף · מעלית חיצונית לבניין ישן                                          | guide "הוספת מעלית לבניין קיים" (`/guides/<slug TBD>/`)                                 | S3 · Land Law s.59ו checked at source                             |
+| חיבור ממ״ד לבית קיים · הוספת ממ״ד לבית קיים / לדירה קיימת · תוספת ממ״ד לבית קיים · בניית ממ״ד בבניין קיים (the cutting side only)   | `/services/wall-sawing/connect-new-mamad/` "חיבור ממ״ד חדש לבית קיים — פתיחת הפתח בקיר" | S3 · Q1(c), temporary-order re-check                              |
+| קידוח ברצפה · קידוח בתקרה · קידוח חור בתקרה · קידוח תקרה                                                                            | `/services/core-drilling/floor-and-ceiling/` "קידוח ברצפה ובתקרה לצנרת ולחשמל"          | S3                                                                |
+| פתח למדרגות בתקרה · פתח יציאה לגג · פתח עליה לגג                                                                                    | stair opening / roof exit (`/services/floor-ceiling-sawing/<slug TBD>/`)                | S3                                                                |
+
+`engineer-approval` keeps the engineer queries and its title (a frozen sentence); the permit guide owns
+only the exterior-wall permit wording.
+
+### 8.3 Candidates — Wave 2 and Wave 3
+
+Reserved so S1–S3 pages do not take them. A candidate becomes a planned row only when its gate clears.
+
+| Query                                                                       | Candidate owner                              | Gate                                     |
+| --------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------- |
+| פירוק מדרגות · ניסור מדרגות בטון                                            | stairs-removal job                           | W2                                       |
+| הורדת / הסרת / הזזת עמוד תומך · ניסור עמוד בטון · ניסור קורת בטון           | column / beam removal job                    | W2 · engineer-led                        |
+| הזזת נקודת ביוב · הזזת אסלה · הזזת מיקום שירותים                            | floor cut to move a toilet or sewer point    | W2                                       |
+| שבירת קיר מרפסת שירות · פתיחת מרפסת שירות · שבירת / פתיחת מסתור כביסה       | service-balcony / laundry-screen opening job | W2                                       |
+| קבלן קידוח בטון                                                             | installers' page ("we drill, you install")   | W2 · Q2, Q8; interim: core-drilling      |
+| קידוח עוגנים · עיגון ברזל · השרשת ברזל                                      | anchors                                      | W2 · method per the maker, from owner    |
+| בדיקת חוזק בטון · קידוח גלעין · קידוח גלילי בטון · דגימת בטון               | core samples                                 | W2 · scope vs accredited labs            |
+| ניסור בטון ללא אבק · קידוח ללא אבק · ניסור בטון ללא מים                     | guide: noise, dust and water at home         | W2                                       |
+| תקרה דרוכה · מה זה תקרה דרוכה · קידוח בתקרה דרוכה                           | guide: post-tensioned slabs                  | W2 · Q5, engineer-led                    |
+| סדק בקיר בטון · סדק בקיר ממ״ד                                               | guide: cracks                                | W2                                       |
+| מחשבון משקל בטון · כמה שוקל קוב בטון                                        | concrete weight by thickness (static table)  | W2                                       |
+| איך בוחרים קבלן ניסור בטון                                                  | guide: choosing a contractor                 | W2                                       |
+| איחוד דירות · חיבור שתי דירות סמוכות                                        | apartment merging                            | W2 · only if Q5 confirms                 |
+| ניסור קיר ממ״ד · קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן · פתח מזגן לממ״ד | existing-ממ״ד work                           | W2 · only if Q1 confirms                 |
+| ניסור בטון בתל אביב / ברמת גן / בפתח תקווה / חולון / בראשון לציון / בנתניה  | `/locations/<ascii-city>/`                   | W3 · §6 gates; interim `/service-areas/` |
+| קידוח בטון פתח תקווה · קידוח בטון נתניה                                     | the matching city page                       | W3                                       |
+
+### 8.4 Price queries — an expected loss
+
+Every job has a strong `מחיר` / `כמה עולה` variant in autocomplete, and competitors take them with
+numbers in titles and tables. **The site publishes no price figures (owner decision 2026-10-22)**, so
+these queries are tracked, not claimed: the owner pages answer _what builds the price_ and how the trade
+commonly prices (per running metre, per opening, per hole by diameter × thickness), with a "what to send
+us for a quote" checklist. Watch their impressions and clicks in Search Console; never infer a number
+from a competitor. If the owner later decides to publish prices (Q2), they come from one source in
+`lib/site.ts` and this section is rewritten.
+
+### 8.5 Not targeted on purpose
+
+- **`…בממ״ד` drilling and AC variants, and sawing in an existing ממ״ד** — until the owner answers Q1.
+  The AC job quotes Home Front Command's own sentences and makes no claim about ממ״ד work.
+- **Block-wall jobs** (`פתיחת דלת בקיר בלוקים`, `שבירת קיר בלוקים מחיר`) — until Q5.
+- **Whole-project prices** (`כמה עולה להוסיף ממ״ד`, `מחיר התקנת מעלית בבניין קיים`) — the cut is one
+  line of someone else's project; the business does not price the ממ״ד or the elevator.
+- **Quiet / hydraulic demolition terms** (`ביקוע בטון`, `הריסה שקטה`) — no autocomplete; a differentiator
+  in demolition copy once Q4 names the tool, not a target.
+- **Wrong intent and work not offered** — the avoid list in
+  [keyword-universe.md](keyword-universe.md#avoid--wrong-intent-or-not-offered).

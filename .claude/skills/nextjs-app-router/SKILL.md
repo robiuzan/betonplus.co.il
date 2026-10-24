@@ -41,8 +41,10 @@ export const dynamic = "force-static";
 
 Dynamic routes add `dynamicParams = false` so anything not pre-generated 404s.
 
-There is **one dynamic route**: [app/services/[slug]/page.tsx](app/services/[slug]/page.tsx). Everything
-else is a static directory under `app/`. Copy that file's shape when adding another:
+There are **three dynamic routes**: [app/services/[slug]/page.tsx](app/services/[slug]/page.tsx) (5
+pillars), `app/guides/[slug]/page.tsx` (4 guides) and the nested job route
+`app/services/[slug]/[job]/page.tsx` (since 2026-10-24). Everything else is a static directory under
+`app/`. Copy the pillar file's shape when adding another:
 
 ```tsx
 export const dynamic = "force-static";
@@ -71,19 +73,31 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 }
 ```
 
+**The nested job route** generates both segments bottom-up (`app/services/[slug]/` has no layout),
+so its params carry both, and it must never return an empty list — Next's static export **fails on
+a dynamic route with zero paths**, which is why the route shipped in the same commit as its first job:
+
+```tsx
+export function generateStaticParams(): { slug: string; job: string }[] {
+  return jobs.map((j) => ({ slug: j.pillar, job: j.slug }));
+}
+// params: Promise<{ slug: string; job: string }> — getJob(slug, job) ?? notFound()
+```
+
 ## Gotchas that bite
 
 - **`params` is a `Promise`.** `await params` in _both_ `generateMetadata` and the component.
   Destructuring it directly is the most likely regression when copying older App Router code.
-- **Route data is build-time.** It comes from [lib/site.ts](lib/site.ts) — never `fetch` at request
-  time. `lib/` holds only `site.ts` and `seo.ts`; the old snapshot reader is gone
+- **Route data is build-time.** It comes from [lib/site.ts](lib/site.ts), `lib/articles/` and
+  `lib/jobs/` — never `fetch` at request time. The old snapshot reader is gone
   (`/legacy-wordpress-layer`).
 - **Metadata goes through `pageMetadata()`** in [lib/seo.ts](lib/seo.ts), never hand-assembled. The root
   [app/layout.tsx](app/layout.tsx) owns `metadataBase`, the `title.template`, the GTM snippet, the fonts
   and the `<html lang="he-IL" dir="rtl">` shell. Details in `/seo-metadata`.
 - **`app/sitemap.ts` / `app/robots.ts`** use the `MetadataRoute` APIs, not hand-written XML. Both set
   `dynamic = "force-static"`. `sitemap.ts` is **derived** — `staticRoutes` + `services` from
-  `lib/site.ts`, `lastModified` from `routeUpdated` — and keeps no list of its own. A new static
+  `lib/site.ts`, `articles`, `jobs`; `lastModified` from `routeUpdated` or the article's / job's own
+  `dateModified` — and keeps no list of its own. A new static
   route is registered by adding it to `staticRoutes` (and dating it in `routeUpdated`), or it
   silently misses the sitemap.
 - **`app/opengraph-image.tsx`** generates the 1200×630 share card at build time via `ImageResponse`.
@@ -96,17 +110,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
 ## Where the routes are
 
-14 sitemap routes: `/`, `/services/` + 5 service pages, `/pricing/`, `/service-areas/`, `/about/`,
-`/faq/`, `/contact/`, `/privacy/`, `/accessibility/`. Plus `/thank-you/` (noindex, not in the
-sitemap), `/404/` + `/_not-found/` (from `app/not-found.tsx`, Hebrew), `/sitemap.xml`,
-`/robots.txt`, `/opengraph-image`, `/icon.svg`. `/reviews/` was removed 2026-08-17 and 301s via
-`public/_redirects`.
+23 sitemap routes: `/`, `/services/` + 5 service pages + 4 job pages under them, `/pricing/`,
+`/service-areas/`, `/about/`, `/faq/`, `/contact/`, `/privacy/`, `/accessibility/`, `/guides/` + 4
+guides. Plus `/thank-you/` (noindex, not in the sitemap), `/404/` + `/_not-found/` (from
+`app/not-found.tsx`, Hebrew), `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/icon.svg`.
+`/reviews/` was removed 2026-08-17 and 301s via `public/_redirects`, as do six old WordPress URLs
+(2026-10-24).
 
-All emitted slugs are **ASCII** today. The first Hebrew dynamic route will be `/locations/[city]/` —
-`serviceAreas[].slug` in `lib/site.ts` is already Hebrew (`תל-אביב`), reserved for it. Hebrew params
-arrive percent-encoded during export and must be matched with
-`decodeURIComponent(slug).normalize("NFC")` — skipping that works in dev and 404s in production —
-and `app/sitemap.ts` then needs `encodeURI` on those URLs. See `/rtl-hebrew`, `/new-city`.
+All emitted slugs are **ASCII** and must stay so (the warning at the top). `/locations/[city]/` will
+need ASCII slugs too — `serviceAreas[].slug` in `lib/site.ts` is still Hebrew (`תל-אביב`) and must
+change before that route exists. See `/new-city`.
 
 ## Checklist before committing routing/metadata changes
 

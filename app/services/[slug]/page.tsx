@@ -11,6 +11,7 @@ import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import { services, getService, getServiceDepth, relatedServices, updatedFor } from "@/lib/site";
 import { articlesForService, articlePath } from "@/lib/articles";
+import { jobsForService, jobPath } from "@/lib/jobs";
 import {
   pageMetadata,
   serviceJsonLd,
@@ -50,6 +51,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const depth = getServiceDepth(svc.slug);
   const updated = updatedFor(`/services/${svc.slug}/`);
   const guides = articlesForService(svc.slug);
+  const jobs = jobsForService(svc.slug);
 
   // Relevance-based related services (adjacency map), falling back to array order.
   const relatedSlugs = relatedServices[svc.slug] ?? [];
@@ -106,6 +108,28 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   ))}
                 </div>
               </>
+            )}
+
+            {/* The job pages under this pillar — the link from the pillar down to each job. */}
+            {jobs.length > 0 && (
+              <div className="mt-10">
+                <h2 className="text-2xl">עבודות נפוצות</h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {jobs.map((j) => (
+                    <li key={j.slug}>
+                      <Link
+                        href={jobPath(j)}
+                        className="flex h-full flex-col rounded-xl border border-line bg-white p-4 transition-colors hover:border-steel"
+                      >
+                        <span className="font-heading font-bold text-brand">{j.title}</span>
+                        <span className="mt-1 text-sm leading-relaxed text-muted">
+                          {j.cardTeaser}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             <h2 className="mt-10 text-2xl">מה כולל השירות</h2>

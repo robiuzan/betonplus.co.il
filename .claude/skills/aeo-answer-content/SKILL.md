@@ -44,21 +44,26 @@ Understand the three permissions separately, because they have different consequ
   answer a live question. **This is the one that produces citations.**
 - **`use=reference`** — may the content be referenced with attribution.
 
-Blocking training while allowing retrieval is a coherent position. Blocking everything, which is the
-current state, means the site cannot be cited at all.
+Blocking training while allowing retrieval is a coherent position. Blocking everything — the state
+until 2026-08-25 — means the site cannot be cited at all.
 
 ## Gate 2 — extractability
 
 An answer engine lifts a **contiguous, self-contained span**. Structure for that.
 
-**The answer block** — every service page, location page and article opens with one. ✅ Every content
-page, the guides hub and every article carries one today (backlog §6.2 resolved); the spec:
+**The answer block** — every service page, job page, location page and article opens with one. ✅
+Every content page, the guides hub, every article and every job page carries one today (backlog §6.2
+resolved; on job pages the registry fails the build unless the `answer` block is first); the spec:
 
-- Directly under a **question-form heading** (`<h2>כמה עולה ניסור בטון?`).
+- Directly under a **question-form heading** in the searcher's own wording (`<h2>כמה עולה ניסור
+בטון?`, "איך יודעים אם קיר תומך (נושא)?").
 - **40–60 words.** Shorter reads thin; longer stops being liftable.
-- **Complete in the first sentence.** No "יש כמה גורמים שמשפיעים" preamble.
+- **Complete in the first sentence.** No "יש כמה גורמים שמשפיעים" preamble. On a job page the first
+  sentence also **states the scope** — what the job is and what we do in it.
 - Self-contained — no pronouns pointing outside the block, because that is how it gets quoted.
-- Contains the concrete number, range or duration where one exists **and is confirmed**.
+- Contains the concrete number, range or duration where one exists **and is confirmed** — and
+  **never a price figure** (owner decision 2026-10-22: the site publishes none). A cost question is
+  answered with what drives the cost.
 
 ```
 ## כמה זמן לוקח לפתוח פתח בקיר בטון?
@@ -66,6 +71,9 @@ page, the guides hub and every article carries one today (backlog §6.2 resolved
 ניסור, הוצאת האלמנט ופינוי. עובי גדול יותר, זיון צפוף או גישה מוגבלת מאריכים את הזמן,
 ואת ההערכה המדויקת נותנים בבדיקה בשטח.
 ```
+
+⚠️ **That example shows the shape only.** The duration in it is **not confirmed** — typical durations
+are an open owner question — so it must not be copied onto a page until the owner gives the range.
 
 Other liftable shapes worth using here: a **definition** ("ניסור יהלום הוא…"), a **comparison table**
 (ניסור מול הריסה — עלות, זמן, רעש, נזק למבנה), and a **spec list** (איזה עובי בטון כל שיטה מתאימה לו).
@@ -76,22 +84,42 @@ right. Keep that property in any new accordion.
 
 ## Gate 3 — worth citing
 
-An assistant picks the source that answers most precisely. Generic reassurance loses to a competitor
-with a number. **This site currently has nothing an assistant would prefer** (backlog §6.5). What's
-missing, and what would be genuinely useful:
+An assistant picks the source that answers most precisely. Generic reassurance loses to a precise,
+sourced answer. What this site offers an assistant today, and what is still worth building:
 
-- A real cost breakdown — by wall thickness, by reinforcement, by access, not one "from ₪150 למ״ר".
-- **ניסור מול הריסה**: cost, hours, noise, dust, structural risk, when each is right.
+- ✅ **What drives the cost** — `/pricing/` ("כמה עולה ניסור בטון? ממה מורכב המחיר") and every job
+  page's "ממה מורכב המחיר" block: wall thickness, reinforcement, access, number of openings, method —
+  in words. **No figures, by owner decision (2026-10-22)**; the price searches ("…מחיר", "כמה עולה…")
+  are an accepted partial loss, answered by factors and tracked, never claimed with a number.
+- ✅ **ניסור מול הריסה**, **קידוח יבש מול רטוב**, **מתי צריך אישור קונסטרוקטור**, **פתח ויציבות** — the
+  four guides.
+- ✅ **Job-specific answers** — four job pages, each with one decision table.
+- **Cited official sources on legal questions** — the edge competitors leave open: no competitor we
+  deep-read cites official sources on legal questions (competitor research 2026-10-22/24, WebSearch
+  tool / Google autocomplete, not a Google.co.il SERP). A permit, noise or
+  ממ״ד answer that states the rule **with its conditions**, says **who decides** and links the
+  official text is the citable answer.
 - **דיסק מול כבל יהלום** — the thickness threshold where a disc saw stops being an option.
-- **קידוח יבש מול רטוב** — when each is used and what the customer has to prepare.
-- **מתי צריך אישור קונסטרוקטור** — the question every homeowner actually has, and the one competitors
-  answer worst.
 - What goes wrong: cutting into rebar, hitting a live conduit, cracking at the corner of an opening.
 
-These are also the Tier-3 keyword targets in `docs/keyword-map.md` §2 and the natural spine of a
-`/guides/` hub. **One honest comparison table earns more citations than ten reassuring pages** — and
-the ניסור-מול-הריסה comparison is the one where saying "sometimes demolition is the right answer" is
-both true and disproportionately trusted.
+**One honest comparison table earns more citations than ten reassuring pages** — and the
+ניסור-מול-הריסה comparison is the one where saying "sometimes demolition is the right answer" is both
+true and disproportionately trusted.
+
+### The cited-sources block
+
+Any page that states a rule — a permit, an exemption, a noise hour, a Home Front Command instruction —
+carries its sources as data (`sources: { label, href }[]` on a `Job`, and on an `Article`) and
+renders them with `components/SourcesList.tsx`, **after the FAQ**: a "מקורות" heading, one link per
+official text (Nevo or the Knesset legislation database, oref.org.il, gov.il, a municipal page, a
+maker's manual — never a competitor or a directory), and the fixed line **"מידע כללי ולא ייעוץ משפטי,
+נכון ל-dd/mm/yyyy"** with the deciding bodies named (הוועדה המקומית, פיקוד העורף, האסיפה הכללית). The
+date is the page's `dateModified`, so re-checking the rules means bumping that date. The job route
+renders the block whenever a job sets `sources`; the guide route does not render `Article.sources`
+yet — wire `<SourcesList>` into
+`app/guides/[slug]/page.tsx` the first time a guide cites one. The sentence in the body still carries
+its own conditions and decider; the block is the evidence, not a substitute
+(`docs/content-standards.md` §6).
 
 ## Freshness and authorship
 
@@ -101,6 +129,11 @@ with `author: {@id #owner}` and the owner's `Person` node (2026-09-06); articles
 too. The named person is **אור שוורץ, בעלים** — `owner` in `lib/site.ts`, consented (business-facts §A).
 No second person exists; **never invent an author**; a fabricated byline is a worse trust signal than
 an absent one — and this repo shipped three fabricated customers once (removed 2026-08-17).
+
+**A byline means the owner approved the page.** Job pages show `פורסם` / `עודכן` dates but **no
+name** until he has read and approved each one (`ownerApproved` in `lib/jobs/<slug>.ts`, logged in
+business-facts §A); only then do the byline, `author` and `Person` appear together. An honest unsigned
+page beats a name he never saw.
 
 ## Entity consistency
 
@@ -113,6 +146,10 @@ schema, the visible copy, and every off-site profile once they exist. See `/loca
 ✅ Shipped 2026-08-31, live as `text/plain`. A plain-language map at `public/llms.txt` — who the business is, what it does, the service and area
 lists, canonical URLs for the key answers, and contact. Keep it short and factual; it is a pointer
 file, not a second website. Gate 1 is currently open, so this is now worth shipping (backlog §6.4).
+Since 2026-10-24 it lists the 4 job pages and the 4 guides and tells answer engines that **the site
+publishes no prices**
+(so none may be attributed to it). It lists pages by hand: every new job page or guide needs its line
+there, grouped by pillar / job / guide — a page missing from it is drift.
 
 ## Checklist
 
@@ -121,11 +158,15 @@ file, not a second website. Gate 1 is currently open, so this is now worth shipp
 - [ ] Answers ship in the HTML at first paint.
 - [ ] Each answer is comprehensible with zero surrounding context.
 - [ ] At least one comparison or spec table exists that a competitor doesn't have.
-- [ ] Articles carry `datePublished`, `dateModified` and a real named author.
-- [ ] `public/llms.txt` published and accurate.
+- [ ] Articles carry `datePublished`, `dateModified` and a real named author; job pages carry their
+      dates and a name only once the owner approved them.
+- [ ] Every legal statement carries its conditions and its decider, and the page lists its official
+      sources with the "מידע כללי ולא ייעוץ משפטי, נכון ל-…" line.
+- [ ] `public/llms.txt` published, accurate, and listing every guide and job page.
 
 ## Gotchas
 
-- Never fabricate dates, authors, prices or data to look authoritative.
+- Never fabricate dates, authors, prices or data to look authoritative. No price figure at all — the
+  owner decided the site publishes none.
 - Never mark up an answer in `FAQPage` that isn't rendered on the page.
 - A blocked crawler makes perfect on-page AEO worth nothing. Gate 1 first, always.
