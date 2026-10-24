@@ -92,7 +92,7 @@ export default function GuidesHubPage() {
         <SectionHeading
           eyebrow="השירותים"
           title="מהמדריך לעבודה עצמה"
-          lead="כל מדריך מקושר לשירות שהוא עוסק בו — ושם יש גם את המחיר ההתחלתי ואת מה שכלול."
+          lead="כל מדריך מקושר לשירות שהוא עוסק בו — ושם מפורט מה כלול בעבודה ומה משפיע על המחיר."
         />
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (

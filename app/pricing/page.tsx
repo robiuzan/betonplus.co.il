@@ -9,10 +9,10 @@ import JsonLd from "@/components/JsonLd";
 import {
   services,
   pricingAnswer,
+  pricingBasis,
   pricingFactors,
   pricingIncluded,
   pricingExtra,
-  priceLabel,
   site,
   telHref,
   whatsappHref,
@@ -21,28 +21,28 @@ import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+// No price figures on this page — owner decision 2026-10-22 (business-facts §C). The page
+// answers the price question by what builds the price, which is what can be stated truthfully.
 export const metadata: Metadata = pageMetadata({
-  title: "מחירון ניסור וקידוח בטון",
+  title: "כמה עולה ניסור בטון? ממה מורכב המחיר",
   description:
-    "איך נקבע מחיר ניסור וקידוח בטון, מה כלול ומה מתומחר בנפרד, ומה משפיע על העלות — עובי הבטון, זיון, גישה לאתר והיקף. הצעת מחיר ללא התחייבות. חייגו 055-6601006.",
+    "כמה עולה ניסור או קידוח בטון? מה קובע את המחיר — עובי הבטון והזיון, אורך החתך או קוטר הקידוח, הגישה לאתר — ומה כלול בעבודה. לפרטים והצעת מחיר: 055-6601006.",
   path: "/pricing/",
 });
 
 export default function PricingPage() {
   return (
     <>
-      {/* FAQPage qualifies here: the full faqs array is rendered visibly below. */}
       {/*
-        No FAQPage here either — see the note on app/page.tsx. This page was the worst of
-        the three: it emitted the general FAQ array under a "שאלות נפוצות על מחירים"
-        heading, so four of the six questions marked up as pricing FAQs were not about
-        price at all. /faq/ owns the entity.
+        No FAQPage here — see the note on app/page.tsx. This page once emitted the general FAQ
+        array under a "שאלות נפוצות על מחירים" heading, so four of the six questions marked up
+        as pricing FAQs were not about price at all. /faq/ owns the entity.
       */}
-      <JsonLd data={[breadcrumbJsonLd([{ name: "מחירון", path: "/pricing/" }])]} />
+      <JsonLd data={[breadcrumbJsonLd([{ name: "כמה זה עולה?", path: "/pricing/" }])]} />
       <PageHero
-        title="מחירון ניסור וקידוח בטון"
-        lead="מחירי פתיחה שקופים, והצעת מחיר מדויקת לאחר בדיקת היקף העבודה — תמיד ללא התחייבות."
-        crumbs={[{ name: "מחירון", href: "/pricing/" }]}
+        title="כמה עולה ניסור בטון? ממה מורכב המחיר"
+        lead="אין מחירון קבוע לניסור וקידוח בטון — כל עבודה מתומחרת לפי הבטון, ההיקף והגישה. כאן מפורט מה משפיע על המחיר, מה כלול ומה מתומחר בנפרד."
+        crumbs={[{ name: "כמה זה עולה?", href: "/pricing/" }]}
       />
 
       <Section>
@@ -68,7 +68,7 @@ export default function PricingPage() {
                   scope="col"
                   className="p-4 text-start font-heading text-sm font-bold sm:text-base"
                 >
-                  מחיר התחלתי
+                  איך נהוג לתמחר בענף
                 </th>
               </tr>
             </thead>
@@ -84,17 +84,14 @@ export default function PricingPage() {
                     </Link>
                     <span className="mt-0.5 block text-sm text-muted">{s.teaser}</span>
                   </td>
-                  <td className="p-4 font-heading font-bold whitespace-nowrap text-steel">
-                    {priceLabel(s.priceFrom)}
-                  </td>
+                  <td className="p-4 text-ink/90">{pricingBasis[s.slug] ?? "לפי היקף העבודה"}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
         <p className="mt-4 text-sm text-muted">
-          * המחירים הם מחירי התחלה להמחשה בלבד ואינם מהווים הצעת מחיר מחייבת. המחיר הסופי נקבע לאחר
-          בדיקת העבודה.
+          * כך נהוג לתמחר בענף. המחיר לעבודה שלכם נקבע בהצעת מחיר, אחרי שרואים את הקיר ואת המידות.
         </p>
 
         <div className="mt-12">
@@ -182,10 +179,10 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Faq tint={undefined} title="שאלות נפוצות על מחירים" lead="כל מה שחשוב לדעת לפני שמתחילים." />
+      <Faq tint={undefined} title="שאלות נפוצות" lead="כל מה שחשוב לדעת לפני שמתחילים." />
       <CtaBanner
-        title="רוצים מחיר מדויק לעבודה שלכם?"
-        text="שלחו פרטים ונחזור עם הצעת מחיר ללא התחייבות."
+        title="רוצים הצעת מחיר לעבודה שלכם?"
+        text="שלחו תמונה של הקיר ואת המידות, ונחזור עם הצעת מחיר ברורה."
       />
     </>
   );

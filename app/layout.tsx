@@ -15,7 +15,7 @@ export const viewport: Viewport = { themeColor: "#1f2a37" };
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ניסור בטון וקידוח יהלום מדויק`,
+    default: `${site.name} | ניסור וקידוח בטון ביהלום`,
     template: `%s | ${site.name}`,
   },
   description: site.shortPitch,

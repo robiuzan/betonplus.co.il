@@ -15,7 +15,7 @@ import { site } from "@/lib/site";
 export const dynamic = "force-static";
 
 export const metadata: Metadata = pageMetadata({
-  title: `${site.name} | ניסור בטון וקידוח יהלום מדויק`,
+  title: `${site.name} | ניסור וקידוח בטון ביהלום`,
   // Its own description rather than `site.shortPitch`. The pitch is written to sit on the
   // page, so it ran 110 chars and — alone among every route — carried no phone number, on
   // the one URL that ranks for the brand. keyword-map §5: 150–160 chars, name the area, one

@@ -1,6 +1,6 @@
 import { Container, Button } from "@/components/ui";
 import Icon from "@/components/Icon";
-import { site, telHref, priceAmount } from "@/lib/site";
+import { site, telHref, services, serviceAreas } from "@/lib/site";
 
 // 🔶 confirm — "מעל 20 שנה ניסיון" (foundedYear 2005) and "ביטוח צד ג׳" are both
 // UNCONFIRMED (business-facts §A/§B, roadmap 1.6–1.8) and render above the fold on the
@@ -9,15 +9,11 @@ import { site, telHref, priceAmount } from "@/lib/site";
 const chips = ["מעל 20 שנה ניסיון", "ביטוח צד ג׳", "עמידה בלוחות זמנים", "חיתוך נקי ושקט"];
 
 export default function Hero() {
-  // Derived, never retyped — the hero used to hard-code ₪150/₪190 as string literals, which
-  // is exactly the bug `priceOf()` was written to eliminate for the FAQ: a price edit in
-  // lib/site.ts would silently leave the homepage contradicting /pricing/.
-  const wallPrice = priceAmount("wall-sawing");
-  const corePrice = priceAmount("core-drilling");
-
+  // No price tiles — the owner chose not to publish figures (2026-10-22, business-facts §C).
+  // The two freed tiles carry confirmed facts, derived from the data so they cannot drift.
   const stats = [
-    ...(wallPrice ? [{ v: wallPrice, l: "ניסור מ-/מ״ר" }] : []),
-    ...(corePrice ? [{ v: corePrice, l: "קידוח מ-/מ׳" }] : []),
+    { v: String(services.length), l: "שירותי ניסור וקידוח" },
+    { v: String(serviceAreas.length), l: "ערים באזור השירות" },
     { v: "2005", l: "פעילים משנת" }, // 🔶 confirm — see the chips note above
     { v: "גוש דן", l: "אזור הפעילות" },
   ];

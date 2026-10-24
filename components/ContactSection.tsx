@@ -36,8 +36,8 @@ export default function ContactSection({ tint = "mist" as const }: { tint?: "mis
           <SectionHeading
             align="start"
             eyebrow="צרו קשר"
-            title="קבלו הצעת מחיר ללא התחייבות"
-            lead="מלאו פרטים ונחזור אליכם במהירות, או חייגו / שלחו וואטסאפ עכשיו."
+            title="קבלו הצעת מחיר"
+            lead="מלאו פרטים ונחזור אליכם, או חייגו / שלחו וואטסאפ עכשיו."
           />
           <ul className="mt-8 space-y-4">
             {details.map((d) => (

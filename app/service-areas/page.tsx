@@ -11,7 +11,7 @@ import { pageMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo"
 export const dynamic = "force-static";
 
 export const metadata: Metadata = pageMetadata({
-  title: "אזורי שירות — ניסור בטון בגוש דן והמרכז",
+  title: "ניסור בטון במרכז ובגוש דן — אזורי שירות",
   description:
     "ניסור וקידוח בטון בתל אביב, רמת גן, פתח תקווה, חולון, ראשון לציון והשרון — ומה משתנה בין אתר לאתר בגישה, בסוג הבנייה ובשעות העבודה. חייגו 055-6601006.",
   path: "/service-areas/",
@@ -31,7 +31,7 @@ export default function ServiceAreasPage() {
         ]}
       />
       <PageHero
-        title="אזורי שירות"
+        title="ניסור בטון במרכז ובגוש דן"
         lead="פועלים בכל גוש דן והמרכז — ומגיעים עם כל הציוד לעבודה מדויקת במקום."
         crumbs={[{ name: "אזורי שירות", href: "/service-areas/" }]}
       />
@@ -141,14 +141,14 @@ export default function ServiceAreasPage() {
             </Link>{" "}
             עוזרת לבחור, ו
             <Link href="/pricing/" className="font-semibold text-steel underline hover:text-brand">
-              במחירון
+              בעמוד העלויות
             </Link>{" "}
-            מפורט מה משפיע על העלות.
+            מפורט מה משפיע על המחיר.
           </p>
         </div>
       </Section>
 
-      <CtaBanner title="מגיעים אליכם" text="התקשרו ובדקו זמינות מהירה לאזור שלכם." />
+      <CtaBanner title="מגיעים אליכם" text="התקשרו ובדקו זמינות לאזור שלכם." />
     </>
   );
 }

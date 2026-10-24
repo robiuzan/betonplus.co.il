@@ -1,13 +1,16 @@
 import { Container, Button } from "@/components/ui";
 import Icon from "@/components/Icon";
-import { site, telHref, whatsappHref } from "@/lib/site";
+import { site, telHref, whatsappHref as defaultWhatsappHref } from "@/lib/site";
 
 export default function CtaBanner({
   title = "צריכים לנסר או לקדוח בטון?",
-  text = "קבלו הצעת מחיר ללא התחייבות — מענה מהיר בטלפון ובוואטסאפ.",
+  text = "שלחו תמונה של הקיר ואת המידות, ונחזור עם הצעת מחיר ברורה.",
+  whatsappHref = defaultWhatsappHref,
 }: {
   title?: string;
   text?: string;
+  /** A job page passes its own prefilled link; everywhere else the generic one. */
+  whatsappHref?: string;
 }) {
   return (
     <section className="hero-grad text-white">

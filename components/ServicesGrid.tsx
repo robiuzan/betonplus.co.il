@@ -6,7 +6,8 @@ import { services } from "@/lib/site";
 export default function ServicesGrid({
   eyebrow = "מה אנחנו עושים",
   title = "שירותי ניסור וקידוח בטון",
-  lead = "פתרון מלא לחיתוך, קידוח ופירוק בטון ביהלום — לקבלנים, מהנדסים ובעלי נכסים.",
+  // "קבלן ניסור בטון" in neutral, searched wording — never "קבלן רשום" (business-facts §B).
+  lead = "מחפשים קבלן ניסור בטון? חיתוך בטון ביהלום, קידוח ופירוק — לקבלנים, למהנדסים ולבעלי נכסים.",
 }: {
   eyebrow?: string;
   title?: string;

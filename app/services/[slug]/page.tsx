@@ -5,20 +5,11 @@ import PageHero from "@/components/PageHero";
 import CtaBanner from "@/components/CtaBanner";
 import Faq from "@/components/Faq";
 import Byline from "@/components/Byline";
-import { Section, Button } from "@/components/ui";
+import ServiceCtaCard from "@/components/ServiceCtaCard";
+import { Section } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import {
-  services,
-  getService,
-  getServiceDepth,
-  relatedServices,
-  site,
-  telHref,
-  whatsappHref,
-  updatedFor,
-  priceLabel,
-} from "@/lib/site";
+import { services, getService, getServiceDepth, relatedServices, updatedFor } from "@/lib/site";
 import { articlesForService, articlePath } from "@/lib/articles";
 import {
   pageMetadata,
@@ -213,37 +204,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             )}
           </div>
 
-          {/* Sticky CTA card */}
+          {/* Sticky CTA card — pillar ids stay sidebar-* for GA4 cta_id continuity. */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="card p-6">
-              {svc.priceFrom && (
-                <>
-                  <p className="text-sm text-muted">מחיר</p>
-                  <p className="font-heading text-2xl font-extrabold text-brand">
-                    {priceLabel(svc.priceFrom)}
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    המחיר הסופי לפי היקף העבודה — הצעת מחיר ללא התחייבות.
-                  </p>
-                  <hr className="my-5 border-line" />
-                </>
-              )}
-              <p className="font-heading font-bold text-brand">רוצים הצעת מחיר?</p>
-              <p className="mt-1 text-sm text-muted">מענה מהיר בטלפון ובוואטסאפ.</p>
-              <div className="mt-4 grid gap-3">
-                <Button href={telHref} data-cta="sidebar-call" variant="cta">
-                  <Icon name="phone" className="h-5 w-5" />
-                  התקשרו <span className="ltr">{site.phoneDisplay}</span>
-                </Button>
-                <Button href={whatsappHref} data-cta="sidebar-whatsapp" variant="whatsapp">
-                  <Icon name="whatsapp" className="h-5 w-5" />
-                  שלחו וואטסאפ
-                </Button>
-                <Button href="/contact/" data-cta="sidebar-form" variant="outline">
-                  טופס הצעת מחיר
-                </Button>
-              </div>
-            </div>
+            <ServiceCtaCard ctaPrefix="sidebar" />
           </aside>
         </div>
       </Section>

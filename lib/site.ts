@@ -89,7 +89,7 @@ export interface NavItem {
 export const navItems: NavItem[] = [
   { label: "בית", href: "/" },
   { label: "שירותים", href: "/services/" },
-  { label: "מחירון", href: "/pricing/" },
+  { label: "כמה זה עולה?", href: "/pricing/" },
   { label: "אזורי שירות", href: "/service-areas/" },
   { label: "אודות", href: "/about/" },
   { label: "שאלות נפוצות", href: "/faq/" },
@@ -126,7 +126,6 @@ export interface Service {
   /** Full description for the service page hero. */
   description: string;
   audience: string;
-  priceFrom?: string;
   bullets: string[];
   process: string[];
   /** Used in <title>/meta. */
@@ -143,7 +142,6 @@ export const services: Service[] = [
     description:
       "ניסור מדויק של קירות בטון לפתחי דלתות, חלונות, מזגנים ומעברים, בעזרת מסור יהלום מתקדם. חיתוך נקי בקווים ישרים, עם מינימום רעש ואבק ובלי רעידות שמסכנות את המבנה.",
     audience: "קבלני שיפוץ, בעלי דירות ובתים, מהנדסים ומנהלי פרויקטים.",
-    priceFrom: "₪150 למ״ר", // 🔶 confirm
     bullets: [
       "פתחי דלתות, חלונות ומזגנים בקיר בטון",
       "חיתוך מדויק בקווים ישרים, בלי סדקים",
@@ -163,12 +161,11 @@ export const services: Service[] = [
   {
     slug: "core-drilling",
     icon: "drill",
-    title: "קידוח יהלום / קידוח ליבות",
+    title: "קידוח בטון ביהלום",
     teaser: "מעברים עגולים מדויקים לצנרת, חשמל, אינסטלציה ומיזוג — בכל קוטר.",
     description:
       "קידוח עגול מדויק בכל קוטר לקירות, רצפות ותקרות בטון — למעברי צנרת, חשמל, אינסטלציה, מיזוג ותקשורת. קידוח יבש או רטוב לפי הצורך, בלי סדקים ובמינימום אבק.",
     audience: "אינסטלטורים, חשמלאים, קבלני מיזוג וקבלני בנייה.",
-    priceFrom: "₪190 למ׳", // 🔶 confirm
     bullets: [
       "קידוח ליבה בכל קוטר ולכל עומק",
       "מעברים לצנרת, חשמל, מים, ביוב ומיזוג",
@@ -181,9 +178,9 @@ export const services: Service[] = [
       "קידוח מבוקר והוצאת הליבה",
       "ניקיון ומסירה",
     ],
-    metaTitle: "קידוח יהלום וקידוח ליבות בבטון | בטון פלוס",
+    metaTitle: "קידוח בטון ביהלום וקידוח ליבות | בטון פלוס",
     metaDescription:
-      "קידוח יהלום וקידוח ליבות בבטון בכל קוטר — מעברים מדויקים לצנרת, לחשמל ולמיזוג, עם דופן חלקה ובלי סדקים סביב החור. גם בבניין מאוכלס. חייגו 055-6601006.",
+      "קידוח בטון ביהלום וקידוח ליבות בכל קוטר — מעברים מדויקים לצנרת, לחשמל ולמיזוג, עם דופן חלקה ובלי סדקים סביב החור. גם בבניין מאוכלס. חייגו 055-6601006.",
   },
   {
     slug: "floor-ceiling-sawing",
@@ -193,7 +190,6 @@ export const services: Service[] = [
     description:
       "חיתוך מדויק של רצפות ותקרות בטון לפתחי מדרגות, פירים, פתחי שירות והרחבות. ניסור בעומק מבוקר ובקווים ישרים, עם שליטה מלאה על גבולות החיתוך.",
     audience: "קבלני בנייה, מהנדסים, מנהלי פרויקטים ובעלי נכסים.",
-    priceFrom: "לפי מ״ר ועובי — הצעת מחיר", // 🔶 confirm
     bullets: [
       "פתחי מדרגות ופירים ברצפת בטון",
       "חיתוך תקרות לפתחי שירות והרחבות",
@@ -218,7 +214,6 @@ export const services: Service[] = [
     description:
       "ניסור אלמנטי בטון גדולים ועבים — קורות, עמודים, יסודות וגשרים — בעזרת כבל יהלום. הפתרון המקצועי לחתכים עמוקים שמסור דיסק רגיל אינו מסוגל לבצע.",
     audience: "קבלני תשתיות, חברות בנייה ופרויקטים הנדסיים.",
-    priceFrom: "הצעת מחיר לפי פרויקט", // 🔶 confirm
     bullets: [
       "חיתוך קורות, עמודים ויסודות בטון מזוין",
       "מתאים לחתכים עמוקים ולאלמנטים מסיביים",
@@ -238,12 +233,11 @@ export const services: Service[] = [
   {
     slug: "demolition",
     icon: "demolition",
-    title: "הריסה מבוקרת ופירוק אלמנטי בטון",
+    title: "פירוק והריסת אלמנטי בטון",
     teaser: "פירוק מדרגות, קירות ואלמנטים — מדויק, נקי ובלי לפגוע במבנה הקיים.",
     description:
       "פירוק והריסה מבוקרת של אלמנטי בטון, מדרגות וקירות — בשילוב ניסור וקידוח ביהלום. עבודה מדויקת ובטוחה, בלי לפגוע בסביבה ובחלקי המבנה שנשארים.",
     audience: "קבלני שיפוץ ובנייה, ועדי בית ובעלי נכסים.",
-    priceFrom: "הצעת מחיר לפי היקף", // 🔶 confirm
     bullets: [
       "פירוק מדרגות, קירות ואלמנטי בטון",
       "הריסה מבוקרת בלי פגיעה במבנה הקיים",
@@ -256,9 +250,9 @@ export const services: Service[] = [
       "פירוק האלמנט בבטיחות",
       "פינוי פסולת וניקיון",
     ],
-    metaTitle: "הריסה מבוקרת ופירוק אלמנטי בטון | בטון פלוס",
+    metaTitle: "פירוק והריסת אלמנטי בטון — הריסה מבוקרת | בטון פלוס",
     metaDescription:
-      "הריסה מבוקרת ופירוק אלמנטי בטון — מדרגות, קירות ותקרות, בפירוק מדוד ומחושב במקום הריסה גורפת, בלי לפגוע במה שנשאר עומד. פינוי כלול. חייגו 055-6601006.",
+      "פירוק והריסה מבוקרת של אלמנטי בטון — מדרגות, קירות ותקרות, בפירוק מדוד ומחושב במקום הריסה גורפת, בלי לפגוע במה שנשאר עומד. פינוי כלול. חייגו 055-6601006.",
   },
 ];
 
@@ -356,7 +350,7 @@ export const serviceDepth: Record<string, ServiceDepth> = {
     links: [
       { label: "קידוח ליבות למעברי צנרת וחשמל בקיר", href: "/services/core-drilling/" },
       { label: "הריסה מבוקרת של קירות ואלמנטי בטון", href: "/services/demolition/" },
-      { label: "מחירון ניסור וקידוח בטון", href: "/pricing/" },
+      { label: "ממה מורכב המחיר של ניסור וקידוח בטון", href: "/pricing/" },
     ],
   },
 
@@ -566,7 +560,7 @@ export const serviceDepth: Record<string, ServiceDepth> = {
     links: [
       { label: "ניסור בכבל יהלום לאלמנטים עבים", href: "/services/wire-saw/" },
       { label: "ניסור קירות בטון ופתיחת פתחים", href: "/services/wall-sawing/" },
-      { label: "מחירון — הצעת מחיר לפי היקף העבודה", href: "/pricing/" },
+      { label: "כמה עולה פירוק בטון — ממה מורכב המחיר", href: "/pricing/" },
     ],
   },
 };
@@ -578,8 +572,8 @@ export function getServiceDepth(slug: string): ServiceDepth | undefined {
 /* ------------------------------------------------------------------------------------
  * Index & static page depth (content-standards §1 floors).
  * Same discipline as `serviceDepth`: general trade facts stated qualitatively, and no
- * claim about THIS business that isn't already sourced. Prices are interpolated, never
- * retyped — see `priceOf` below.
+ * claim about THIS business that isn't already sourced. No price figures anywhere — owner
+ * decision 2026-10-22 (business-facts §C).
  * ---------------------------------------------------------------------------------- */
 
 /** `/services/` — how to choose between the five, before reading any one of them. */
@@ -624,8 +618,21 @@ export const serviceChooser: ServiceChooserRow[] = [
 
 /** `/pricing/` — the answer block plus what actually moves the number. */
 export const pricingAnswer: Faq = {
-  q: "איך נקבע המחיר של ניסור או קידוח בטון?",
-  a: "המחיר נגזר מכמות החיתוך ומהקושי שלו, לא מהזמן: ניסור מתומחר לפי מטר רבוע של שטח חתך, קידוח לפי מטר אורך ולפי קוטר, ועבודות פירוק לפי היקף. על הבסיס הזה משפיעים עובי הבטון, צפיפות הזיון, הגישה לאתר וכמות הפתחים — ולכן הצעה מדויקת ניתנת אחרי בדיקת הפרטים.",
+  q: "כמה עולה ניסור בטון, וממה מורכב המחיר?",
+  a: "אין מחיר אחד לניסור בטון: המחיר נקבע לפי כמות החיתוך ומידת הקושי שלו — עובי הבטון וצפיפות הזיון, אורך החתך או מספר הקידוחים וקוטרם, הגישה לאתר והציוד הנדרש. בענף נהוג לתמחר ניסור לפי מטר חיתוך ועובי, וקידוח לפי קוטר ועובי הקיר, ולכן הצעה מדויקת ניתנת אחרי שרואים את העבודה.",
+};
+
+/**
+ * How the trade commonly prices each service — the /pricing/ table's second column.
+ * Deliberately "בענף" wording, not "אצלנו": the owner chose not to publish figures
+ * (2026-10-22) and has not yet confirmed which unit HE quotes (business-facts §C).
+ */
+export const pricingBasis: Record<string, string> = {
+  "wall-sawing": "לפי מטר חיתוך ועובי הקיר, או לפי פתח",
+  "core-drilling": "לפי קוטר הקידוח, עובי הקיר וכמות הקידוחים",
+  "floor-ceiling-sawing": "לפי מטר חיתוך, עובי הפלטה והגישה לשתי הקומות",
+  "wire-saw": "לפי פרויקט — שטח החתך, עובי האלמנט וההכנות",
+  demolition: "לפי היקף הפירוק, הפינוי וההנפה",
 };
 
 export interface PricingFactor {
@@ -648,7 +655,7 @@ export const pricingFactors: PricingFactor[] = [
   {
     icon: "saw",
     title: "היקף העבודה וכמות הפתחים",
-    text: "רוב העלות בעבודה קטנה היא ההגעה וההקמה, לא החיתוך עצמו. לכן פתח בודד יקר יחסית למטר, וכמה פתחים באותו ביקור מוזילים משמעותית את המחיר למטר. אם מתוכננות כמה עבודות — עדיף לרכז אותן.",
+    text: "בעבודה קטנה, חלק גדול מהעלות הוא ההגעה והקמת הציוד ולא החיתוך עצמו. לכן בענף פתח בודד יקר יחסית לגודלו, ואם מתוכננות כמה עבודות — כדאי לרכז אותן לביקור אחד.",
   },
   {
     icon: "drill",
@@ -839,45 +846,10 @@ export interface Faq {
   a: string;
 }
 
-/**
- * Starting price for a service, interpolated — never retyped. The FAQ below used to
- * hand-copy ₪150/₪190, so a price edit silently contradicted the /pricing/ table on the
- * same page (backlog §7.7). One source now: `services[].priceFrom`.
- */
-const priceOf = (slug: string): string => getService(slug)?.priceFrom ?? "הצעת מחיר";
-
-/**
- * The price as it should actually read on the page.
- *
- * `priceFrom` holds two different kinds of value: a real starting price (`₪150 למ״ר`) and
- * a "this one gets quoted" phrase (`הצעת מחיר לפי פרויקט`). Three call sites blindly
- * prefixed `החל מ-` to both, so three of the five rows on `/pricing/` — and the matching
- * service sidebars — shipped reading **"החל מ-הצעת מחיר לפי פרויקט"**. Only a value that
- * names a currency amount takes the prefix.
- */
-export function priceLabel(priceFrom: string | undefined): string {
-  if (!priceFrom) return "הצעת מחיר";
-  return priceFrom.startsWith("₪") ? `החל מ-${priceFrom}` : priceFrom;
-}
-
-/**
- * Just the currency amount from a service's price — `"₪150 למ״ר"` → `"₪150"` — for compact
- * display like the hero stat tiles, where the unit lives in the tile's own label.
- *
- * Returns `null` for a quote-only service so the caller can drop the tile instead of
- * printing a sentence where a number belongs. Exists so nothing has to retype a price:
- * the hero had `₪150`/`₪190` as string literals, re-introducing the very duplication bug
- * `priceOf()` was written to kill (backlog §7.7).
- */
-export function priceAmount(slug: string): string | null {
-  const match = getService(slug)?.priceFrom?.match(/^₪[\d,]+/);
-  return match ? match[0] : null;
-}
-
 export const faqs: Faq[] = [
   {
     q: "כמה עולה ניסור בטון?",
-    a: `ניסור בטון אצלנו החל מ-${priceOf("wall-sawing")} וקידוח החל מ-${priceOf("core-drilling")}. המחיר הסופי נקבע לפי עובי הבטון, נגישות האתר, היקף העבודה והציוד הנדרש — ותמיד נותנים הצעת מחיר ברורה ללא התחייבות.`, // 🔶 confirm pricing
+    a: "אין מחיר אחד: המחיר נקבע לפי עובי הבטון וצפיפות הזיון, היקף החיתוך או מספר הקידוחים, הגישה לאתר והציוד הנדרש. שלחו תמונה של הקיר ואת המידות, ונחזור עם הצעת מחיר ברורה.",
   },
   {
     q: "האם הניסור ביהלום יוצר הרבה רעש ואבק?",
@@ -940,22 +912,22 @@ export const staticRoutes: string[] = [
  */
 export const routeUpdated: Record<string, string> = {
   // Coverage narrowed to גוש דן והמרכז 2026-08-30 — hero stat, area list and the FAQ answer.
-  "/": "2026-08-30",
-  "/services/": "2026-08-24",
-  "/pricing/": "2026-08-24",
-  "/service-areas/": "2026-08-30",
+  "/": "2026-10-24",
+  "/services/": "2026-10-24",
+  "/pricing/": "2026-10-24",
+  "/service-areas/": "2026-10-24",
   "/about/": "2026-08-30",
-  "/faq/": "2026-08-30",
-  "/contact/": "2026-08-17",
+  "/faq/": "2026-10-24",
+  "/contact/": "2026-10-24",
   "/privacy/": "2026-06-15",
   "/accessibility/": "2026-06-15",
-  "/guides/": "2026-09-06",
+  "/guides/": "2026-10-24",
   // All five service pages were rewritten to depth in wave 2.
-  "/services/wall-sawing/": "2026-08-17",
-  "/services/core-drilling/": "2026-08-17",
-  "/services/floor-ceiling-sawing/": "2026-08-17",
-  "/services/wire-saw/": "2026-08-17",
-  "/services/demolition/": "2026-08-17",
+  "/services/wall-sawing/": "2026-10-24",
+  "/services/core-drilling/": "2026-10-24",
+  "/services/floor-ceiling-sawing/": "2026-10-24",
+  "/services/wire-saw/": "2026-10-24",
+  "/services/demolition/": "2026-10-24",
 };
 
 /** The ISO date a route's content last changed, or `null` if it is not tracked. */
@@ -1181,10 +1153,6 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "האם פתיחת פתח בקיר מחלישה את הבניין?",
         a: "פתח מתוכנן ומחוזק כהלכה אינו מחליש את המבנה — הוא חלק מהתכנון. מה שמסוכן הוא פתח לא מתוכנן: מידות שנקבעו בשטח, חיתוך של זיון קריטי, או ויתור על חיזוק. ניסור יהלום דווקא מקטין את הסיכון, כי הוא לא מעביר רעידות לשאר הקיר ולא יוצר סדקים מעבר לקו החיתוך.",
-      },
-      {
-        q: "מה קורה אם יש צנרת או חשמל בתוך הקיר?",
-        a: "חייבים לדעת על כך לפני החיתוך. אנחנו עוברים על התכניות, ובמקומות רגישים ממליצים על סריקת הקיר. צנרת, חשמל או תעלות שעוברים בקו החיתוך מנותקים ומוסטים על ידי בעל המקצוע המתאים לפני שאנחנו מגיעים — אנחנו לא חותכים דרך קווים פעילים.",
       },
       {
         q: "מה מיוחד בתקרה דרוכה?",
