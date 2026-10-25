@@ -77,20 +77,20 @@ price figures ([business-facts.md](business-facts.md) §C). It returns only with
 
 `@type: GeneralContractor` (a `LocalBusiness` subtype), sourced from the manifest — never hardcoded.
 
-| Field                       | Source                            | State                                          |
-| --------------------------- | --------------------------------- | ---------------------------------------------- |
-| `name`, `url`               | `brandName`, `url`                | ✅                                             |
-| `telephone`                 | `contact.phoneE164`               | ✅                                             |
-| `email`                     | `contact.email`                   | ✅                                             |
-| `image`, `logo`             | `public/brand/*` via `lib/seo.ts` | ✅                                             |
-| `priceRange`                | `schema.priceRange` (`₪₪`)        | ✅                                             |
-| `areaServed`                | `schema.areaServed`               | ✅ but contradicts the FAQ — business-facts §E |
-| `openingHoursSpecification` | `schema.openingHours`             | ✅                                             |
-| `address`                   | region only (`מרכז`, `IL`)        | ⚠️ no `streetAddress`/`postalCode`             |
-| `foundingDate`              | `foundedYear: 2005`               | ⚠️ present but owner-asserted                  |
-| `sameAs`                    | `schema.sameAs: []`               | ❌ empty — nothing corroborates the entity     |
-| `geo`, `hasMap`             | —                                 | ❌ absent                                      |
-| `aggregateRating`           | —                                 | ✅ correctly absent — see §4                   |
+| Field                       | Source                            | State                                                       |
+| --------------------------- | --------------------------------- | ----------------------------------------------------------- |
+| `name`, `url`               | `brandName`, `url`                | ✅                                                          |
+| `telephone`                 | `contact.phoneE164`               | ✅                                                          |
+| `email`                     | `contact.email`                   | ✅                                                          |
+| `image`, `logo`             | `public/brand/*` via `lib/seo.ts` | ✅                                                          |
+| `priceRange`                | `schema.priceRange` (`₪₪`)        | ✅                                                          |
+| `areaServed`                | `schema.areaServed`               | ✅ but contradicts the FAQ — business-facts §E              |
+| `openingHoursSpecification` | `schema.openingHours`             | ✅                                                          |
+| `address`                   | region only (`מרכז`, `IL`)        | ⚠️ no `streetAddress`/`postalCode`                          |
+| `foundingDate`              | `foundedYear: null` (2026-10-25)  | ✅ correctly absent — 2005 was not true (business-facts §A) |
+| `sameAs`                    | `schema.sameAs: []`               | ❌ empty — nothing corroborates the entity                  |
+| `geo`, `hasMap`             | —                                 | ❌ absent                                                   |
+| `aggregateRating`           | —                                 | ✅ correctly absent — see §4                                |
 
 A `PostalAddress` with only `addressRegion` and `addressCountry` is valid, and for a mobile trade with
 no walk-in premises it may be deliberate. But **an empty `sameAs` plus no `geo` means there is nothing
@@ -119,12 +119,16 @@ Route both to [business-facts.md](business-facts.md), don't invent values.
 4. **One business node, site-wide.** When the location silo is built, **never emit a `LocalBusiness`
    per city** — one operation means one node. Locations get `Service` + `areaServed`.
 5. **No dangling `@id`s.** `serviceJsonLd` wires `provider` to the business `@id`; don't invent refs.
-6. **`foundingDate` follows `foundedYear`.** If the roster ever sets it to `null`, the field disappears
-   — it is never inferred from "מעל 20 שנה" in the copy.
+6. **`foundingDate` follows `foundedYear`.** Since 2026-10-25 the roster has `foundedYear: null` — the
+   owner said the 2005 claim is not true — so the field is absent, correctly. It is never inferred from
+   copy, and it returns only if the owner supplies a true year, recorded in business-facts §A and the
+   roster first.
 7. **`author` follows the visible byline.** A page carries `author` → `#owner` and the `Person` node
    only when it renders "מאת אור שוורץ" — and since 2026-10-24 a new page renders it only after the
    owner has approved that page ([business-facts.md](business-facts.md) §J). On job pages one field,
-   `ownerApproved`, switches the byline, `author` and `Person` together, so they cannot disagree.
+   `ownerApproved`, switches the byline, `author` and `Person` together, so they cannot disagree. The
+   owner agreed on 2026-10-25 (Q9) to approve each page under his name; `ownerApproved` is set only
+   with that page's own dated approval.
 
 ---
 
@@ -158,9 +162,9 @@ graph. Add `kind` and `prefixed` to the location entries before building the sil
 `mainEntityOfPage`. Plus `BreadcrumbList` (`בית › מדריכים › {title}`) and `FAQPage` derived from the
 article's own FAQ block, so the schema cannot drift from the copy.
 
-The author is אור שוורץ, the owner (business-facts §A). Whether he reviewed the four guides before
-they shipped under his name is not on record — business-facts §J, owner question Q9. Never invent a
-byline.
+The author is אור שוורץ, the owner (business-facts §A). He agreed on 2026-10-25 to approve each page
+under his name (Q9), but whether he ever reviewed the four guides is still unknown — they go to him in
+the same review round (business-facts §J). Never invent a byline.
 
 ---
 

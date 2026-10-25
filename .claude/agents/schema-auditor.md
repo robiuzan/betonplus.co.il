@@ -52,7 +52,9 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    - `WebPage` whose `dateModified` comes from the **job's own** `dateModified` (not `routeUpdated`)
      and equals the visible `עודכן:` date and the sitemap `<lastmod>`;
    - `author: {@id #owner}` on that `WebPage` **and** the `Person` node **only when `ownerApproved` is
-     set** — then the byline shows too. Unapproved (all 4 today): no `author`, no `Person`, no name;
+     set** — then the byline shows too. `ownerApproved` is set only after the owner has read and
+     approved that page (he agreed 2026-10-25 to approve each one; each approval is logged in
+     business-facts §J). Unapproved (all 4 today): no `author`, no `Person`, no name;
    - `BreadcrumbList` with **4 items** — בית › שירותים › the pillar › the job — matching the visible
      trail;
    - `FAQPage` from the job's single `faq` block, every question visible on the page.
@@ -60,8 +62,8 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    A job page with `author` but no byline, a byline but no `author`, or a 3-item trail is a finding.
 
 5. **Person and `author` — markup must match the visible surface.** `personJsonLd()` emits `#owner`
-   (name, `jobTitle`, `worksFor` → `#business`, deliberately **not** `founder` because
-   `foundedYear: 2005` is unevidenced). It ships on `/about/`, the 5 service pages, the 4 guides, and
+   (name, `jobTitle`, `worksFor` → `#business`, deliberately **not** `founder` — nobody has said he
+   founded the business, and no founding year exists). It ships on `/about/`, the 5 service pages, the 4 guides, and
    a job page only once that page is owner-approved. **Rule:**
    any page node carrying `author` must render a visible byline naming the same person
    (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) **and** emit the `Person`
@@ -94,8 +96,10 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    that is **Critical**.
 10. **Missing business fields** and what blocks each: `sameAs` (empty array — needs a GBP), `geo`,
     `hasMap`, `founder` (withheld on purpose), `streetAddress`. Route each to
-    `docs/business-facts.md` rather than inventing a value. `foundingDate` follows
-    `foundedYear: 2005` — internally consistent, but the year itself is 🔶.
+    `docs/business-facts.md` rather than inventing a value. `foundingDate` follows `foundedYear`,
+    which is `null` since 2026-10-25 (the owner said the 2005 claim is not true), so **`foundingDate`
+    must be absent** — its presence anywhere in `out/` is **Critical** (a claim the owner called
+    false), as is any `2005` in the business node.
 11. **Validity.** Every block parses; required fields per `@type` present; no dangling `@id`.
 
 ## Method

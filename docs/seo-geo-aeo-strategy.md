@@ -64,6 +64,10 @@ those queries — we do not claim them.
 B2B first is not a style preference — it is why specificity (thickness, reinforcement, access,
 tolerance) outranks adjectives everywhere in this repo.
 
+"Insurance" in the table is what a builder asks about, not something the site may claim: the old
+"ביטוח צד ג׳" line was not true and came off on 2026-10-25 (business-facts §B). Never answer that
+question with a claim.
+
 ---
 
 ## 2. Cluster architecture
@@ -133,15 +137,18 @@ has **two levels**: a pillar per method, and a job layer under each pillar.
 5. 🟡 **Wave 0 + S1 — built 2026-10-24 on branch `seo-job-pages-wave-1`, not deployed.** Prices off
    everywhere, search-language titles, old WordPress URLs 301'd, and the job layer with its first four
    pages (door opening, window opening, AC drilling, wall removal).
-6. **S2 — guides + small drilling jobs.** The exterior-wall permit guide, the ממ״ד guide (after owner
-   question Q1), the noise-hours guide (after reading the demand cities' noise by-laws), dryer-vent and
-   range-hood holes, and the hole-sizes page (after Q3).
+6. **S2 — guides + small drilling jobs.** The exterior-wall permit guide, the ממ״ד guide and a job page
+   for drilling and cutting **existing** ממ״ד walls (`core-drilling/mamad`) — both unblocked on
+   2026-10-25 by owner question Q1, and both stating Home Front Command's rules with the official link
+   and HFC as the decider — the noise-hours guide (after reading the demand cities' noise by-laws),
+   dryer-vent and range-hood holes, and the hole-sizes page (after Q3).
 7. **S3 — B2B and slabs.** The elevator-shaft job + the "הוספת מעלית לבניין קיים" guide; the opening
    that connects a **new** ממ״ד (written for the state after the temporary order's 26.10.2026 expiry);
    floor-and-ceiling drilling for plumbers and electricians; stair opening and roof exit.
 8. **Wave 2.** Stairs, column and beam removal, floor cuts to move a toilet or sewer point,
-   service-balcony openings, the installers' page, anchors, core samples — and apartment merging and
-   existing-ממ״ד work **only if the owner confirms them**. Guides: noise/dust/water at home,
+   service-balcony openings, the installers' page, anchors, core samples — and apartment merging
+   **only if the owner confirms it** (existing-ממ״ד work was confirmed 2026-10-25 and moved to S2).
+   Guides: noise/dust/water at home,
    post-tensioned slabs, choosing a contractor, cracks, a glossary, concrete weight by thickness.
 9. **Wave 3 — cities.** Hard gates, all three: a **verified Google Business Profile**, **one real
    local job** from that city, and **three or more city-specific procedures** (the building-file
@@ -210,12 +217,12 @@ interpolate a bare `ב${name}`, which produces wrong Hebrew for regions. See the
 
 An answer engine has to do four things in order. A failure at any step makes the next three moot.
 
-| #   | Step          | Our state                                                                                                                                                                                                                                                                                                                                                          |
-| --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | **Reach**     | ✅ `app/robots.ts` names 11 AI agents in an explicit allow list. ⚠️ Cloudflare's managed robots.txt can prepend an override at the edge — it blocked everything until at least 2026-08-17. **Verify with `curl https://betonplus.co.il/robots.txt`, never from source.**                                                                                           |
-| 2   | **Parse**     | ✅ Static HTML, answers in the DOM at first paint, no client-fetched content, valid JSON-LD.                                                                                                                                                                                                                                                                       |
-| 3   | **Lift**      | 🟡 Answer blocks on the 5 pillars, the 4 guides and every job page; `/faq/`'s two comparison tables and one table per guide and job. **No cost table** — the site publishes no prices (owner decision 2026-10-22); cost questions get _what drives the price_ instead.                                                                                             |
-| 4   | **Attribute** | 🟡 `dateModified` in every page node with a visible `עודכן:` line (2026-08-31); a named owner with a `Person` node and bylines (2026-09-06); four guides citable by title; `public/llms.txt` live. Job pages carry a sources slot (`SourcesList`, with a "נכון ל-" date) and ship unsigned until the owner approves them. Still missing: `sameAs` (needs the GBP). |
+| #   | Step          | Our state                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 1   | **Reach**     | ✅ `app/robots.ts` names 11 AI agents in an explicit allow list. ⚠️ Cloudflare's managed robots.txt can prepend an override at the edge — it blocked everything until at least 2026-08-17. **Verify with `curl https://betonplus.co.il/robots.txt`, never from source.**                                                                                                                                                                   |
+| 2   | **Parse**     | ✅ Static HTML, answers in the DOM at first paint, no client-fetched content, valid JSON-LD.                                                                                                                                                                                                                                                                                                                                               |
+| 3   | **Lift**      | 🟡 Answer blocks on the 5 pillars, the 4 guides and every job page; `/faq/`'s two comparison tables and one table per guide and job. **No cost table** — the site publishes no prices (owner decision 2026-10-22); cost questions get _what drives the price_ instead.                                                                                                                                                                     |
+| 4   | **Attribute** | 🟡 `dateModified` in every page node with a visible `עודכן:` line (2026-08-31); a named owner with a `Person` node and bylines (2026-09-06); four guides citable by title; `public/llms.txt` live. Job pages carry a sources slot (`SourcesList`, with a "נכון ל-" date) and ship unsigned until the owner approves them (he agreed 2026-10-25 to approve each page; per-page approvals pending). Still missing: `sameAs` (needs the GBP). |
 
 ### The extraction unit
 
@@ -301,7 +308,8 @@ Assistants and Google both discount undated, unattributed content. Three moves, 
 2. Surface `dateModified` **visibly** on service pages, articles and job pages, and in the page-type
    schema.
 3. Attribute to the named owner — **only on pages he has approved** (backlog §7.3,
-   [eeat-and-trust.md](eeat-and-trust.md), [business-facts.md](business-facts.md) §J). An unsigned,
+   [eeat-and-trust.md](eeat-and-trust.md), [business-facts.md](business-facts.md) §J). He agreed on
+   2026-10-25 to approve each page under his name (Q9); each approval is dated in §J. An unsigned,
    dated, sourced page is better than a signature he never gave.
 
 ---

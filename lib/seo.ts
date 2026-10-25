@@ -90,9 +90,8 @@ export function localBusinessJsonLd(): JsonLd {
 /**
  * The named owner as a `Person` node, linked to the business.
  *
- * Deliberately **not** `founder`: `foundedYear: 2005` is owner-asserted and unevidenced
- * (business-facts §A), so asserting he founded the business in that year would be a claim
- * nobody has made. `jobTitle` + `worksFor` says exactly what is confirmed and no more.
+ * Deliberately **not** `founder`: nobody has said he founded the business, and the old
+ * `foundedYear: 2005` came off 2026-10-25 (owner: not true — business-facts §A). `jobTitle` + `worksFor` says exactly what is confirmed and no more.
  */
 export function personJsonLd(): JsonLd {
   return {

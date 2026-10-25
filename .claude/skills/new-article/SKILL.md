@@ -145,10 +145,15 @@ this repo shipped three fabricated customers once, removed 2026-08-17 (backlog �
 fictional person.
 
 **A page carries his name only after he has read and approved it** (owner policy 2026-10-24, logged in
-the byline sign-off log in `docs/business-facts.md` §A). The guide route shows the byline
-unconditionally today, so a new guide he has not approved waits — or the route gets the same
-`showAuthor` switch the job pages use (`<Byline showAuthor={…} />`, `author` and `personJsonLd()`
-behind the same condition). The 4 existing guides are covered only if the log records his review.
+the byline sign-off log in `docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page
+under his name — a yes to the process; every page still needs its own dated approval. The guide route
+shows the byline unconditionally today, so a new guide he has not approved waits — or the route gets
+the same `showAuthor` switch the job pages use (`<Byline showAuthor={…} />`, `author` and
+`personJsonLd()` behind the same condition). Whether he ever reviewed the 4 existing guides is
+unknown; they go to him in the same review round and are covered only once the log records it.
+
+**Never reintroduce** "ביטוח צד ג׳", "+1,000 פרויקטים" or "משנת 2005" / "מעל 20 שנה" in an article —
+the owner said on 2026-10-25 that none is true, and they were removed from the site.
 
 ## Topic selection
 
@@ -160,7 +165,14 @@ Next in the approved plan, each owning its own queries:
 - פתיחת חלון או דלת בקיר חיצוני — צריך היתר? (exterior-wall permit queries; `engineer-approval` keeps
   the engineer queries and its title)
 - עד איזו שעה מותר לקדוח ולנסר בטון? (only after reading the noise by-laws of the demand cities)
-- האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף (only after the owner answers the ממ״ד question)
+- האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף — unblocked 2026-10-25 (the owner confirmed drilling
+  into and cutting existing ממ״ד walls). It states Home Front Command's rules with the official
+  oref.org.il link — no chiselling ממ״ד walls; pipes only through an HFC-approved standard passage; an
+  AC only on the ממ״ד's inner wall per ת״י 994 part 5; no change to the window or blast door without
+  HFC approval — names HFC as the decider, names no passage system (still unknown), never interprets
+  the bio's "כולל ממ״דים", and waits for Q10 (calm page) before it ships. It owns "האם מותר לקדוח
+  בקיר ממ״ד" and "מזגן בממ״ד פיקוד העורף"; the drilling queries belong to the `core-drilling/mamad`
+  job page.
 - מה ההבדל בין ניסור דיסק לניסור בכבל יהלום — ובאיזה עובי עוברים ביניהם?
 
 Not a guide: "כמה עולה ניסור בטון" — `/pricing/` owns it, and it carries no figures by owner

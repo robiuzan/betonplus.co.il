@@ -22,12 +22,14 @@
   `seo-job-pages-wave-1`, not deployed (roadmap Sprint 9).
 - **Also does (owner, 2026-10-22):** quiet hydraulic demolition, elevator shafts in existing
   buildings, the opening for a **new** ממ״ד, concrete core samples, anchor drilling. **Does not do**
-  asphalt or floor-joint sawing. Work in **existing** ממ״ד walls is unconfirmed — never imply it
-  ([docs/business-facts.md](docs/business-facts.md) §A, §H).
+  asphalt or floor-joint sawing. **Also confirmed (owner, 2026-10-25):** drilling into and cutting
+  **existing** ממ״ד walls — copy about it states Home Front Command's rules with the official link and
+  names HFC as the decider, names no passage system (still unknown), and never interprets the bio's
+  "כולל ממ״דים" ([docs/business-facts.md](docs/business-facts.md) §A, §H).
 - **Audience:** renovation contractors, builders, engineers and project managers first; homeowners and
   ועדי בתים second. That order shapes the copy — B2B buyers want tolerances, access and scheduling.
 - **Core promise:** precise diamond cutting — open the opening without harming the structure, with
-  minimal noise and dust, on schedule, insured.
+  minimal noise and dust, on schedule. (Not "insured" — that claim is not true, see below.)
 - **Conversion goals, in order:** (1) phone call, (2) WhatsApp, (3) lead form. Every page keeps a
   call/WhatsApp action within reach; `FloatingCTA` is sticky on mobile.
 
@@ -37,9 +39,11 @@
 > re-add a figure** — in copy, titles, descriptions, FAQs, schema or `llms.txt` — without a new owner
 > decision recorded first in [docs/business-facts.md](docs/business-facts.md) §C.
 >
-> ⚠️ Several claims on this site are **not substantiated**: the `+1,000 פרויקטים` counter, the
-> ביטוח צד ג׳ claim and `משנת 2005` are marked `// 🔶 confirm`. See
-> [docs/business-facts.md](docs/business-facts.md) (open owner questions: §K). The three
+> ⚠️ Three claims this site used to make are **not true** (owner, 2026-10-25): the ביטוח צד ג׳ claim,
+> the `+1,000 פרויקטים` counter and `משנת 2005` / `מעל 20 שנה`. All three were **removed** from every
+> surface that day, and the roster `foundedYear` is `null` (synced), so no `foundingDate` is emitted.
+> **Never reintroduce them.** See [docs/business-facts.md](docs/business-facts.md) (owner questions:
+> §K). The three
 > **fabricated testimonials** that used to ship on `/reviews/` and the homepage were **removed
 > 2026-08-17** along with the route (`public/_redirects` 301s the old URL). **Never present an
 > unconfirmed value as fact, and never write a fake review — reviews return only as real, attributed
@@ -248,8 +252,10 @@ See the `rtl-hebrew` skill for the full rule set.
   the data. Zero doubled-brand titles exist in the export (the historical `/about/` case was fixed
   2026-08-17 — its subject is now the bare `אודות`). See the `seo-metadata` skill.
 - **Bylines:** a page shows "מאת אור שוורץ" (and `author`/`Person` in its schema) only after the
-  owner has approved that page, logged in [docs/business-facts.md](docs/business-facts.md) §J. Job
-  pages switch it with `ownerApproved`; until then they ship with dates only.
+  owner has approved that page, logged in [docs/business-facts.md](docs/business-facts.md) §J. He
+  agreed on 2026-10-25 to approve each page under his name; per-page approvals are still pending. Job
+  pages switch it with `ownerApproved`, set only after he has read that page; until then they ship
+  with dates only.
 - **Canonicals:** self-referencing, trailing slash, emitted by `pageMetadata()` in `lib/seo.ts`. Every
   content route has one; only `/404/` and `/_not-found/` do not, which is correct.
 - **JSON-LD** is built with `@ishub/site-kit/seo` via `lib/seo.ts` — `localBusinessJsonLd`,

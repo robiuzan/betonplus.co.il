@@ -86,8 +86,9 @@ each query there, so check the ownership table before giving two pages the same 
 differentiator, then an action with the phone. Include `055-6601006` — this is a call-first business
 and the SERP snippet is a conversion surface.
 
-Only claim what `docs/business-facts.md` confirms. `+1,000 פרויקטים` and ביטוח צד ג׳ are 🔶 and must
-stay out of metadata, and so must any price figure or promise word ("מענה מהיר", "ללא התחייבות").
+Only claim what `docs/business-facts.md` confirms. `+1,000 פרויקטים`, ביטוח צד ג׳ and "משנת 2005" /
+"מעל 20 שנה" are **not true** (owner, 2026-10-25) and were removed — never in metadata or anywhere
+else. Any price figure or promise word ("מענה מהיר", "ללא התחייבות") stays out too.
 
 ## Canonicals
 

@@ -50,7 +50,9 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
     `PageNodeOptions.dateModified` lets the job's own date drive the node, the visible `עודכן:` line
     and the sitemap `<lastmod>`;
   - `personJsonLd()` **only when `ownerApproved` is set** — the same condition that shows the byline
-    and adds `author`. Unapproved pages (all 4 today) carry dates and no author;
+    and adds `author`. It is set only after the owner has read and approved that page (he agreed
+    2026-10-25 to approve each one; business-facts §J). Unapproved pages (all 4 today) carry dates
+    and no author;
   - `BreadcrumbList` with 4 items (בית › שירותים › pillar › job), from the same array `PageHero` renders;
   - `FAQPage` from `jobFaq(job)` — the job's single `faq` block, rendered visibly by `<Faq>`.
 - `BreadcrumbList` on every nested route (22 of 23 content routes; the homepage correctly does not).
@@ -130,8 +132,11 @@ Fourteen of them would imply fourteen premises that don't exist and is a recogni
    three URLs marking up the same six Q&As competed for one entity. One `FAQPage` per distinct Q&A set. If `components/Faq.tsx` ever becomes a conditionally
    rendering accordion, the markup stops qualifying — keep the answers in the DOM.
 4. **No dangling `@id`s.** `serviceJsonLd` wires `provider` to the business `@id`; don't invent refs.
-5. **`foundingDate` follows `foundedYear`.** The manifest says 2005, so the field is present. It is
-   never inferred from "מעל 20 שנה" in the copy, and if the roster ever nulls it, the field goes.
+5. **`foundingDate` follows `foundedYear` — and is absent.** The roster set `foundedYear` to `null` on
+   2026-10-25 (the owner said the 2005 claim is not true) and the sync carried it to
+   `site.config.json`, so the kit omits `foundingDate`. Never add it back by hand, never infer it from
+   copy; it returns only if the owner supplies a true year, recorded in business-facts §A and the
+   roster first.
 6. **One business node, site-wide.** It lives in `app/layout.tsx`. Pages add nodes; they never repeat it.
 
 ## Missing business fields and what blocks each

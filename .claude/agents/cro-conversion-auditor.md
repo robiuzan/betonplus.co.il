@@ -61,9 +61,13 @@ defects, you never edit components and you never write copy.
    - **Any price figure** — `₪`, ש״ח or שקל beside a digit in either order, or "החל מ-" / "מחיר
      התחלתי" — on any page is a 🔴: it contradicts the owner's decision and the site's own statement
      in `public/llms.txt` that it publishes no prices.
+   - **The three removed claims** — "ביטוח צד ג׳" (or any insurance wording), "+1,000 פרויקטים" and
+     "משנת 2005" / "מעל 20 שנה" — on any CTA surface, trust bar or hero is a 🔴: the owner said on
+     2026-10-25 that none is true, and all three were removed.
    - **A byline on an unapproved page.** "מאת אור שוורץ" may appear only on a page the owner approved
-     (job pages: `ownerApproved` set and logged in business-facts §A). A name the owner never signed
-     off is a trust claim like any other — 🟠.
+     (job pages: `ownerApproved` set only after he has read that page, logged in business-facts §J;
+     he agreed 2026-10-25 to approve each page, but each needs its own approval). A name the owner
+     never signed off is a trust claim like any other — 🟠.
    - **A legal sentence beside a CTA** ("לא צריך היתר", "מותר לקדוח") without its conditions, who
      decides, and a linked official source — 🟠. It pushes a visitor to act on a rule that may not
      apply to them (`docs/content-standards.md` §6).

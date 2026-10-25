@@ -181,7 +181,9 @@ in the `docs/keyword-map.md` ownership table.
    `check-links` run inside it), then **`npm run check:depth`** — ≥600 unique-to-page words — and the
    swap test against each sibling job by reading.
 7. Ship it **unsigned** (dates, no byline) unless the owner has read and approved the page; then set
-   `ownerApproved` and log it in the byline sign-off log (`docs/business-facts.md` §A).
+   `ownerApproved` to that approval's date and log it in the byline sign-off log
+   (`docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page under his name — but
+   only a dated approval of _this_ page sets the field.
 
 **The route only exists with ≥1 job.** Next's static export fails on a dynamic route with zero
 paths, so never empty `jobs[]` while `app/services/[slug]/[job]/` exists — remove the route in the
@@ -193,9 +195,17 @@ same commit, or keep one job.
   leaves the page true, the job does not have enough of its own substance — fold it into the
   sibling or the pillar instead.
 - **The owner has not confirmed the job.** Only owner-confirmed work gets a page. Not yet: anything
-  implying drilling or sawing an existing ממ״ד, a specific hydraulic tool, stitch drilling,
-  block-wall jobs, apartment merging, post-tensioned slab work, a pricing unit or the bit sizes
-  carried. Never: asphalt or floor-joint sawing (the business does not do them, owner 2026-10-22).
+  implying a specific hydraulic tool, stitch drilling, block-wall jobs, apartment merging,
+  post-tensioned slab work, a pricing unit or the bit sizes carried. Never: asphalt or floor-joint
+  sawing (the business does not do them, owner 2026-10-22).
+- **Existing ממ״ד walls — confirmed 2026-10-25, with conditions.** The planned S2 page
+  `core-drilling/mamad` ("קידוח בקיר ממ״ד — למזגן ולמעבר צנרת") may be built. It must state Home
+  Front Command's rules with the official oref.org.il link — no chiselling ממ״ד walls; pipes only
+  through an HFC-approved standard passage; an AC only on the ממ״ד's inner wall per ת״י 994 part 5;
+  no change to the ממ״ד window or blast door without HFC approval — name HFC as the decider, name no
+  passage system or product (still unknown — business-facts §A), never interpret the bio's "כולל
+  ממ״דים", and wait for Q10 (calm page) before it ships. The four S1 pages keep their one neutral HFC
+  sentence.
 - **Another URL already owns the query** in the keyword-map ownership table — improve that page.
 - **It would only exist for a city name** — that is the doorway pattern (`/new-city`).
 - **It needs a fact nobody has sourced** — a figure, a duration, a legal rule without its official

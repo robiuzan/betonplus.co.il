@@ -73,8 +73,8 @@ for their names on every build — a hit is an unconditional stop).
 Two deploys shipped 2026-09-16. The first (`5bb6943a`, gate 205 files) took live the `/guides/` hub
 and its four articles (sitemap 14 → 19), the service-page bylines with `author` on the `WebPage`
 node, the `lead_fallback`/`form_error` dataLayer events, the detached `Access-Control-Allow-Origin`
-wildcard, the synced `site.config.json` and the `/about/` meta description without the 🔶 founding
-claim. The second (`bec05b5e`) took live the `trackFormEvent` helper, so every form event now sends
+wildcard, the synced `site.config.json` and the `/about/` meta description without the founding
+claim (then 🔶; the owner said on 2026-10-25 it is not true, and it came off every surface). The second (`bec05b5e`) took live the `trackFormEvent` helper, so every form event now sends
 the full `form`/`reason`/`field` shape and a stale key cannot ride along on a conversion.
 
 ## After you deploy
@@ -96,8 +96,9 @@ per target and `/reviews/` (`/qa-build-gate` §13), check each new job URL answe
 indexing in Search Console.
 
 **Deploy order for the 2026-10 SEO work** (each step needs the user's OK): wave 0 first, alone, after
-a Search Console export (page × query + indexing); the job pages a few days later, after the owner
-has signed off their bylines — or unsigned.
+a Search Console export (page × query + indexing); the job pages a few days later, signed only where
+the owner has approved that page (he agreed 2026-10-25 to approve each one; each approval dated in
+business-facts §J and set as `ownerApproved`) — the rest unsigned.
 
 ## Rollback
 

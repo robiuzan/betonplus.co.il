@@ -49,7 +49,8 @@ a photo" path, never through a number. Don't add one back to "help conversions".
 ### One undifferentiated journey (growth plan, Phase 3)
 
 Contractors and homeowners want different things. Contractors: availability, subcontractor terms,
-insurance certificate, how the job is priced, a quote from a photo. Homeowners: is the building safe,
+insurance certificate (a question the site must not answer with a claim — the old "ביטוח צד ג׳" line
+was not true and came off 2026-10-25), how the job is priced, a quote from a photo. Homeowners: is the building safe,
 how much mess, what drives the cost. Concrete additions worth building when asked: a "send a photo on
 WhatsApp for a quote" path, a stated response-time promise (**owner must confirm the promise first**),
 and per-audience proof placement.
@@ -57,7 +58,8 @@ and per-audience proof placement.
 ### Proof is still missing (backlog §7.2–7.6)
 
 The form and CTAs can only convert the trust the page has earned. Still absent: photos of real work,
-real reviews, a named human, verifiable insurance/credentials. All owner-supplied.
+real reviews, verifiable credentials. All owner-supplied. (The named owner is on `/about/` since
+2026-08-30; the insurance, "+1,000" and 2005 claims were not true and came off 2026-10-25.)
 
 ## The trust gate
 
@@ -67,8 +69,10 @@ copy, badges or counters, check `docs/business-facts.md`:
 - **Never write a testimonial, customer name, or quote.** The three invented ones this site once
   shipped were removed 2026-08-17 (backlog §7.1) — that mistake is permanent-stop-ship territory now.
   Real attributed reviews (ideally GBP) are the only way social proof returns.
-- `+1,000 פרויקטים` and ביטוח צד ג׳ are 🔶 — unverified, and displayed as headline stats. Substantiate
-  or soften; don't amplify.
+- `+1,000 פרויקטים`, ביטוח צד ג׳ and "משנת 2005" / "מעל 20 שנה" are **not true** (owner,
+  2026-10-25) and were removed from every surface — never put them back, not as a counter, a chip, a
+  badge or a FAQ. Trust items come only from confirmed facts (the method, the owner's engineer rule and
+  "איש שטח" line from his bio, the confirmed area).
 - **No invented urgency** — no "X לקוחות החודש", no countdown timers.
 - **No unsourced promises.** "מענה מהיר", "במהירות" (as a promise of our speed) and "ללא התחייבות"
   were removed from `CtaBanner`, the quote card, `ContactSection`, `/contact/` and `/thank-you/` on
@@ -76,7 +80,8 @@ copy, badges or counters, check `docs/business-facts.md`:
   confirmation.
 - **No price figure** in or near a CTA — the site publishes none (owner decision 2026-10-22).
 - **No byline the owner hasn't approved** — job pages show "מאת אור שוורץ" only once `ownerApproved`
-  is set and logged (business-facts §A).
+  is set, after he has read that page, and logged (business-facts §J). He agreed 2026-10-25 to
+  approve each page; each still needs its own approval.
 - **No legal shortcut as a hook** — "לא צריך היתר" next to a button without its conditions, who
   decides and the official source (`docs/content-standards.md` §6).
 - The highest-value CRO change available is not a button colour — it is replacing absent proof with

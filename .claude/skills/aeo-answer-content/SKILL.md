@@ -98,7 +98,10 @@ sourced answer. What this site offers an assistant today, and what is still wort
   deep-read cites official sources on legal questions (competitor research 2026-10-22/24, WebSearch
   tool / Google autocomplete, not a Google.co.il SERP). A permit, noise or
   ממ״ד answer that states the rule **with its conditions**, says **who decides** and links the
-  official text is the citable answer.
+  official text is the citable answer. The ממ״ד guide and job page are unblocked since 2026-10-25
+  (the owner confirmed drilling into and cutting existing ממ״ד walls): Home Front Command's rules
+  with the oref.org.il link, HFC as the decider, no passage system named, and no reading of the bio's
+  "כולל ממ״דים".
 - **דיסק מול כבל יהלום** — the thickness threshold where a disc saw stops being an option.
 - What goes wrong: cutting into rebar, hitting a live conduit, cracking at the corner of an opening.
 
@@ -132,8 +135,9 @@ an absent one — and this repo shipped three fabricated customers once (removed
 
 **A byline means the owner approved the page.** Job pages show `פורסם` / `עודכן` dates but **no
 name** until he has read and approved each one (`ownerApproved` in `lib/jobs/<slug>.ts`, logged in
-business-facts §A); only then do the byline, `author` and `Person` appear together. An honest unsigned
-page beats a name he never saw.
+business-facts §J; he agreed 2026-10-25 to approve each page, and each still needs its own approval);
+only then do the byline, `author` and `Person` appear together. An honest unsigned page beats a name
+he never saw.
 
 ## Entity consistency
 

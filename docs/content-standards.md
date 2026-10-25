@@ -194,9 +194,13 @@ hidden. `components/Faq.tsx` renders every answer unconditionally today — keep
   §H).
 - The service area as `schema.areaServed` states it.
 
-"משנת 2005" / "מעל 20 שנה" stays on the surfaces that already carry it **only while
-`foundedYear: 2005` stands** — it is owner-asserted and 🔶 (business-facts §A, Q7). **No new page
-promotes it.**
+**Not true — removed 2026-10-25, never to be reintroduced:** "משנת 2005" / "מעל 20 שנה" (or any
+founding year or years-in-business figure), "+1,000 פרויקטים", and "ביטוח צד ג׳". The owner said none
+of the three is true (business-facts §A and §B, Q7). They were taken off every visible surface, and
+the roster `foundedYear` is now `null`, so no `foundingDate` is emitted. These are not 🔶 claims
+waiting for proof — they are false, and any reappearance in copy, metadata, schema, `llms.txt` or the
+live surfaces is a stop-ship. The owner's own "למעלה מעשור בענף הבנייה" may return only in the exact
+sentence he supplies (business-facts §A).
 
 ### No price figures (owner decision 2026-10-22)
 
@@ -236,9 +240,17 @@ contradicting themselves on prices, wall thicknesses and ממ״ד rules. A numbe
 is written qualitatively: "the duct size is in your dryer's manual — we drill to it", not a guessed
 diameter.
 
-**Owner-confirmed jobs only.** Nothing may imply drilling or sawing an **existing** ממ״ד, a hydraulic
-tool, stitch drilling, block-wall jobs, a pricing unit or a list of bit sizes until the owner answers
-the matching question (business-facts §H and §K, Q1–Q5).
+**Owner-confirmed jobs only.** Nothing may imply a hydraulic tool, stitch drilling, block-wall jobs, a
+pricing unit or a list of bit sizes until the owner answers the matching question (business-facts §H
+and §K, Q2–Q5).
+
+**Existing ממ״ד walls — confirmed 2026-10-25 (Q1), under Home Front Command's rules.** The business
+drills into and cuts existing ממ״ד walls. A page about that work states HFC's rules with the official
+oref.org.il link — no chiselling ממ״ד walls; pipes only through an HFC-approved standard passage; an AC
+only on the ממ״ד's inner wall per ת״י 994 part 5; no change to the ממ״ד window or blast door without
+HFC approval — and names HFC as the decider. It names **no** passage system, product or approval
+route (still unknown), and it never interprets the bio's "כולל ממ״דים" (meaning unknown). The four S1
+job pages, as shipped, keep the 2026-10-24 rule: at most one neutral sentence pointing to HFC.
 
 ### Legal content — rules, permits, Home Front Command, noise
 
@@ -264,15 +276,18 @@ permit-exemption temporary order, valid until 26.10.2026.
 A page shows **"מאת אור שוורץ"** — and carries `author` → `#owner` plus the `Person` node — **only
 after he has read and approved that page**, logged in business-facts §J. Until then the page ships
 **unsigned** with its dates, or waits. Job pages implement this with `ownerApproved` in
-`lib/jobs/<name>.ts`. The four guides and the five service pages already carry his byline; whether he
-reviewed them is not on record (§J, Q9).
+`lib/jobs/<name>.ts`, set only after he has read that page. On 2026-10-25 he agreed to approve each
+page under his name (Q9) — a yes to the process, not an approval of any page. The four guides and the
+five service pages already carry his byline; whether he ever reviewed them is unknown, so they go to
+him in the same review round (§J).
 
 ### Gated claims and hard nos
 
 **Gated — needs a row in [business-facts.md](business-facts.md) and a `// 🔶 confirm` marker:**
 
-- Any project count ("+1,000"), any percentage, any "X לקוחות".
+- Any project count, any percentage, any "X לקוחות".
 - Insurance, licences, certifications, association membership.
+- Any founding year or years-in-business figure.
 - Any review, testimonial, rating, or customer name.
 - Any coverage claim beyond `areaServed` — especially "פריסה ארצית".
 - Any warranty term.
@@ -286,6 +301,8 @@ reviewed them is not on record (§J, Q9).
 - Present a stock or generated image as this business's own work.
 - Fill a 🔶 with an industry-typical number because it "sounds right".
 - Put the owner's name on a page he has not approved.
+- Reintroduce "ביטוח צד ג׳", "+1,000 פרויקטים" or "משנת 2005" / "מעל 20 שנה" — the owner said none
+  is true (2026-10-25).
 
 ---
 

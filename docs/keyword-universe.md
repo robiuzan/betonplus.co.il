@@ -30,23 +30,23 @@ or [business-facts.md](business-facts.md).
 
 ## 0. Clusters at a glance
 
-| Cluster          | Demand                           | Competitor supply (sitemaps, 2026-10-22)              | Note                                          |
-| ---------------- | -------------------------------- | ----------------------------------------------------- | --------------------------------------------- |
-| Doors            | strong                           | a door URL on 19 of 19 sawing sitemaps                | permit sub-intent for exterior walls          |
-| Windows          | strong                           | 18 of 19                                              | facade = common property in a shared building |
-| Wall removal     | strong                           | pages at concrete-pro and easyconcrete; sela articles | bearing-wall question sits beside it          |
-| AC drilling      | strong                           | dedicated pages on 6+ contractor sites                | the ממ״ד variants are 🔶                      |
-| Vent holes       | medium                           | dryer: 9 of 9 extended results were dedicated pages   | "do I even need a hole?" substitutes          |
-| Hole sizes (צול) | strong                           | 9 of 15 contractor menus run per-inch pages           | three competitors convert the inch wrongly    |
-| ממ״ד             | strong, confused                 | 17 of 19                                              | most of it is 🔶 (Q1)                         |
-| Elevators        | strong as "מעלית", none as "פיר" | 7 of 19                                               | owner-confirmed job                           |
-| Slabs & floors   | medium                           | floor 18 of 19; ceiling on all 21 crawled             | plumbing outcome phrasing                     |
-| Demolition       | medium; none for "quiet"         | stairs 18/19, beams 16/19, columns 15/19              | quiet hydraulic is a differentiator           |
-| Specialist / B2B | weak or none                     | at most one dedicated page each                       | owner-confirmed, little search                |
-| Questions        | strong                           | directories own them                                  | the AEO layer                                 |
-| Provider         | medium                           | head-term pages or posts on 4+ sites                  | `קבלן` in neutral use only                    |
-| Local            | six cities + one region          | city pages on 6+ contractor sites                     | see keyword-map §6                            |
-| Price modifiers  | strong                           | price in titles almost everywhere                     | an expected loss — no figures                 |
+| Cluster          | Demand                           | Competitor supply (sitemaps, 2026-10-22)              | Note                                                                |
+| ---------------- | -------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------- |
+| Doors            | strong                           | a door URL on 19 of 19 sawing sitemaps                | permit sub-intent for exterior walls                                |
+| Windows          | strong                           | 18 of 19                                              | facade = common property in a shared building                       |
+| Wall removal     | strong                           | pages at concrete-pro and easyconcrete; sela articles | bearing-wall question sits beside it                                |
+| AC drilling      | strong                           | dedicated pages on 6+ contractor sites                | the ממ״ד variants: confirmed 2026-10-25 (Q1) — the S2 ממ״ד job page |
+| Vent holes       | medium                           | dryer: 9 of 9 extended results were dedicated pages   | "do I even need a hole?" substitutes                                |
+| Hole sizes (צול) | strong                           | 9 of 15 contractor menus run per-inch pages           | three competitors convert the inch wrongly                          |
+| ממ״ד             | strong, confused                 | 17 of 19                                              | existing-ממ״ד work confirmed 2026-10-25 (Q1); HFC's rules govern it |
+| Elevators        | strong as "מעלית", none as "פיר" | 7 of 19                                               | owner-confirmed job                                                 |
+| Slabs & floors   | medium                           | floor 18 of 19; ceiling on all 21 crawled             | plumbing outcome phrasing                                           |
+| Demolition       | medium; none for "quiet"         | stairs 18/19, beams 16/19, columns 15/19              | quiet hydraulic is a differentiator                                 |
+| Specialist / B2B | weak or none                     | at most one dedicated page each                       | owner-confirmed, little search                                      |
+| Questions        | strong                           | directories own them                                  | the AEO layer                                                       |
+| Provider         | medium                           | head-term pages or posts on 4+ sites                  | `קבלן` in neutral use only                                          |
+| Local            | six cities + one region          | city pages on 6+ contractor sites                     | see keyword-map §6                                                  |
+| Price modifiers  | strong                           | price in titles almost everywhere                     | an expected loss — no figures                                       |
 
 ---
 
@@ -112,7 +112,7 @@ or [business-facts.md](business-facts.md).
 | איטום חור מזגן · חומר איטום חור מזגן              | medium | who seals the hole is a real question                               |
 | כמה זמן לוקח קידוח חור למזגן                      | —      | not autocompleted; answers range from 15 minutes to half a day — Q6 |
 | קידוח למזגן בקומה גבוהה                           | —      | not probed; one competitor runs a long page on it                   |
-| קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן         | strong | 🔶 see "ממ״ד" (Q1)                                                  |
+| קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן         | strong | ✅ confirmed 2026-10-25 (Q1) — see "ממ״ד"                           |
 
 ## Vent holes
 
@@ -161,31 +161,34 @@ for the owner (Q3).
 The biggest and most confused cluster. Ranking pages contradict each other on which wall, which size
 and whether an engineer is needed, and none cites Home Front Command — whose own text answers it (no
 chiselling ממ״ד walls; AC per ת״י 994 part 5; pipes only through an approved modular passage; no
-changes to the window or the blast door). **What is owner-confirmed is openings for _new_ ממ״ד rooms
-(2026-10-22). Drilling or sawing an _existing_ ממ״ד is 🔶 (Q1)**, and the founder bio's "כולל ממ״דים"
-is a conflict row in business-facts until Q1 is answered.
+changes to the window or the blast door). **Owner-confirmed: openings for _new_ ממ״ד rooms
+(2026-10-22), and drilling into and cutting _existing_ ממ״ד walls (2026-10-25, Q1).** Every page on
+existing-ממ״ד work states HFC's rules with the official link and names HFC as the decider. Which
+HFC-approved passage system / approval route the business works under is still unknown, so no page
+names one. What the founder bio's "כולל ממ״דים" means is also still unknown (business-facts §A) — no
+page interprets it.
 
-| Phrase                                                                         | Demand | Note                                                                  |
-| ------------------------------------------------------------------------------ | ------ | --------------------------------------------------------------------- |
-| האם מותר לקדוח בקיר ממ״ד · …חורים בממ״ד · …לעשות חור בממ״ד                     | strong | a question; the HFC FAQ is the source                                 |
-| איך לקדוח בממ״ד                                                                | medium |                                                                       |
-| קידוח בממ״ד · קידוח בקיר ממ״ד · קידוח חור בממ״ד · קידוח יהלום בממ״ד            | strong | 🔶 Q1(a)                                                              |
-| קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן · קידוח בקיר ממ״ד מזגן               | strong | 🔶 Q1(a)                                                              |
-| פתח מזגן / מיזוג / אוורור / אוויר לממ״ד                                        | strong | all five complete from `פתח לממד`; 🔶 Q1(a)                           |
-| התקנת מזגן בממ״ד (ללא הכנה / קיים / פיקוד העורף / עם התקן עומר / מחיר)         | strong | 10 completions; installer and product intent                          |
-| מזגן בממ״ד פיקוד העורף                                                         | medium | oref.org.il never surfaced in search                                  |
-| התקן מזגן לממ״ד קיים · התקן עומר · התקן לאחר יציקה                             | medium | makers own it; after-pour devices avoid a drilled hole                |
-| מעבר צנרת ממ״ד · מעבר צנרת מזגן לממ״ד · מעבר כבלים לממ״ד · מעבר צנרת מודולרי   | medium |                                                                       |
-| איטום חור בממ״ד · תיקון חור בממ״ד                                              | medium |                                                                       |
-| חציבה בקיר ממ״ד                                                                | medium | the HFC FAQ says it is not allowed — informational only               |
-| ניסור קיר ממ״ד · ניסור בטון ממ״ד · שבירת קיר ממ״ד · שבירת / הורדת קיר הדף      | medium | 🔶 Q1(b)                                                              |
-| קיר הדף (10 completions) · עובי קיר ממ״ד (פנימי / חיצוני / עם חלון)            | medium | informational                                                         |
-| הוספת ממ״ד לבית קיים / לדירה קיימת / לבניין קיים / לבית פרטי                   | strong | 10 completions of `הוספת ממד`; owner-confirmed side = the opening     |
-| חיבור ממ״ד לבית קיים · בניית ממ״ד בחדר קיים / בבניין משותף · תוספת ממ״ד לבניין | medium |                                                                       |
-| האם צריך היתר לממ״ד · בניית ממ״ד ללא היתר · פטור ממ״ד                          | medium | ⏳ time-limited — see below                                           |
-| כמה עולה להוסיף ממ״ד                                                           | strong | the whole build's price — not the business's to quote                 |
-| הריסת ממ״ד                                                                     | weak   |                                                                       |
-| ניסור דלת ממ״ד                                                                 | weak   | ambiguous: the stem is led by `קיצור דלת ממד` (the door leaf) — avoid |
+| Phrase                                                                         | Demand | Note                                                                                           |
+| ------------------------------------------------------------------------------ | ------ | ---------------------------------------------------------------------------------------------- |
+| האם מותר לקדוח בקיר ממ״ד · …חורים בממ״ד · …לעשות חור בממ״ד                     | strong | a question; the HFC FAQ is the source                                                          |
+| איך לקדוח בממ״ד                                                                | medium |                                                                                                |
+| קידוח בממ״ד · קידוח בקיר ממ״ד · קידוח חור בממ״ד · קידוח יהלום בממ״ד            | strong | ✅ confirmed 2026-10-25 (Q1) — the S2 job page                                                 |
+| קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן · קידוח בקיר ממ״ד מזגן               | strong | ✅ confirmed 2026-10-25 (Q1) — the S2 job page; an AC on the inner wall only                   |
+| פתח מזגן / מיזוג / אוורור / אוויר לממ״ד                                        | strong | all five complete from `פתח לממד`; ✅ confirmed 2026-10-25 (Q1)                                |
+| התקנת מזגן בממ״ד (ללא הכנה / קיים / פיקוד העורף / עם התקן עומר / מחיר)         | strong | 10 completions; installer and product intent                                                   |
+| מזגן בממ״ד פיקוד העורף                                                         | medium | oref.org.il never surfaced in search                                                           |
+| התקן מזגן לממ״ד קיים · התקן עומר · התקן לאחר יציקה                             | medium | makers own it; after-pour devices avoid a drilled hole                                         |
+| מעבר צנרת ממ״ד · מעבר צנרת מזגן לממ״ד · מעבר כבלים לממ״ד · מעבר צנרת מודולרי   | medium |                                                                                                |
+| איטום חור בממ״ד · תיקון חור בממ״ד                                              | medium |                                                                                                |
+| חציבה בקיר ממ״ד                                                                | medium | the HFC FAQ says it is not allowed — informational only                                        |
+| ניסור קיר ממ״ד · ניסור בטון ממ״ד · שבירת קיר ממ״ד · שבירת / הורדת קיר הדף      | medium | cutting ✅ confirmed 2026-10-25 (Q1), under HFC's rules; removing a ממ״ד wall is never claimed |
+| קיר הדף (10 completions) · עובי קיר ממ״ד (פנימי / חיצוני / עם חלון)            | medium | informational                                                                                  |
+| הוספת ממ״ד לבית קיים / לדירה קיימת / לבניין קיים / לבית פרטי                   | strong | 10 completions of `הוספת ממד`; owner-confirmed side = the opening                              |
+| חיבור ממ״ד לבית קיים · בניית ממ״ד בחדר קיים / בבניין משותף · תוספת ממ״ד לבניין | medium |                                                                                                |
+| האם צריך היתר לממ״ד · בניית ממ״ד ללא היתר · פטור ממ״ד                          | medium | ⏳ time-limited — see below                                                                    |
+| כמה עולה להוסיף ממ״ד                                                           | strong | the whole build's price — not the business's to quote                                          |
+| הריסת ממ״ד                                                                     | weak   |                                                                                                |
+| ניסור דלת ממ״ד                                                                 | weak   | ambiguous: the stem is led by `קיצור דלת ממד` (the door leaf) — avoid                          |
 
 ⏳ **Time-limited rule.** The permit exemption for adding a ממ״ד to low-rise and detached homes was a
 temporary order valid 26.10.2023–26.10.2026; the research found no confirmed extension (2026-10-22).

@@ -30,12 +30,12 @@ Two consequences:
 
 ## 2. The four letters, scored honestly
 
-| Letter                      | What it means here                                                 | State                                                                                                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Experience** (first-hand) | Photos of our openings, our core holes, our sites; job specifics   | 🔴 **Zero.** `public/` holds brand assets only. No photograph of concrete being cut exists.                                                                                                |
-| **Expertise**               | Method judgement, structural limits, substrate knowledge           | 🟢 **The one strong letter.** `serviceDepth` + `/faq/`'s comparison tables carry genuine trade substance.                                                                                  |
-| **Authoritativeness**       | Off-site corroboration — GBP, directories, associations, citations | 🔴 `sameAs` is `[]`. Nothing anywhere confirms this business exists.                                                                                                                       |
-| **Trustworthiness**         | Named humans, verifiable claims, real reviews, honest legal pages  | 🟠 Legal pages and NAP are clean; the owner **is** named (`/about/` bio + `Person` node since 2026-08-30, service-page bylines since 2026-09-06); three headline claims remain unverified. |
+| Letter                      | What it means here                                                 | State                                                                                                                                                                                                                                                   |
+| --------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Experience** (first-hand) | Photos of our openings, our core holes, our sites; job specifics   | 🔴 **Zero.** `public/` holds brand assets only. No photograph of concrete being cut exists.                                                                                                                                                             |
+| **Expertise**               | Method judgement, structural limits, substrate knowledge           | 🟢 **The one strong letter.** `serviceDepth` + `/faq/`'s comparison tables carry genuine trade substance.                                                                                                                                               |
+| **Authoritativeness**       | Off-site corroboration — GBP, directories, associations, citations | 🔴 `sameAs` is `[]`. Nothing anywhere confirms this business exists.                                                                                                                                                                                    |
+| **Trustworthiness**         | Named humans, verifiable claims, real reviews, honest legal pages  | 🟠 Legal pages and NAP are clean; the owner **is** named (`/about/` bio + `Person` node since 2026-08-30, service-page bylines since 2026-09-06); the three unverified headline claims (insurance, +1,000, 2005) were not true and came off 2026-10-25. |
 
 **The bottleneck is not Expertise.** Writing more expert copy will not move a site whose Experience and
 Authoritativeness are literally zero. Effort belongs where the zeros are.
@@ -44,16 +44,16 @@ Authoritativeness are literally zero. Effort belongs where the zeros are.
 
 ## 3. Trust assets, ranked by (value ÷ effort)
 
-| #   | Asset                                | Owner-blocked? | Why it ranks here                                                                                                                           |
-| --- | ------------------------------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Google עסק שלי profile**           | ✅ Yes         | The one asset that creates Authoritativeness, local ranking and a review surface at once                                                    |
-| 2   | **Photos of real completed work**    | ✅ Yes         | The only source of Experience. Competitors all have it                                                                                      |
-| 3   | **A named human** (owner/foreman)    | ✅ Shipped     | אור שוורץ, בעלים — bio on `/about/`, `Person` `#owner`, bylines on service pages. Still 🔶: his years-in-trade sentence (business-facts §A) |
-| 4   | **Real reviews on the GBP**          | ✅ Yes         | Legitimises `Review`/`AggregateRating` schema — which stays **absent** until they exist                                                     |
-| 5   | **`sameAs` populated**               | Partly         | Ten minutes of repo work once #1 exists                                                                                                     |
-| 6   | **Case studies / project write-ups** | Partly         | Buildable from a single real job + permission; strongest B2B proof after photos                                                             |
-| 7   | **Insurance / licence evidence**     | ✅ Yes         | Already claimed four times with nothing behind it — either substantiate or remove                                                           |
-| 8   | **Visible dates + author on pages**  | ✅ Shipped     | `dateModified` + `עודכן:` (2026-08-31) and `components/Byline.tsx` + `author` on `WebPage` nodes (2026-09-06); articles inherit both        |
+| #   | Asset                                | Owner-blocked? | Why it ranks here                                                                                                                                                                                                                                                                       |
+| --- | ------------------------------------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Google עסק שלי profile**           | ✅ Yes         | The one asset that creates Authoritativeness, local ranking and a review surface at once                                                                                                                                                                                                |
+| 2   | **Photos of real completed work**    | ✅ Yes         | The only source of Experience. Competitors all have it                                                                                                                                                                                                                                  |
+| 3   | **A named human** (owner/foreman)    | ✅ Shipped     | אור שוורץ, בעלים — bio on `/about/`, `Person` `#owner`, bylines on service pages; he agreed 2026-10-25 to approve each page under his name (per-page dates in business-facts §J). Still 🔶: his years-in-trade sentence — only the fragment "למעלה מעשור בענף הבנייה" is on record (§A) |
+| 4   | **Real reviews on the GBP**          | ✅ Yes         | Legitimises `Review`/`AggregateRating` schema — which stays **absent** until they exist                                                                                                                                                                                                 |
+| 5   | **`sameAs` populated**               | Partly         | Ten minutes of repo work once #1 exists                                                                                                                                                                                                                                                 |
+| 6   | **Case studies / project write-ups** | Partly         | Buildable from a single real job + permission; strongest B2B proof after photos                                                                                                                                                                                                         |
+| 7   | **Licence / certification evidence** | ✅ Yes         | None claimed. The insurance claim was **not true** and came off 2026-10-25 — never claim insurance unless the owner supplies a real policy first                                                                                                                                        |
+| 8   | **Visible dates + author on pages**  | ✅ Shipped     | `dateModified` + `עודכן:` (2026-08-31) and `components/Byline.tsx` + `author` on `WebPage` nodes (2026-09-06); articles inherit both                                                                                                                                                    |
 
 Items 1, 2, 4 and 7 need the owner. **Nothing in the repo can manufacture them, and no agent may try.**
 Item 3 is done; item 8 is done; 5 and 6 wait on 1 and 2 respectively.
@@ -165,14 +165,14 @@ customer's behalf.
 
 **What legitimately builds trust on this site**
 
-| Signal                                          | Status                                                                               |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------ |
-| HTTPS + HSTS                                    | ✅ shipped in `public/_headers`                                                      |
-| A real, reachable phone answered by a human     | ✅ the site's core promise                                                           |
-| Honest hours, honest area                       | ✅ from the manifest                                                                 |
-| A truthful accessibility statement              | ✅ `/accessibility/` — see [accessibility-and-i18n.md](accessibility-and-i18n.md) §7 |
-| A real privacy policy matching actual data flow | 🟡 `/privacy/` exists; keep it matched to the Web3Forms flow                         |
-| Insurance / licence / certification             | 🔶 **claimed but unevidenced** — see below                                           |
+| Signal                                          | Status                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------- |
+| HTTPS + HSTS                                    | ✅ shipped in `public/_headers`                                                       |
+| A real, reachable phone answered by a human     | ✅ the site's core promise                                                            |
+| Honest hours, honest area                       | ✅ from the manifest                                                                  |
+| A truthful accessibility statement              | ✅ `/accessibility/` — see [accessibility-and-i18n.md](accessibility-and-i18n.md) §7  |
+| A real privacy policy matching actual data flow | 🟡 `/privacy/` exists; keep it matched to the Web3Forms flow                          |
+| Insurance / licence / certification             | ✅ **none claimed** — the insurance claim was not true and came off 2026-10-25, below |
 
 **Never display:**
 
@@ -181,13 +181,18 @@ customer's behalf.
 - A "100% מאובטח" / "מאושר" graphic that links to nothing.
 - A star rating with no reviews behind it.
 
-**The insurance claim is the live example.** ביטוח צד ג׳ appears three times in `lib/site.ts` with no
-policy, insurer or cover amount recorded. Two acceptable resolutions: the owner supplies the policy
-detail and it becomes a first-class trust asset (insurer, cover, validity — even without the number),
-**or** the claim comes out of the copy. There is no third option where it stays as-is indefinitely.
+**The insurance claim was the worked example — resolved 2026-10-25 by removal.** ביטוח צד ג׳ was
+claimed four times (trust bar, "why us" card, hero chip, plus the general FAQ "יש לכם ביטוח?") with no
+policy, insurer or cover amount recorded. The rule offered two resolutions — substantiate or remove —
+and the owner settled it: **the claim is not true**, so it came off every surface and the FAQ was
+deleted. The same answer settled `+1,000 פרויקטים` (a headline stat) and `foundedYear: 2005` (which
+drove "מעל 20 שנה" in four places _and_ `foundingDate` in the JSON-LD; the roster now has
+`foundedYear: null`). **None of the three may return.**
 
-Same treatment for `+1,000 פרויקטים` (displayed as a headline stat) and `foundedYear: 2005` (which
-drives "מעל 20 שנה" in four places _and_ `foundingDate` in the JSON-LD).
+The trust items that replaced them use confirmed facts only: the diamond method, the owner's own
+engineer rule from his bio (no cut in a load-bearing element without an engineer), the confirmed area,
+and a "הבעלים בשטח" item resting on his bio ("אני איש שטח, לא מנהל מרחוק"). That is the pattern for
+any future trust line: built from a ✅ row or his own words, never from a plausible number.
 
 ---
 

@@ -6,9 +6,9 @@
  * from here so copy/contact details stay consistent and editable in one place.
  *
  * Values inferred from competitor research / industry norms are marked `// 🔶 confirm`.
- * Confirmed facts (name, phone, email) are unmarked. "founded 2005" / "מעל 20 שנה" is NOT
- * confirmed — owner-asserted, never evidenced, and it conflicts with the owner's own "למעלה
- * מעשור" (business-facts §A, roadmap 1.8). Every literal that carries it is marked 🔶.
+ * Confirmed facts (name, phone, email) are unmarked. "Since 2005" / "מעל 20 שנה", the
+ * "+1,000 פרויקטים" count and "ביטוח צד ג׳" were removed 2026-10-25 — the owner says none of
+ * them is true (business-facts §A/§B). Never reintroduce them.
  */
 
 import siteManifest from "@/site.config.json";
@@ -35,8 +35,6 @@ export const site = {
   url: siteManifest.url,
   // og:locale is emitted with an underscore (he_IL); the manifest stores canonical BCP-47 (he-IL).
   locale: siteManifest.locale.replace("-", "_"),
-  foundedYear: siteManifest.foundedYear,
-  yearsLabel: "מעל 20 שנה",
   tagline: siteManifest.tagline,
   shortPitch: siteManifest.shortPitch,
   // Contact — sourced from the shared manifest (E.164 + display), never hardcoded.
@@ -702,7 +700,7 @@ export const pricingExtra: string[] = [
 /** `/about/` — deepened without inventing a single unsourced fact. */
 export const aboutAnswer: Faq = {
   q: "מי זו בטון פלוס ומה בדיוק אנחנו עושים?",
-  a: "בטון פלוס עוסקת בניסור, קידוח והריסה מבוקרת של בטון בטכנולוגיית יהלום, ופועלת משנת 2005 באזור גוש דן והמרכז. אנחנו לא קבלני שיפוץ ולא קבלני בנייה — אנחנו הגורם שנקרא כשצריך לפתוח, לקדוח או להסיר בטון בצורה מדויקת, בלי לפגוע במה שנשאר עומד.", // 🔶 confirm — "משנת 2005" is owner-asserted (business-facts §A, roadmap 1.8)
+  a: "בטון פלוס עוסקת בניסור, קידוח והריסה מבוקרת של בטון בטכנולוגיית יהלום, ופועלת באזור גוש דן והמרכז. אנחנו לא קבלני שיפוץ ולא קבלני בנייה — אנחנו הגורם שנקרא כשצריך לפתוח, לקדוח או להסיר בטון בצורה מדויקת, בלי לפגוע במה שנשאר עומד.",
 };
 
 /**
@@ -714,9 +712,9 @@ export const aboutAnswer: Faq = {
  * detail. It is a first-person claim by a real, identifiable person: if he did not say
  * it, it does not go here. New facts go through the owner and `docs/business-facts.md`.
  *
- * 🔶 Held back pending confirmation: his own "למעלה מעשור בענף הבנייה". It sits oddly
- * beside the site-wide `foundedYear: 2005` / "מעל 20 שנה" claim on this very page, and
- * shipping both would put a visible contradiction on `/about/`. See business-facts §A.
+ * His own "למעלה מעשור בענף הבנייה" was held back while the site claimed 2005. That claim
+ * came off 2026-10-25 (owner: not true), so the conflict is gone — but only that fragment is
+ * on record, so it returns only in the exact sentence he supplies (business-facts §A).
  */
 export interface Owner {
   name: string;
@@ -796,10 +794,13 @@ export interface TrustStat {
 }
 
 export const trustStats: TrustStat[] = [
-  { value: "2005", label: "פעילים משנת", icon: "clock" }, // 🔶 confirm — foundedYear 2005 (business-facts §A)
-  { value: "+1,000", label: "פרויקטים בוצעו", icon: "check" }, // 🔶 confirm number
-  { value: "ביטוח צד ג׳", label: "עבודה מבוטחת", icon: "shield" }, // 🔶 confirm coverage
-  { value: "בזמן", label: "עמידה בלוחות זמנים", icon: "diamond" },
+  // 2005, "+1,000" and insurance removed 2026-10-25 (owner: not true). Only confirmed items:
+  // the owner's engineer rule and "איש שטח" (his own bio), removal of the cut concrete (as
+  // `pricingIncluded` states), schedule. The hero already shows the area and the method.
+  { value: "מהנדס", label: "לפני כל חיתוך באלמנט נושא", icon: "shield" },
+  { value: "הבעלים", label: "בשטח, לא מנהל מרחוק", icon: "star" },
+  { value: "פינוי", label: "של הבטון שנחתך — כלול", icon: "check" },
+  { value: "בזמן", label: "עמידה בלוחות זמנים", icon: "clock" },
 ];
 
 export interface ProcessStep {
@@ -834,18 +835,19 @@ export const differentiators: Differentiator[] = [
   },
   {
     icon: "shield",
-    title: "בטיחות וביטוח",
-    text: "עבודה לפי כללי הבטיחות ועם ביטוח צד ג׳ — לראש שקט מלא.", // 🔶 confirm coverage
+    title: "בטיחות לפני הכול",
+    text: "גידור אזור העבודה והגנה על הסביבה, ובאלמנט נושא — רק לפי תוכנית חתומה של מהנדס.",
   },
   {
     icon: "star",
-    title: "מעל 20 שנה ניסיון", // 🔶 confirm — derives from foundedYear 2005
+    title: "הבעלים בשטח",
     // The clause "שהלקוחות חוזרים אליו וממליצים" was removed 2026-09-01: it asserts repeat
     // custom and recommendations with nothing behind it. That is social proof, the same
     // category as the three fabricated testimonials removed on 2026-08-17 — and this site
     // has a permanent stop-ship on unsourced customer claims. It may return only as a real,
-    // attributed quote. "משנת 2005" itself is still 🔶 (business-facts §A, roadmap 1.8).
-    text: "משנת 2005 — יחס אישי, אמינות וביצוע מקצועי, עם עמידה בלוח הזמנים שסוכם.", // 🔶 confirm
+    // attributed quote. "משנת 2005" came off 2026-10-25 (owner: not true); this card now
+    // rests on the owner's own bio ("אני איש שטח, לא מנהל מרחוק").
+    text: "אור שוורץ, הבעלים, עובד בעצמו עם מסורי הדיסק, מקדחי הליבה ומסור הכבל — יחס אישי וביצוע לפי מה שסוכם.",
   },
 ];
 
@@ -874,10 +876,6 @@ export const faqs: Faq[] = [
   {
     q: "האם אתם מגיעים לאזור שלי?",
     a: "אנחנו פועלים בכל גוש דן והמרכז — מתל אביב, רמת גן וגבעתיים ועד פתח תקווה, הרצליה, כפר סבא, נתניה וראשון לציון. התקשרו ונבדוק זמינות לאזור שלכם.",
-  },
-  {
-    q: "יש לכם ביטוח?",
-    a: "כן. אנחנו עובדים עם ביטוח צד ג׳ ומקפידים על כללי הבטיחות בכל עבודה.", // 🔶 confirm coverage
   },
 ];
 
@@ -920,12 +918,12 @@ export const staticRoutes: string[] = [
  */
 export const routeUpdated: Record<string, string> = {
   // Coverage narrowed to גוש דן והמרכז 2026-08-30 — hero stat, area list and the FAQ answer.
-  "/": "2026-10-24",
+  "/": "2026-10-25",
   "/services/": "2026-10-24",
-  "/pricing/": "2026-10-24",
+  "/pricing/": "2026-10-25",
   "/service-areas/": "2026-10-24",
-  "/about/": "2026-08-30",
-  "/faq/": "2026-10-24",
+  "/about/": "2026-10-25",
+  "/faq/": "2026-10-25",
   "/contact/": "2026-10-24",
   "/privacy/": "2026-06-15",
   "/accessibility/": "2026-06-15",

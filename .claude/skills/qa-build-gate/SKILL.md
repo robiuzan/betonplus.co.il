@@ -108,9 +108,10 @@ Any `Review` or `AggregateRating` without a verifiable public source is a **stop
 (`docs/schema-graph.md` §4).
 
 **Bylines follow approval.** A page may show "מאת אור שוורץ" — and carry `author` + the `Person` node —
-only after the owner has approved it (logged in `docs/business-facts.md` §A; on a job page,
-`ownerApproved` in `lib/jobs/<slug>.ts`). The visible byline and the schema `author` must cover
-exactly the same pages:
+only after the owner has approved it (logged in `docs/business-facts.md` §J; on a job page,
+`ownerApproved` in `lib/jobs/<slug>.ts`, set only after he has read that page). He agreed on
+2026-10-25 to approve each page under his name, but each page still needs its own dated approval.
+The visible byline and the schema `author` must cover exactly the same pages:
 
 ```bash
 diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
@@ -118,7 +119,8 @@ diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html
 grep -n 'ownerApproved' lib/jobs/*.ts    # each hit needs a matching row in the sign-off log
 ```
 
-Today the 5 pillars and 4 guides carry the byline and the 4 job pages do not (none approved yet).
+Today the 5 pillars and 4 guides carry the byline and the 4 job pages do not (none approved yet). The
+pillars and guides have no logged approval either — they go to the owner in the same review round.
 
 ## 7. The fabricated-review check — betonplus-specific
 
@@ -291,6 +293,9 @@ For a substantive change, run the relevant agents against the fresh `out/`:
 - `lint`, `typecheck`, `format:check` or `build` failing (which includes `check-links` and the job
   registry validation).
 - A live claim that `docs/business-facts.md` marks 🔶.
+- **Any of the three claims the owner said are not true** (2026-10-25) — "ביטוח צד ג׳" or other
+  insurance wording, "+1,000 פרויקטים", "משנת 2005" / "מעל 20 שנה" — in rendered copy, metadata,
+  `llms.txt`, or a `foundingDate` in the JSON-LD.
 - **Any price figure or starting-price phrase** (§7c), or `Offer`/`OfferCatalog` markup.
 - **A frozen sentence missing or changed** (§7b).
 - **A byline or `author` on a page the owner has not approved**, or the two lists disagreeing (§6).

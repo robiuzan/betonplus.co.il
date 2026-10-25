@@ -50,14 +50,17 @@ owner.
    with `author: {@id #owner}`, emit the `Person` node (אור שוורץ, בעלים) on the same page, and render
    a visible byline (`components/Byline.tsx`). The 4 guides (since 2026-09-06) carry `Article` with
    `datePublished`, the byline and `author`. **Job pages carry their dates and no byline until the
-   owner approves each one** (`ownerApproved`, logged in business-facts §A) — an unsigned job page is
+   owner approves each one** (`ownerApproved`, set only after he has read that page and logged in
+   business-facts §J; he agreed 2026-10-25 to approve each page) — an unsigned job page is
    correct, not a gap; a name on a page he never approved is the finding. Flag a date that moved
    without a content change, or an `author` without a matching byline.
 6. **`llms.txt`.** Live at `/llms.txt` since 2026-08-31 (backlog §6.4): what the business does, the 5
    services, the 4 job pages and 4 guides (since 2026-10-24), the 14 areas, contact and hours,
    canonical URLs — and it
-   deliberately omits every 🔶 claim (no project count, insurance or founding year), states that the
-   site carries no ratings and **publishes no prices**, so an assistant cannot invent either. It lists
+   deliberately omits every 🔶 claim, states that the site carries no ratings and **publishes no
+   prices**, so an assistant cannot invent either. A project count, insurance or a founding year in it
+   is **Critical**: the owner said on 2026-10-25 that "+1,000 פרויקטים", "ביטוח צד ג׳" and
+   "משנת 2005" are not true, and they were removed from the site. It lists
    pages by hand: a job page or guide missing from it is drift. Diff it against `lib/site.ts`,
    `lib/articles` and `lib/jobs`; report drift or any 🔶 claim that crept in.
 7. **Citable substance.** Is there anything here an assistant would prefer over a competitor? Today:
@@ -67,7 +70,10 @@ owner.
    and each job's "ממה מורכב המחיר" — and **never with a figure** (owner decision 2026-10-22); don't
    recommend publishing one. The open edge is **cited official sources on legal questions** (permit,
    noise hours, ממ״ד rules): each rule with its conditions, who decides, the official link and the "נכון
-   ל-" date (`components/SourcesList.tsx`). Still missing: the disc-vs-wire threshold as a number from a
+   ל-" date (`components/SourcesList.tsx`). The ממ״ד guide and the existing-ממ״ד job page are
+   unblocked since 2026-10-25 (the owner confirmed drilling into and cutting existing ממ״ד walls):
+   both state Home Front Command's rules with the oref.org.il link and HFC as the decider, name no
+   passage system (still unknown), and never interpret the bio's "כולל ממ״דים". Still missing: the disc-vs-wire threshold as a number from a
    primary source, and the noise-hours and exterior-wall-permit guides.
 8. **Structured data as machine context.** `Service`, `FAQPage`, `WebPage`/`Person` and `Article` are
    what let an assistant resolve facts without parsing prose. `FAQPage` ships on exactly 14 routes

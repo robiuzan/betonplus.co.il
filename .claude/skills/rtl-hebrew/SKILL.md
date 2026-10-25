@@ -116,7 +116,8 @@ the fixed case; only the rendered order differs.
 - Ranges: en dash, no spaces — `2–4 שעות`, `07:00–18:00`. ⚠️ Writing the range correctly is only half
   the job — a numeric range **must also be LTR-isolated when rendered**, or it displays reversed. See
   the digit-range section above.
-- Thousands separator: comma — `+1,000`.
+- Thousands separator: comma — `1,051`. (Not `+1,000 פרויקטים` — that claim was not true and was
+  removed 2026-10-25.)
 
 ## Hebrew punctuation
 
