@@ -71,10 +71,11 @@ and fill it with Edit.
 
 **Bylines.** The only author is the owner, אור שוורץ — never invent one. And **a page carries "מאת אור
 שוורץ" only after he has read and approved it.** He agreed on 2026-10-25 to approve each page under
-his name — but each page still needs its own approval. On a job page that is the `ownerApproved:
-"yyyy-mm-dd"` field: leave it unset unless that page's approval, given after he read it, is logged
-in the byline sign-off log in `docs/business-facts.md` §J. Without it the page ships with its dates
-and no name, and its schema carries no `author` — that is correct, not a gap to fill.
+his name, and that day he approved the 4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and
+the 5 service pages. **Every new page still needs its own approval.** On a job page that is the
+`ownerApproved: "yyyy-mm-dd"` field: leave it unset unless that page's approval, given after he read
+it, is logged in the byline sign-off log in `docs/business-facts.md` §J. Without it the page ships
+with its dates and no name, and its schema carries no `author` — that is correct, not a gap to fill.
 
 ## The 🔶 rule — this is the one that matters
 
@@ -96,7 +97,14 @@ counts, customer names and quotes, coverage claims, durations, bit sizes, and an
 figures, so a price never goes in, marked or not. **The same goes for three claims the owner said are
 not true** (2026-10-25): "ביטוח צד ג׳", "+1,000 פרויקטים" and "משנת 2005" / "מעל 20 שנה". They are not
 🔶 — they are false and removed; never reintroduce them, marked or not. His own "למעלה מעשור בענף
-הבנייה" goes in only in the exact sentence he supplies.
+הבנייה" goes in only in the exact sentence he supplies (asked again 2026-10-25: he said "yes" but sent
+no text — the bio stays as published).
+
+**Removal is not included on every job** (owner, 2026-10-25, Q12). **Never write "פינוי כלול"** — not
+in a bullet, a process step, an "included" list, a meta description or a trust item. Removal of the
+cut concrete off site is "לפי הסיכום בהצעת המחיר" / "נקבע בהצעת המחיר", and it heads the `excluded`
+list as "פינוי הבטון שנחתך מהאתר — לא כלול בכל עבודה; נקבע בהצעת המחיר". Taking the cut piece out of
+the wall or room is part of the cut and may be described.
 
 **Never write a testimonial, a customer name, or a quote — not even as a placeholder.** If asked to
 improve the reviews section, the only answers you offer are: use real attributed reviews, or remove the
@@ -116,8 +124,12 @@ section.
 5. **No price figures.** `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were deleted
    on 2026-10-24. "כמה עולה" is answered with cost factors — wall thickness and reinforcement, access
    and floor, number of openings, method, site conditions — on `/pricing/` (`pricingBasis` in
-   `lib/site.ts`, written as how the **trade commonly** prices, never "we", until the owner names his
-   pricing unit) and in a job's `priceFactors`.
+   `lib/site.ts`) and in a job's `priceFactors`. **Drilling is priced per hole, with no minimum
+   charge** (owner, 2026-10-25, Q2) — state it in "we" form ("מחיר לכל קידוח, ללא מינימום הזמנה",
+   "גם לקידוח בודד"), never with a figure; it is the selling point on single-hole jobs (AC, dryer
+   vent, range hood). Everything else — the sawing unit above all — stays as how the **trade
+   commonly** prices ("בענף"), never "we", until the owner names it; never imply a multi-hole
+   discount.
 6. On structural questions, say plainly when a קונסטרוקטור sign-off is needed. Honesty here converts
    better than reassurance and is the one thing competitors get wrong.
 7. **Never touch a frozen sentence** (below). Add new blocks beside it.
@@ -162,19 +174,22 @@ The bar a job page must clear:
   `check-links` postbuild gate catches the rest. Link only to pages that exist today.
 
 **Owner-confirmed jobs only.** Nothing may imply a specific hydraulic tool (splitter, crusher jaws,
-robot), stitch drilling, block-wall jobs, apartment merging, post-tensioned slab work, a pricing unit,
-the core-bit sizes carried, or typical durations — those are open owner questions. Write around them
-or leave the page unbuilt. Confirmed (owner, 2026-10-22): quiet hydraulic demolition as a service,
-elevator shafts in existing buildings, openings for **new** ממ״ד rooms, concrete core samples, anchor
-drilling. Confirmed (owner, 2026-10-25): drilling into and cutting **existing** ממ״ד walls. **Not**
-done: asphalt and floor-joint sawing — never write a page that implies them.
+robot), stitch drilling, apartment merging, post-tensioned slab work, in-house scanning, a sawing
+pricing unit, a multi-hole discount, the core-bit sizes carried, or typical durations — those are
+open owner questions. Write around them or leave the page unbuilt. Confirmed (owner, 2026-10-22):
+quiet hydraulic demolition as a service, elevator shafts in existing buildings, openings for **new**
+ממ״ד rooms, concrete core samples, anchor drilling. Confirmed (owner, 2026-10-25): drilling into and
+cutting **existing** ממ״ד walls, and **block walls** — block-wall sections on the door and
+wall-removal pages and a block-wall page may be written (planned, not built). **Not** done: asphalt
+and floor-joint sawing — never write a page that implies them.
 
 **ממ״ד copy.** Existing-ממ״ד work is confirmed, but only inside Home Front Command's rules. A page
 about it (the S2 guide "האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף", the S2 job page
 `core-drilling/mamad`) states those rules with the official oref.org.il link — no chiselling ממ״ד
 walls; pipes only through an HFC-approved standard passage; an AC only on the ממ״ד's inner wall per
 ת״י 994 part 5; no change to the ממ״ד window or blast door without HFC approval — and names HFC as the
-decider. Never name a passage system, product or approval route (still unknown — business-facts §A),
+decider. Never name a passage system, product or approval route (he uses an HFC-approved passage
+system but did not name it — business-facts §A),
 and never interpret the bio's "כולל ממ״דים" (its meaning is unknown). The four S1 job pages, as
 shipped, keep at most one neutral sentence pointing to HFC.
 

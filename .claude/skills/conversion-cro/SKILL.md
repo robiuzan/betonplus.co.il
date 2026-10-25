@@ -41,10 +41,18 @@ now in place (wave 1, 2026-08-17); the remaining gaps are proof and per-page dep
 ### `/pricing/` answers the cost question without a figure
 
 Since 2026-10-24 `/pricing/` is "כמה עולה ניסור בטון? ממה מורכב המחיר" (nav "כמה זה עולה?"): cost
-factors per service, how the **trade commonly** prices (`pricingBasis`, no "we" until the owner names
-his unit), what to send for a quote, and its own `pricing-call/whatsapp/form` CTAs. The owner decided
-on 2026-10-22 to publish **no figures**, so price searches convert through the factors and the "send
-a photo" path, never through a number. Don't add one back to "help conversions".
+factors per service, a pricing-basis column (`pricingBasis`, heading "איך מתמחרים"), what to send for
+a quote, and its own `pricing-call/whatsapp/form` CTAs. The owner decided on 2026-10-22 to publish
+**no figures**, so price searches convert through the factors and the "send a photo" path, never
+through a number. Don't add one back to "help conversions".
+
+Two pricing terms **are** confirmed (owner, 2026-10-25, Q2) and are real conversion copy: drilling is
+priced **per hole** and there is **no minimum charge** — "ללא מינימום — גם לקידוח בודד" is on the
+trust bar, `/pricing/`'s core-drilling row ("אצלנו: מחיר לכל קידוח, ללא מינימום הזמנה"), the FAQ and
+the AC page. Use it on single-hole jobs (AC, dryer vent, range hood) — still with no figure. The other
+rows stay trade practice ("בענף") until the owner names his sawing unit; never imply a multi-hole
+discount. **Removal of the cut concrete is not included on every job** (Q12) — it is set in the
+quote, so a CTA or trust item never promises "פינוי כלול".
 
 ### One undifferentiated journey (growth plan, Phase 3)
 
@@ -80,8 +88,8 @@ copy, badges or counters, check `docs/business-facts.md`:
   confirmation.
 - **No price figure** in or near a CTA — the site publishes none (owner decision 2026-10-22).
 - **No byline the owner hasn't approved** — job pages show "מאת אור שוורץ" only once `ownerApproved`
-  is set, after he has read that page, and logged (business-facts §J). He agreed 2026-10-25 to
-  approve each page; each still needs its own approval.
+  is set, after he has read that page, and logged (business-facts §J). The 4 job pages, 4 guides and
+  5 service pages were approved 2026-10-25; every new page needs its own approval date.
 - **No legal shortcut as a hook** — "לא צריך היתר" next to a button without its conditions, who
   decides and the official source (`docs/content-standards.md` §6).
 - The highest-value CRO change available is not a button colour — it is replacing absent proof with

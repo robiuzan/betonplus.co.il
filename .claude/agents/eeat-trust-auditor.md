@@ -52,18 +52,19 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    the `author` link and the `Person` node together; until then the page shows its dates only.
    **Sign-off rule (owner policy, 2026-10-24): a page may say "מאת אור שוורץ" only after he has read and
    approved it**, logged in the byline sign-off log in `docs/business-facts.md` §J. On 2026-10-25 he
-   agreed to approve each page under his name (Q9) — a yes to the process, not an approval of any
-   page: each page still needs its own dated row in §J, and a job page's `ownerApproved` is set only
-   after he has read it. A byline — or an `ownerApproved` date — on a page with no logged approval is
-   a **High** finding; that includes the 5 service pages and 4 guides until the review round logs
-   them (whether he ever reviewed the guides is unknown). What you guard: (a) the four
+   agreed to approve each page under his name (Q9) and the same day **reviewed every page that
+   carries it** — the 4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and the 5 service
+   pages, all logged in §J. **Every new page still needs its own dated row in §J**, and a new job
+   page's `ownerApproved` is set only after he has read it. A byline — or an `ownerApproved` date — on
+   a page with no logged approval is a **High** finding. What you guard: (a) the four
    biographical paragraphs in `owner`
    (`lib/site.ts`, ~:712) are first-person claims by a real person — **nothing in them may be
    embellished, extended or "improved"**; diff them against the last committed version and flag any
    change not attributed to the owner. (b) His own phrase **"למעלה מעשור בענף הבנייה"** no longer
    conflicts with anything (the 20-year claim came off 2026-10-25), but only that fragment is on
-   record: it may appear only in the exact sentence he supplies, logged in business-facts §A. A
-   paraphrase of it, or a number of years derived from it, is a finding. (c) Every byline must match
+   record: it may appear only in the exact sentence he supplies, logged in business-facts §A (asked
+   again 2026-10-25, he said "yes" but sent no text — still open). A paraphrase of it, or a number
+   of years derived from it, is a finding. (c) Every byline must match
    the schema `author` on the same page. (d) The only photograph of him would be a real one he
    supplied.
 5. **The three removed claims — not true, must stay gone.** On 2026-10-25 the owner said
@@ -80,7 +81,9 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    (`components/Hero.tsx`), `trustStats` and `differentiators` (`lib/site.ts`) must rest on a
    confirmed fact: the diamond method, the owner's own engineer rule from his bio (no cut in a
    load-bearing element without an engineer), the confirmed area (גוש דן והמרכז), his "אני איש שטח,
-   לא מנהל מרחוק", or another ✅ line the site already states. Check each against `owner` in
+   לא מנהל מרחוק", "ללא מינימום — גם לקידוח בודד" (owner, 2026-10-25, Q2 — it replaced a "פינוי —
+   כלול" item that Q12 showed was not true for every job), or another ✅ line the site already
+   states. Check each against `owner` in
    `lib/site.ts` and business-facts; anything that goes beyond its source is a finding. No project
    count, percentage or customer count is on the site — a new one without a ✅ row is **High**.
 7. **Credentials.** No insurance, licence, certification, association membership or ח.פ. is claimed
@@ -93,8 +96,13 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    that the site carries no price. So **any** price figure — `₪`, ש״ח or שקל beside a digit, in either
    order — or a "starting price" phrase (החל מ-, מחיר התחלתי, מחירי פתיחה) anywhere in `lib/`, `app/`,
    `components/` or `out/` is a **High** finding: it contradicts the owner's decision and the site's
-   own statement. `/pricing/` describing how the **trade commonly** prices is fine; a "we charge"
-   sentence there is a finding until the owner names his pricing unit. Then check the coverage story:
+   own statement. Two pricing terms are **confirmed** (owner, 2026-10-25, Q2) and are not findings:
+   drilling is priced **per hole**, and there is **no minimum charge** ("מחיר לכל קידוח, ללא מינימום
+   הזמנה", "ללא מינימום — גם לקידוח בודד"). `/pricing/` describing how the **trade commonly** prices
+   the rest is fine; a "we charge" sentence about **sawing**, or any multi-hole discount, is a finding
+   until the owner names it. **Removal is not included on every job** (Q12): "פינוי כלול", or removal
+   of the cut concrete off site listed as included, is a **High** finding — it was corrected
+   everywhere on 2026-10-25 and is set in the quote. Then check the coverage story:
    `schema.areaServed`
    (גוש דן והמרכז) vs the visible 14-area list vs the FAQ coverage answer vs the hero stat — reconciled
    2026-08-30 (business-facts §E) and they **should agree**. Any disagreement is drift. The clause
@@ -120,16 +128,18 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
     competitor or a directory instead of the law, oref.org.il, gov.il or a municipal page is **High**
     too (`docs/content-standards.md` §6).
 13. **Owner-unconfirmed capabilities.** No page may imply a specific hydraulic tool, stitch drilling,
-    block-wall jobs, a pricing unit, the bit sizes carried or typical durations until the owner
-    confirms them — and never asphalt or floor-joint sawing, which the business does not do (owner,
-    2026-10-22).
+    apartment merging, post-tensioned slab work, in-house scanning, a sawing pricing unit, a
+    multi-hole discount, the bit sizes carried or typical durations until the owner confirms them —
+    and never asphalt or floor-joint sawing, which the business does not do (owner, 2026-10-22).
+    **Block-wall jobs are confirmed** (owner, 2026-10-25, Q5) — block-wall copy is not a finding.
 14. **ממ״ד pages.** Drilling into and cutting **existing** ממ״ד walls is confirmed (owner,
     2026-10-25, Q1). A page about that work must state Home Front Command's rules with the official
     oref.org.il link — no chiselling ממ״ד walls; pipes only through an HFC-approved standard passage;
     an AC only on the ממ״ד's inner wall per ת״י 994 part 5; no change to the ממ״ד window or blast door
     without HFC approval — and name HFC as the decider; a missing rule, link or decider is **High**.
-    Naming a passage system, product or approval route is **High** until business-facts §A records
-    it (still unknown). Any sentence that interprets the bio's "כולל ממ״דים" is **High** — its meaning
+    Naming a passage system, product or approval route is **High** — he uses an HFC-approved passage
+    system but did not name it (business-facts §A, 2026-10-25). Any sentence that interprets the bio's
+    "כולל ממ״דים" is **High** — its meaning
     is unknown. The four S1 job pages, as shipped, carry at most one neutral HFC sentence (the
     2026-10-24 rule); more than that on them is a finding.
 
@@ -149,6 +159,7 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    grep -rnE '₪ ?[0-9]|[0-9] ?(₪|ש״ח|ש"ח|שקל)' lib app components out --include='*.ts' --include='*.tsx' --include='*.html'
    grep -rnE 'החל מ-|מחיר התחלתי|מחירי פתיחה|מחירי התחלה|המחיר ההתחלתי' lib app components
    grep -rnE 'מענה מהיר|במהירות|ללא התחייבות' lib app components
+   grep -rnF -e 'פינוי כלול' -e 'פינוי — כלול' -e 'שנחתך — כלול' lib app components public
    ```
 
 4. Bylines against approvals: list the pages that render "מאת אור שוורץ" and the pages whose schema

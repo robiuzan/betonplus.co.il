@@ -76,7 +76,8 @@ rebuilt on it. `scripts/` now holds the build gates only: `check-titles.mjs` and
   or hours.** **No prices:** `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were
   deleted 2026-10-24 (owner decision 2026-10-22 — the site publishes no figures). Never reintroduce
   a price field, a `₪` literal or price-tile UI; `/pricing/` renders the qualitative `pricingBasis`
-  map. A prefilled WhatsApp link comes from `whatsappHrefFor(text)` (job pages: `jobWhatsappHref(j)`),
+  map. Removal of the cut concrete is **not included on every job** (owner, 2026-10-25) — it lives in
+  `pricingExtra`, never `pricingIncluded`, and no UI says "פינוי כלול". A prefilled WhatsApp link comes from `whatsappHrefFor(text)` (job pages: `jobWhatsappHref(j)`),
   never a hand-built `wa.me` URL.
 - **Never hardcode a brand hex.** Use the `@theme` tokens via Tailwind classes (`bg-brand`, `text-cta`,
   `text-steel`, `bg-mist`, `border-line`, `text-ink`, `text-muted`).

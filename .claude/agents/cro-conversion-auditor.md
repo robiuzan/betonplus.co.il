@@ -66,8 +66,12 @@ defects, you never edit components and you never write copy.
      2026-10-25 that none is true, and all three were removed.
    - **A byline on an unapproved page.** "מאת אור שוורץ" may appear only on a page the owner approved
      (job pages: `ownerApproved` set only after he has read that page, logged in business-facts §J;
-     he agreed 2026-10-25 to approve each page, but each needs its own approval). A name the owner
-     never signed off is a trust claim like any other — 🟠.
+     the 4 job pages, 4 guides and 5 service pages were approved 2026-10-25, and every new page needs
+     its own approval). A name the owner never signed off is a trust claim like any other — 🟠.
+   - **"פינוי כלול"** — removal of the cut concrete promised as included on a CTA, trust item or
+     "included" list is a 🟠: the owner said on 2026-10-25 it is **not included on every job** and is
+     set in the quote (business-facts §C, Q12). "ללא מינימום — גם לקידוח בודד" and "מחיר לכל קידוח"
+     are **confirmed** (Q2) and good conversion copy for single-hole jobs — not a finding.
    - **A legal sentence beside a CTA** ("לא צריך היתר", "מותר לקדוח") without its conditions, who
      decides, and a linked official source — 🟠. It pushes a visitor to act on a rule that may not
      apply to them (`docs/content-standards.md` §6).
@@ -93,6 +97,7 @@ A ranked list. Severity **🔴 stop-ship · 🟠 high · 🟡 medium · ⚪ low*
   and any new claim must clear `docs/business-facts.md` first.
 
 End with the three highest-leverage fixes, and state explicitly which of them are **owner-blocked**
-(photography, the pricing unit he quotes in — figures stay off the site by his decision — a
-response-time commitment, page sign-off for bylines) rather than repo work.
+(photography, the unit he quotes **sawing** in — drilling is per hole with no minimum, and figures
+stay off the site by his decision — a response-time commitment, sign-off for any new page's byline)
+rather than repo work.
 Do not pad the list: a short, verified audit beats a long, speculative one.

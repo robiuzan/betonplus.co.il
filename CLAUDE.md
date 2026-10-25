@@ -24,8 +24,15 @@
   buildings, the opening for a **new** ממ״ד, concrete core samples, anchor drilling. **Does not do**
   asphalt or floor-joint sawing. **Also confirmed (owner, 2026-10-25):** drilling into and cutting
   **existing** ממ״ד walls — copy about it states Home Front Command's rules with the official link and
-  names HFC as the decider, names no passage system (still unknown), and never interprets the bio's
-  "כולל ממ״דים" ([docs/business-facts.md](docs/business-facts.md) §A, §H).
+  names HFC as the decider, names no passage system (he uses an HFC-approved one but did not name
+  it), and never interprets the bio's "כולל ממ״דים". **Block walls confirmed (owner, 2026-10-25,
+  Q5)** — block-wall sections and a block-wall page are allowed, not built yet
+  ([docs/business-facts.md](docs/business-facts.md) §A, §H).
+- **Pricing terms (owner, 2026-10-25):** drilling is priced **per hole** with **no minimum charge**
+  ("ללא מינימום — גם לקידוח בודד") — may be stated, never with a figure; the sawing unit and any
+  multi-hole discount are still 🔶, so sawing stays in trade wording ("בענף"). **Removal of the cut
+  concrete is not included on every job** — it is set in the quote; never write "פינוי כלול"
+  (taking the cut piece out of the wall is part of the cut and may be described) — business-facts §C.
 - **Audience:** renovation contractors, builders, engineers and project managers first; homeowners and
   ועדי בתים second. That order shapes the copy — B2B buyers want tolerances, access and scheduling.
 - **Core promise:** precise diamond cutting — open the opening without harming the structure, with
@@ -253,9 +260,10 @@ See the `rtl-hebrew` skill for the full rule set.
   2026-08-17 — its subject is now the bare `אודות`). See the `seo-metadata` skill.
 - **Bylines:** a page shows "מאת אור שוורץ" (and `author`/`Person` in its schema) only after the
   owner has approved that page, logged in [docs/business-facts.md](docs/business-facts.md) §J. He
-  agreed on 2026-10-25 to approve each page under his name; per-page approvals are still pending. Job
-  pages switch it with `ownerApproved`, set only after he has read that page; until then they ship
-  with dates only.
+  agreed on 2026-10-25 to approve each page under his name and the same day reviewed every page that
+  carries it — the 4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and the 5 service pages.
+  Job pages switch the byline with `ownerApproved`; **every new page still needs its own approval
+  date**, set only after he has read that page — until then it ships with dates only.
 - **Canonicals:** self-referencing, trailing slash, emitted by `pageMetadata()` in `lib/seo.ts`. Every
   content route has one; only `/404/` and `/_not-found/` do not, which is correct.
 - **JSON-LD** is built with `@ishub/site-kit/seo` via `lib/seo.ts` — `localBusinessJsonLd`,

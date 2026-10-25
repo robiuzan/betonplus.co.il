@@ -53,13 +53,13 @@ those queries — we do not claim them.
 
 ### Buyer segments, in the order the copy must serve them
 
-| Segment                                | Enters via             | Decides on                                        |
-| -------------------------------------- | ---------------------- | ------------------------------------------------- |
-| Renovation contractor / קבלן שיפוצים   | service + job, repeat  | availability, tolerance, mess, schedule adherence |
-| Builder / project manager              | service + place        | insurance, method statement, coordination         |
-| Plumber / electrician / HVAC installer | job (קידוח בטון למזגן) | speed, small-job willingness, callout minimum     |
-| Engineer / קונסטרוקטור                 | question axis          | method competence, structural judgement           |
-| Homeowner / ועד בית                    | question → job         | noise, dust, price, trust                         |
+| Segment                                | Enters via             | Decides on                                                                                |
+| -------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
+| Renovation contractor / קבלן שיפוצים   | service + job, repeat  | availability, tolerance, mess, schedule adherence                                         |
+| Builder / project manager              | service + place        | insurance, method statement, coordination                                                 |
+| Plumber / electrician / HVAC installer | job (קידוח בטון למזגן) | speed, small-job willingness, callout minimum (none — "גם לקידוח בודד", owner 2026-10-25) |
+| Engineer / קונסטרוקטור                 | question axis          | method competence, structural judgement                                                   |
+| Homeowner / ועד בית                    | question → job         | noise, dust, price, trust                                                                 |
 
 B2B first is not a style preference — it is why specificity (thickness, reinforcement, access,
 tolerance) outranks adjectives everywhere in this repo.
@@ -309,8 +309,9 @@ Assistants and Google both discount undated, unattributed content. Three moves, 
    schema.
 3. Attribute to the named owner — **only on pages he has approved** (backlog §7.3,
    [eeat-and-trust.md](eeat-and-trust.md), [business-facts.md](business-facts.md) §J). He agreed on
-   2026-10-25 to approve each page under his name (Q9); each approval is dated in §J. An unsigned,
-   dated, sourced page is better than a signature he never gave.
+   2026-10-25 to approve each page under his name (Q9) and reviewed the 4 job pages, 4 guides and 5
+   service pages that day; each new page's approval is dated in §J. An unsigned, dated, sourced page
+   is better than a signature he never gave.
 
 ---
 

@@ -96,9 +96,10 @@ per target and `/reviews/` (`/qa-build-gate` §13), check each new job URL answe
 indexing in Search Console.
 
 **Deploy order for the 2026-10 SEO work** (each step needs the user's OK): wave 0 first, alone, after
-a Search Console export (page × query + indexing); the job pages a few days later, signed only where
-the owner has approved that page (he agreed 2026-10-25 to approve each one; each approval dated in
-business-facts §J and set as `ownerApproved`) — the rest unsigned.
+a Search Console export (page × query + indexing) — since 2026-10-25 wave 0 also carries the
+false-claim removals and the removal/pricing fixes, **without the job pages**; the job pages a few
+days later. The owner approved all four on 2026-10-25 (`ownerApproved`, business-facts §J); any job
+page added after that ships signed only once its own approval is logged — otherwise unsigned.
 
 ## Rollback
 

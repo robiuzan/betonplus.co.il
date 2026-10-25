@@ -219,10 +219,10 @@ Promoting early breaks GTM silently and takes analytics down with it.
 
 ## 7. Known conversion gaps
 
-| Gap                                                                                                                                                               | Sev |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| No B2B path — a contractor doing repeat volume has no dedicated route (retainer, framework pricing, scheduling)                                                   | 🟠  |
-| `/pricing/` states two 🔶 numbers and three "הצעת מחיר" placeholders; a cost table by thickness would convert far better — **blocked on owner-confirmed pricing** | 🟠  |
-| No photography — the strongest conversion asset for a visual trade is entirely absent ([eeat-and-trust.md](eeat-and-trust.md) §6)                                 | 🟠  |
-| No visible response-time commitment (nothing confirmed to commit to)                                                                                              | 🟡  |
-| The 14 area chips stay unlinked until the silo exists (deliberate — backlog §9.3); the page is not a dead end                                                     | ⚪  |
+| Gap                                                                                                                                                                                                                                                                       | Sev |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| No B2B path — a contractor doing repeat volume has no dedicated route (retainer, framework pricing, scheduling)                                                                                                                                                           | 🟠  |
+| `/pricing/` publishes no figure (owner decision 2026-10-22; the two 🔶 numbers came off 2026-10-24) — it explains what drives the price and, since 2026-10-25, states drilling per hole with no minimum. A cost table would need a new owner decision (business-facts §C) | 🟡  |
+| No photography — the strongest conversion asset for a visual trade is entirely absent ([eeat-and-trust.md](eeat-and-trust.md) §6)                                                                                                                                         | 🟠  |
+| No visible response-time commitment (nothing confirmed to commit to)                                                                                                                                                                                                      | 🟡  |
+| The 14 area chips stay unlinked until the silo exists (deliberate — backlog §9.3); the page is not a dead end                                                                                                                                                             | ⚪  |

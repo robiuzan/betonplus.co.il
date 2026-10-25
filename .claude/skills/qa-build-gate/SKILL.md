@@ -110,8 +110,9 @@ Any `Review` or `AggregateRating` without a verifiable public source is a **stop
 **Bylines follow approval.** A page may show "מאת אור שוורץ" — and carry `author` + the `Person` node —
 only after the owner has approved it (logged in `docs/business-facts.md` §J; on a job page,
 `ownerApproved` in `lib/jobs/<slug>.ts`, set only after he has read that page). He agreed on
-2026-10-25 to approve each page under his name, but each page still needs its own dated approval.
-The visible byline and the schema `author` must cover exactly the same pages:
+2026-10-25 to approve each page under his name and approved every page that carries it that day;
+each **new** page still needs its own dated approval. The visible byline and the schema `author` must
+cover exactly the same pages:
 
 ```bash
 diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
@@ -119,8 +120,10 @@ diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html
 grep -n 'ownerApproved' lib/jobs/*.ts    # each hit needs a matching row in the sign-off log
 ```
 
-Today the 5 pillars and 4 guides carry the byline and the 4 job pages do not (none approved yet). The
-pillars and guides have no logged approval either — they go to the owner in the same review round.
+Today the 5 pillars, the 4 guides and the 4 job pages all carry the byline, and all 13 are approved
+(2026-10-25, business-facts §J; the job pages via `ownerApproved: "2026-10-25"`). Each side of the
+diff should find 13 pages on a build that includes the job pages (9 on a wave-0 build without them),
+and the diff prints nothing. A new page with a byline and no §J row is a stop-ship.
 
 ## 7. The fabricated-review check — betonplus-specific
 
@@ -173,6 +176,18 @@ grep -rnE 'מענה מהיר|ללא התחייבות' app components lib
 it by hand (`grep -rn 'במהירות' app components lib`) — it is a defect only where it promises our
 response or turnaround. The business node's `priceRange: "₪₪"` comes from the roster manifest and is a
 price-level symbol, not a figure; it does not match these greps.
+
+**Removal is not included on every job** (owner, 2026-10-25, Q12) — it is set in the quote. This must
+print nothing (it catches the old wording: two meta descriptions and the trust-bar item):
+
+```bash
+grep -rnF -e 'פינוי כלול' -e 'פינוי — כלול' -e 'שנחתך — כלול' app components lib public
+```
+
+Then read every `grep -rn 'פינוי' app components lib` hit: removal off site appears only as "לפי
+הסיכום בהצעת המחיר" / "נקבע בהצעת המחיר" / "לא כלול בכל עבודה", never in an "included" list as a
+promise. "מחיר לכל קידוח" and "ללא מינימום" are **confirmed** (Q2) — not a defect, as long as no
+figure sits beside them.
 
 ## 8. Sitemap parity
 

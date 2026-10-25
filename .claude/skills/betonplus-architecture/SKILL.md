@@ -76,7 +76,9 @@ app/**/page.tsx  →  components/**
 
 **No prices.** The owner decided on 2026-10-22 that the site publishes no price figures;
 `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were deleted 2026-10-24 and
-`/pricing/` explains what drives the cost (`pricingBasis`, in words).
+`/pricing/` explains what drives the cost (`pricingBasis`, in words — the core-drilling row states the
+owner-confirmed terms "per hole, no minimum" since 2026-10-25; the rest are trade practice). Removal
+of the cut concrete is **not included on every job** — `pricingExtra`, not `pricingIncluded`.
 
 **Identity and NAP go up to the roster. Wording goes in `lib/site.ts`. Layout goes in components.**
 A phone number or service name typed into a component is a bug.

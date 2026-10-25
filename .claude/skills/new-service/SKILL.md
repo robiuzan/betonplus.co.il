@@ -50,7 +50,9 @@ export const serviceDepth: Record<string, ServiceDepth> = { "wall-sawing": { …
 
 Also add the new slug to **`relatedServices`** (the adjacency map) on both sides of each edge, and a
 **`pricingBasis[slug]`** entry — one line on how the trade commonly prices this kind of work, in
-words (`/pricing/` shows "לפי היקף העבודה" when it is missing).
+words (`/pricing/` shows "לפי היקף העבודה" when it is missing). Only drilling has an owner-confirmed
+unit (per hole, no minimum — 2026-10-25), stated as "אצלנו: מחיר לכל קידוח, ללא מינימום הזמנה"; any
+other service stays in trade wording until the owner names its unit.
 
 **There is no price field.** `priceFrom` and the `priceOf`/`priceLabel`/`priceAmount` helpers were
 deleted 2026-10-24: the owner decided on 2026-10-22 that the site publishes no price figures
@@ -71,7 +73,11 @@ What actually creates depth in this trade (and what competitors' pages usually l
 - **Equipment choice and why** — the threshold where a disc saw stops being viable and a wire saw
   starts; when core drilling beats sawing.
 - **Wet vs dry** — what water the job needs, where it goes, and what the customer must prepare.
-- **What's included and excluded** — scaffolding, waste removal, making good, permits.
+- **What's included and excluded** — scaffolding, waste removal, making good, permits. **Removal of
+  the cut concrete off site is not included on every job** (owner, 2026-10-25, Q12): it goes first in
+  `excluded` as "פינוי הבטון שנחתך מהאתר — לא כלול בכל עבודה; נקבע בהצעת המחיר", never in `included`,
+  and never "פינוי כלול" in a bullet, process step or meta description. Taking the cut piece out of
+  the wall is part of the cut and may be described.
 - **Site impact** — decibels, dust containment, working hours in an occupied building, what the
   neighbours will notice.
 - **Structural honesty** — when a קונסטרוקטור approval is required. Saying so plainly is both correct
@@ -126,7 +132,8 @@ What actually creates depth in this trade (and what competitors' pages usually l
 - `params` is a `Promise` in Next 16 — `const { slug } = await params` in both `generateMetadata` and
   the component. The existing route does this; don't regress it.
 - A new service means a new row appears on `/pricing/` automatically — give it a `pricingBasis` line
-  (how the trade commonly prices it, no "we" until the owner names his pricing unit, no figure).
+  (how the trade commonly prices it, no "we" until the owner names his unit for that work, no figure;
+  drilling's "per hole, no minimum" is the one confirmed "we" line).
 - Never invent thicknesses, durations, decibel figures, insurance terms or prices. Unverified →
   `// 🔶 confirm` + a row in `docs/business-facts.md`. Prices are not 🔶 — they stay out.
 - Five services with genuine depth beat eight that paraphrase each other. `wall-sawing` and
@@ -170,7 +177,10 @@ in the `docs/keyword-map.md` ownership table.
    decision `table`, the rules for this job with their conditions and who decides, the method for
    _this_ job, included / not included, 4–6 FAQs in one `faq` block. `quoteChecklist` and
    `priceFactors` job-specific and qualitative; `sources` official only (law, oref.org.il, gov.il,
-   municipal pages, maker manuals).
+   municipal pages, maker manuals). On a **drilling** job, the first price factor may state the
+   confirmed terms — "מחיר לכל קידוח, ללא מינימום הזמנה" (the AC page's model) — never a figure. In
+   the included list, removal of the cut concrete off site is "לפי הסיכום בהצעת המחיר", never
+   "כלול".
 4. Import it in `lib/jobs/index.ts` and add it to `jobs[]`. Set `relatedJobs` (2–3 `"pillar/slug"`
    keys) and `relatedGuides` (1–3 guide slugs) — both must already exist, and add this job to the
    siblings' `relatedJobs` too.
@@ -182,8 +192,9 @@ in the `docs/keyword-map.md` ownership table.
    swap test against each sibling job by reading.
 7. Ship it **unsigned** (dates, no byline) unless the owner has read and approved the page; then set
    `ownerApproved` to that approval's date and log it in the byline sign-off log
-   (`docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page under his name — but
-   only a dated approval of _this_ page sets the field.
+   (`docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page under his name and
+   approved the first four job pages that day (`ownerApproved: "2026-10-25"`) — but only a dated
+   approval of _this_ page sets the field on a new one.
 
 **The route only exists with ≥1 job.** Next's static export fails on a dynamic route with zero
 paths, so never empty `jobs[]` while `app/services/[slug]/[job]/` exists — remove the route in the
@@ -195,15 +206,18 @@ same commit, or keep one job.
   leaves the page true, the job does not have enough of its own substance — fold it into the
   sibling or the pillar instead.
 - **The owner has not confirmed the job.** Only owner-confirmed work gets a page. Not yet: anything
-  implying a specific hydraulic tool, stitch drilling, block-wall jobs, apartment merging,
-  post-tensioned slab work, a pricing unit or the bit sizes carried. Never: asphalt or floor-joint
-  sawing (the business does not do them, owner 2026-10-22).
+  implying a specific hydraulic tool, stitch drilling, apartment merging, post-tensioned slab work,
+  in-house scanning, a sawing pricing unit, a multi-hole discount or the bit sizes carried. Never:
+  asphalt or floor-joint sawing (the business does not do them, owner 2026-10-22). **Block walls
+  are confirmed (2026-10-25, Q5):** a block-wall page (it owns the `…בקיר בלוקים` queries,
+  keyword-map §8.3) and block-wall sections on the door and wall-removal pages may now be planned.
 - **Existing ממ״ד walls — confirmed 2026-10-25, with conditions.** The planned S2 page
   `core-drilling/mamad` ("קידוח בקיר ממ״ד — למזגן ולמעבר צנרת") may be built. It must state Home
   Front Command's rules with the official oref.org.il link — no chiselling ממ״ד walls; pipes only
   through an HFC-approved standard passage; an AC only on the ממ״ד's inner wall per ת״י 994 part 5;
   no change to the ממ״ד window or blast door without HFC approval — name HFC as the decider, name no
-  passage system or product (still unknown — business-facts §A), never interpret the bio's "כולל
+  passage system or product (he uses an HFC-approved one, unnamed — business-facts §A), never
+  interpret the bio's "כולל
   ממ״דים", and wait for Q10 (calm page) before it ships. The four S1 pages keep their one neutral HFC
   sentence.
 - **Another URL already owns the query** in the keyword-map ownership table — improve that page.

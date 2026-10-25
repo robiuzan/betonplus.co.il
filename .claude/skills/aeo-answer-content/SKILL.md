@@ -68,9 +68,12 @@ resolved; on job pages the registry fails the build unless the `answer` block is
 ```
 ## כמה זמן לוקח לפתוח פתח בקיר בטון?
 פתח סטנדרטי לדלת בקיר בטון בעובי 20 ס״מ נפתח בדרך כלל תוך 2–4 שעות עבודה, כולל סימון,
-ניסור, הוצאת האלמנט ופינוי. עובי גדול יותר, זיון צפוף או גישה מוגבלת מאריכים את הזמן,
+ניסור והוצאת האלמנט. עובי גדול יותר, זיון צפוף או גישה מוגבלת מאריכים את הזמן,
 ואת ההערכה המדויקת נותנים בבדיקה בשטח.
 ```
+
+(No "ופינוי" in it: removal of the cut concrete is **not included on every job** — owner, 2026-10-25,
+Q12 — so an answer never folds it into the job; it is "set in the quote".)
 
 ⚠️ **That example shows the shape only.** The duration in it is **not confirmed** — typical durations
 are an open owner question — so it must not be copied onto a page until the owner gives the range.
@@ -90,7 +93,10 @@ sourced answer. What this site offers an assistant today, and what is still wort
 - ✅ **What drives the cost** — `/pricing/` ("כמה עולה ניסור בטון? ממה מורכב המחיר") and every job
   page's "ממה מורכב המחיר" block: wall thickness, reinforcement, access, number of openings, method —
   in words. **No figures, by owner decision (2026-10-22)**; the price searches ("…מחיר", "כמה עולה…")
-  are an accepted partial loss, answered by factors and tracked, never claimed with a number.
+  are an accepted partial loss, answered by factors and tracked, never claimed with a number. One
+  pricing fact **is** confirmed and citable (owner, 2026-10-25, Q2): **drilling is priced per hole,
+  with no minimum charge** ("מחיר לכל קידוח, ללא מינימום הזמנה") — the sawing unit stays in trade
+  wording until the owner names it.
 - ✅ **ניסור מול הריסה**, **קידוח יבש מול רטוב**, **מתי צריך אישור קונסטרוקטור**, **פתח ויציבות** — the
   four guides.
 - ✅ **Job-specific answers** — four job pages, each with one decision table.
@@ -100,8 +106,8 @@ sourced answer. What this site offers an assistant today, and what is still wort
   ממ״ד answer that states the rule **with its conditions**, says **who decides** and links the
   official text is the citable answer. The ממ״ד guide and job page are unblocked since 2026-10-25
   (the owner confirmed drilling into and cutting existing ממ״ד walls): Home Front Command's rules
-  with the oref.org.il link, HFC as the decider, no passage system named, and no reading of the bio's
-  "כולל ממ״דים".
+  with the oref.org.il link, HFC as the decider, no passage system named (he uses an HFC-approved
+  one but did not name it), and no reading of the bio's "כולל ממ״דים".
 - **דיסק מול כבל יהלום** — the thickness threshold where a disc saw stops being an option.
 - What goes wrong: cutting into rebar, hitting a live conduit, cracking at the corner of an opening.
 
@@ -133,11 +139,12 @@ too. The named person is **אור שוורץ, בעלים** — `owner` in `lib/s
 No second person exists; **never invent an author**; a fabricated byline is a worse trust signal than
 an absent one — and this repo shipped three fabricated customers once (removed 2026-08-17).
 
-**A byline means the owner approved the page.** Job pages show `פורסם` / `עודכן` dates but **no
+**A byline means the owner approved the page.** Job pages show `פורסם` / `עודכן` dates and **no
 name** until he has read and approved each one (`ownerApproved` in `lib/jobs/<slug>.ts`, logged in
-business-facts §J; he agreed 2026-10-25 to approve each page, and each still needs its own approval);
-only then do the byline, `author` and `Person` appear together. An honest unsigned page beats a name
-he never saw.
+business-facts §J); only then do the byline, `author` and `Person` appear together. He reviewed the
+4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and the 5 service pages on 2026-10-25;
+**every new page still needs its own approval date**. An honest unsigned page beats a name he never
+saw.
 
 ## Entity consistency
 

@@ -53,8 +53,9 @@ into `out/**/index.html` against schema.org and against the page's own visible c
      and equals the visible `עודכן:` date and the sitemap `<lastmod>`;
    - `author: {@id #owner}` on that `WebPage` **and** the `Person` node **only when `ownerApproved` is
      set** — then the byline shows too. `ownerApproved` is set only after the owner has read and
-     approved that page (he agreed 2026-10-25 to approve each one; each approval is logged in
-     business-facts §J). Unapproved (all 4 today): no `author`, no `Person`, no name;
+     approved that page (each approval is logged in business-facts §J). All 4 current job pages were
+     approved 2026-10-25 (`ownerApproved: "2026-10-25"`), so each must carry `author` + `Person` +
+     the visible name; a new, unapproved job page carries no `author`, no `Person`, no name;
    - `BreadcrumbList` with **4 items** — בית › שירותים › the pillar › the job — matching the visible
      trail;
    - `FAQPage` from the job's single `faq` block, every question visible on the page.

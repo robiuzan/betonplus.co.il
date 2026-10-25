@@ -30,41 +30,41 @@ or [business-facts.md](business-facts.md).
 
 ## 0. Clusters at a glance
 
-| Cluster          | Demand                           | Competitor supply (sitemaps, 2026-10-22)              | Note                                                                |
-| ---------------- | -------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------- |
-| Doors            | strong                           | a door URL on 19 of 19 sawing sitemaps                | permit sub-intent for exterior walls                                |
-| Windows          | strong                           | 18 of 19                                              | facade = common property in a shared building                       |
-| Wall removal     | strong                           | pages at concrete-pro and easyconcrete; sela articles | bearing-wall question sits beside it                                |
-| AC drilling      | strong                           | dedicated pages on 6+ contractor sites                | the ממ״ד variants: confirmed 2026-10-25 (Q1) — the S2 ממ״ד job page |
-| Vent holes       | medium                           | dryer: 9 of 9 extended results were dedicated pages   | "do I even need a hole?" substitutes                                |
-| Hole sizes (צול) | strong                           | 9 of 15 contractor menus run per-inch pages           | three competitors convert the inch wrongly                          |
-| ממ״ד             | strong, confused                 | 17 of 19                                              | existing-ממ״ד work confirmed 2026-10-25 (Q1); HFC's rules govern it |
-| Elevators        | strong as "מעלית", none as "פיר" | 7 of 19                                               | owner-confirmed job                                                 |
-| Slabs & floors   | medium                           | floor 18 of 19; ceiling on all 21 crawled             | plumbing outcome phrasing                                           |
-| Demolition       | medium; none for "quiet"         | stairs 18/19, beams 16/19, columns 15/19              | quiet hydraulic is a differentiator                                 |
-| Specialist / B2B | weak or none                     | at most one dedicated page each                       | owner-confirmed, little search                                      |
-| Questions        | strong                           | directories own them                                  | the AEO layer                                                       |
-| Provider         | medium                           | head-term pages or posts on 4+ sites                  | `קבלן` in neutral use only                                          |
-| Local            | six cities + one region          | city pages on 6+ contractor sites                     | see keyword-map §6                                                  |
-| Price modifiers  | strong                           | price in titles almost everywhere                     | an expected loss — no figures                                       |
+| Cluster          | Demand                           | Competitor supply (sitemaps, 2026-10-22)              | Note                                                                                            |
+| ---------------- | -------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Doors            | strong                           | a door URL on 19 of 19 sawing sitemaps                | permit sub-intent for exterior walls; block walls confirmed (Q5)                                |
+| Windows          | strong                           | 18 of 19                                              | facade = common property in a shared building                                                   |
+| Wall removal     | strong                           | pages at concrete-pro and easyconcrete; sela articles | bearing-wall question sits beside it                                                            |
+| AC drilling      | strong                           | dedicated pages on 6+ contractor sites                | the ממ״ד variants: confirmed 2026-10-25 (Q1) — the S2 ממ״ד job page                             |
+| Vent holes       | medium                           | dryer: 9 of 9 extended results were dedicated pages   | "do I even need a hole?" substitutes; single-hole jobs — "no minimum" (Q2) is the selling point |
+| Hole sizes (צול) | strong                           | 9 of 15 contractor menus run per-inch pages           | three competitors convert the inch wrongly                                                      |
+| ממ״ד             | strong, confused                 | 17 of 19                                              | existing-ממ״ד work confirmed 2026-10-25 (Q1); HFC's rules govern it                             |
+| Elevators        | strong as "מעלית", none as "פיר" | 7 of 19                                               | owner-confirmed job                                                                             |
+| Slabs & floors   | medium                           | floor 18 of 19; ceiling on all 21 crawled             | plumbing outcome phrasing                                                                       |
+| Demolition       | medium; none for "quiet"         | stairs 18/19, beams 16/19, columns 15/19              | quiet hydraulic is a differentiator                                                             |
+| Specialist / B2B | weak or none                     | at most one dedicated page each                       | owner-confirmed, little search                                                                  |
+| Questions        | strong                           | directories own them                                  | the AEO layer                                                                                   |
+| Provider         | medium                           | head-term pages or posts on 4+ sites                  | `קבלן` in neutral use only                                                                      |
+| Local            | six cities + one region          | city pages on 6+ contractor sites                     | see keyword-map §6                                                                              |
+| Price modifiers  | strong                           | price in titles almost everywhere                     | an expected loss — no figures; drilling "per hole, no minimum" is confirmed (Q2)                |
 
 ---
 
 ## Doors
 
-| Phrase                                               | Demand | Note                                                                    |
-| ---------------------------------------------------- | ------ | ----------------------------------------------------------------------- |
-| פתיחת דלת בקיר בטון                                  | strong | completes from `פתיחת דלת בקיר`, beside `…בקיר חיצוני` and `מחיר…`      |
-| ניסור דלת בטון                                       | strong | autocompletes as `ניסור בטון דלת`                                       |
-| פתיחת קיר לדלת (+ מחיר)                              | medium |                                                                         |
-| הרחבת פתח דלת · הגדלת פתח דלת                        | medium | widening URLs on 12 of 19 sawing sitemaps                               |
-| פתח בניה לדלת 80 · פתח סטנדרטי לדלת                  | medium | a rough-opening size question — a section, not a page                   |
-| פתיחת דלת בקיר חיצוני                                | medium |                                                                         |
-| פתיחת דלת בקיר חיצוני בבית משותף                     | medium | legal intent; results were legal sites only (assembly consent + permit) |
-| כמה עולה לפתוח דלת בקיר (בטון) · מחיר פתיחת דלת בקיר | strong | price — see "Price modifiers"                                           |
-| פתיחת דלת בקיר בלוקים (מחיר)                         | medium | 🔶 block-wall jobs (Q5)                                                 |
-| פתח לדלת בקיר בטון                                   | none   | the exact phrase does not complete; trade pages fill the results anyway |
-| כמה זמן לוקח לפתוח פתח לדלת                          | —      | not probed; durations need the owner's ranges (Q6)                      |
+| Phrase                                               | Demand | Note                                                                                               |
+| ---------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------- |
+| פתיחת דלת בקיר בטון                                  | strong | completes from `פתיחת דלת בקיר`, beside `…בקיר חיצוני` and `מחיר…`                                 |
+| ניסור דלת בטון                                       | strong | autocompletes as `ניסור בטון דלת`                                                                  |
+| פתיחת קיר לדלת (+ מחיר)                              | medium |                                                                                                    |
+| הרחבת פתח דלת · הגדלת פתח דלת                        | medium | widening URLs on 12 of 19 sawing sitemaps                                                          |
+| פתח בניה לדלת 80 · פתח סטנדרטי לדלת                  | medium | a rough-opening size question — a section, not a page                                              |
+| פתיחת דלת בקיר חיצוני                                | medium |                                                                                                    |
+| פתיחת דלת בקיר חיצוני בבית משותף                     | medium | legal intent; results were legal sites only (assembly consent + permit)                            |
+| כמה עולה לפתוח דלת בקיר (בטון) · מחיר פתיחת דלת בקיר | strong | price — see "Price modifiers"                                                                      |
+| פתיחת דלת בקיר בלוקים (מחיר)                         | medium | ✅ block walls confirmed 2026-10-25 (Q5) — the planned block-wall page; a section on the door page |
+| פתח לדלת בקיר בטון                                   | none   | the exact phrase does not complete; trade pages fill the results anyway                            |
+| כמה זמן לוקח לפתוח פתח לדלת                          | —      | not probed; durations need the owner's ranges (Q6)                                                 |
 
 ## Windows
 
@@ -78,25 +78,25 @@ or [business-facts.md](business-facts.md).
 | הרחבת חלון (מחיר / בבית פרטי)                                                 | medium         |                                                                                                      |
 | הפיכת חלון לדלת · פתיחת חלון לדלת                                             | medium         | no Hebrew page answered it in standard results                                                       |
 | ניסור חלון בטון                                                               | weak           |                                                                                                      |
-| פתיחת חלון בקיר בלוקים (מחיר)                                                 | medium         | 🔶 block walls (Q5)                                                                                  |
+| פתיחת חלון בקיר בלוקים (מחיר)                                                 | medium         | ✅ block walls confirmed 2026-10-25 (Q5) — the planned block-wall page                               |
 | סגירת פתח בקיר חיצוני                                                         | medium         | appears in the permit completions                                                                    |
 | פתח ליציאה למרפסת · דלת יציאה לחצר                                            | none / product | product and mezuzah intent — fold into a window-to-door section                                      |
 
 ## Wall removal
 
-| Phrase                                                            | Demand | Note                                                                   |
-| ----------------------------------------------------------------- | ------ | ---------------------------------------------------------------------- |
-| הורדת קיר בטון · הורדת קיר מחיר · כמה עולה להוריד קיר בטון        | strong |                                                                        |
-| שבירת קיר בטון (מחירון) · שבירת בטון מחיר                         | strong |                                                                        |
-| כמה עולה לשבור קיר (בטון / בדירה / בבית / קיר חיצוני)             | strong | 8 completions                                                          |
-| הריסת קיר בטון · מחיר הריסת קיר בטון                              | medium |                                                                        |
-| שבירת קיר בין המטבח לסלון                                         | medium | results: a directory and an AI visualiser                              |
-| שבירת קיר פנימי בבית · הריסת קירות פנימיים · עלות הריסת קיר פנימי | medium |                                                                        |
-| פירוק קיר בטון                                                    | medium |                                                                        |
-| הורדת קיר תומך · שבירת קיר תומך · האם אפשר להוריד קיר תומך        | medium | the structural engineer decides; never implied otherwise               |
-| איזה קיר מותר לשבור                                               | none   | a directory "we asked 15 engineers" page fills 7 of 9 standard results |
-| כמה זמן לוקח לשבור קיר                                            | weak   |                                                                        |
-| שבירת / הריסת / פירוק קיר בלוקים מחיר · כמה עולה לשבור קיר בלוקים | strong | 🔶 block walls (Q5)                                                    |
+| Phrase                                                            | Demand | Note                                                                                              |
+| ----------------------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------- |
+| הורדת קיר בטון · הורדת קיר מחיר · כמה עולה להוריד קיר בטון        | strong |                                                                                                   |
+| שבירת קיר בטון (מחירון) · שבירת בטון מחיר                         | strong |                                                                                                   |
+| כמה עולה לשבור קיר (בטון / בדירה / בבית / קיר חיצוני)             | strong | 8 completions                                                                                     |
+| הריסת קיר בטון · מחיר הריסת קיר בטון                              | medium |                                                                                                   |
+| שבירת קיר בין המטבח לסלון                                         | medium | results: a directory and an AI visualiser                                                         |
+| שבירת קיר פנימי בבית · הריסת קירות פנימיים · עלות הריסת קיר פנימי | medium |                                                                                                   |
+| פירוק קיר בטון                                                    | medium |                                                                                                   |
+| הורדת קיר תומך · שבירת קיר תומך · האם אפשר להוריד קיר תומך        | medium | the structural engineer decides; never implied otherwise                                          |
+| איזה קיר מותר לשבור                                               | none   | a directory "we asked 15 engineers" page fills 7 of 9 standard results                            |
+| כמה זמן לוקח לשבור קיר                                            | weak   |                                                                                                   |
+| שבירת / הריסת / פירוק קיר בלוקים מחיר · כמה עולה לשבור קיר בלוקים | strong | ✅ block walls confirmed 2026-10-25 (Q5) — the planned block-wall page; a section on wall-removal |
 
 ## AC drilling
 
@@ -106,7 +106,7 @@ or [business-facts.md](business-facts.md).
 | קידוח בטון למזגן                                  | strong |                                                                     |
 | קידוח חור למזגן                                   | strong | the first completion of `קידוח חור`                                 |
 | קידוח יהלום למזגן                                 | medium | the only completion of `קידוח יהלום ל`                              |
-| קידוח בטון למזגן מחיר · כמה עולה קידוח בטון למזגן | strong | price                                                               |
+| קידוח בטון למזגן מחיר · כמה עולה קידוח בטון למזגן | strong | price — no figure, but "per hole, no minimum" is confirmed (Q2)     |
 | קוטר קידוח למזגן · איזה קוטר צנרת הכנה למזגן      | medium | the web disagrees on the size; 🔶 the bits he carries (Q3)          |
 | חור בקיר למזגן                                    | medium |                                                                     |
 | איטום חור מזגן · חומר איטום חור מזגן              | medium | who seals the hole is a real question                               |
@@ -163,9 +163,9 @@ and whether an engineer is needed, and none cites Home Front Command — whose o
 chiselling ממ״ד walls; AC per ת״י 994 part 5; pipes only through an approved modular passage; no
 changes to the window or the blast door). **Owner-confirmed: openings for _new_ ממ״ד rooms
 (2026-10-22), and drilling into and cutting _existing_ ממ״ד walls (2026-10-25, Q1).** Every page on
-existing-ממ״ד work states HFC's rules with the official link and names HFC as the decider. Which
-HFC-approved passage system / approval route the business works under is still unknown, so no page
-names one. What the founder bio's "כולל ממ״דים" means is also still unknown (business-facts §A) — no
+existing-ממ״ד work states HFC's rules with the official link and names HFC as the decider. The owner
+confirmed (2026-10-25) that he works with an HFC-approved passage system but did not name it, so no
+page names one. What the founder bio's "כולל ממ״דים" means is also still unknown (business-facts §A) — no
 page interprets it.
 
 | Phrase                                                                         | Demand | Note                                                                                           |
@@ -375,8 +375,10 @@ of almost every job above. **Demand: strong.** Under the owner's no-numbers deci
 are an expected loss: pages answer what builds the price, never a figure.
 
 One honest angle survives: people search per m² while the trade prices per running metre, per opening
-and per hole by diameter × wall thickness. Explaining that mismatch needs no number. Which unit the
-business itself quotes is 🔶 (Q2).
+and per hole by diameter × wall thickness. Explaining that mismatch needs no number. **For drilling the
+business's own unit is confirmed (owner, 2026-10-25, Q2): per hole, with no minimum charge** — a
+selling point for single-hole jobs (AC, dryer vent, range hood: "גם לקידוח בודד"), stated without a
+figure. The unit it quotes for **sawing** is still 🔶.
 
 ---
 

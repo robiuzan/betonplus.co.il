@@ -11,14 +11,22 @@ identity/NAP/schema field, sync, and remove the marker.
 
 **Never edit `site.config.json` directly** — it is synced from the roster.
 
-**Sections:** A identity · B proof · C commercial terms (no prices since 2026-10-22) · D media ·
-E coverage · F infrastructure · G live surfaces · H capabilities (which jobs) · I legal watch rows ·
-J byline sign-off log · **K owner questions Q1–Q11** — Q7 and Q9 answered 2026-10-25, Q1 answered
-except the passage system; send the open rows of §K as one list.
+**Sections:** A identity · B proof · C commercial terms (no price figures since 2026-10-22; drilling
+per hole, no minimum, removal not always included since 2026-10-25) · D media · E coverage ·
+F infrastructure · G live surfaces · H capabilities (which jobs) · I legal watch rows · J byline
+sign-off log · **K owner questions Q1–Q12** — Q1, Q2, Q5, Q7, Q9 and Q12 answered 2026-10-25 (two
+rounds), each with a part still open; send the "still open" list under §K as one message.
 
-**2026-10-25 (owner, via the user):** "ביטוח צד ג׳", "+1,000 פרויקטים" and "משנת 2005" / "מעל 20
-שנה" are **not true** and were removed from the site (§A, §B); the business does drill into and cut
-existing ממ״ד walls (§A, §H); אור שוורץ will approve each page under his name (§J).
+**2026-10-25, round 1 (owner, via the user):** "ביטוח צד ג׳", "+1,000 פרויקטים" and "משנת 2005" /
+"מעל 20 שנה" are **not true** and were removed from the site (§A, §B); the business does drill into
+and cut existing ממ״ד walls (§A, §H); אור שוורץ will approve each page under his name (§J).
+
+**2026-10-25, round 2 (owner, via the user):** removal of the cut concrete is **not included on every
+job** — it is set in the quote (Q12, §C); drilling is priced **per hole** with **no minimum charge**
+(Q2, §C) — the sawing unit is still open; he works with a Home Front Command-approved passage system
+but did not name it (Q1, §A); **block-wall jobs are confirmed** (Q5, §H); he said "yes" to the "למעלה
+מעשור" sentence but supplied no text (§A); and he **reviewed** the four job pages, the four guides and
+the five service pages (§J).
 
 ---
 
@@ -32,7 +40,7 @@ existing ממ״ד walls (§A, §H); אור שוורץ will approve each page und
 | "מעל 20 שנה"       | ~~`site.yearsLabel`~~ — deleted 2026-10-25           | was derived from 2005; `site.foundedYear` and `site.yearsLabel` are both gone from `lib/site.ts`                                                                                                                                                                                                                                                                              | ❌ **not true** (owner, 2026-10-25) — removed; never reintroduce                                                                                               |
 | Named person       | **אור שוורץ** — בעלים                                | owner-supplied 2026-08-30                                                                                                                                                                                                                                                                                                                                                     | ✅ name + photo consent given                                                                                                                                  |
 | His biography      | `owner` in `lib/site.ts`                             | his own words, 2026-08-30                                                                                                                                                                                                                                                                                                                                                     | ✅ published on `/about/`                                                                                                                                      |
-| His years in trade | "למעלה מעשור בענף הבנייה" (his phrasing, a fragment) | owner-supplied 2026-08-30                                                                                                                                                                                                                                                                                                                                                     | ✅ conflict gone 2026-10-25 (the 20-year claim is off) — 🔶 **only the fragment is on record**; it ships only in the exact sentence he supplies                |
+| His years in trade | "למעלה מעשור בענף הבנייה" (his phrasing, a fragment) | owner-supplied 2026-08-30; asked again 2026-10-25 — he said "yes" but supplied no sentence                                                                                                                                                                                                                                                                                    | ✅ conflict gone 2026-10-25 (the 20-year claim is off) — 🔶 **still only the fragment on record**; the bio stays as published until the exact sentence arrives |
 | His ממ״ד scope     | "פתיחת חלונות ודלתות בקירות בטון, כולל ממ״דים" (bio) | his own words, 2026-08-30 — echoed as "פתחים … לממ״דים" in the wall-sawing meta description (`lib/site.ts`), the home meta description (`app/page.tsx`) and `public/llms.txt` (summary + service list)                                                                                                                                                                        | 🔶 **what "כולל ממ״דים" covers is still unknown** (2026-10-25 — the user does not know). Q1 is answered (existing ממ״ד walls: yes); no page interprets the bio |
 | Address            | region only (`מרכז`, `IL`)                           | roster `schema.address`                                                                                                                                                                                                                                                                                                                                                       | 🔶 street address? or deliberate?                                                                                                                              |
 | Hours              | א׳–ה׳ 07:00–18:00 · ו׳ 07:00–13:00                   | `hoursLines` in `lib/site.ts`                                                                                                                                                                                                                                                                                                                                                 | 🔶 marked confirm in code                                                                                                                                      |
@@ -55,14 +63,16 @@ reintroduce a founding year or a years-in-business figure** unless the owner sup
 and it is recorded here first.
 
 His own **"למעלה מעשור בענף הבנייה"** no longer conflicts with anything. But only that fragment is on
-record — not a sentence — so it stays out of the bio until he supplies the **exact sentence**, which
-then ships word for word.
+record — not a sentence. Asked again in the 2026-10-25 second round, he answered "yes" without
+supplying the text, so it is **still open**: the bio stays exactly as published until he sends the
+**exact sentence**, which then ships word for word.
 
 **✅ Q1 answered 2026-10-25 (owner, via the user): he drills into and cuts existing ממ״ד walls.**
-Two things stay open:
+In the second round the same day:
 
-1. **Which Home Front Command-approved passage system / approval route he works under** — unknown.
-   No page may name a system, a product or an approval route until it is answered and recorded here.
+1. **Passage system — he uses a Home Front Command-approved passage system, but did not name it.**
+   That he works with an approved system is confirmed; **which** one is not. No page may name a
+   system, a product or an approval route.
 2. **What "כולל ממ״דים" in his bio means** — unknown (the user does not know). The bio stays as
    published — his own words, never "improved" — and **no page interprets it**: nothing may say what
    that phrase covers.
@@ -85,7 +95,8 @@ What this means for copy:
   בקיר ממ״ד — למזגן ולמעבר צנרת"). Both must state HFC's rules with the official link — no chiselling
   ממ״ד walls; pipes only through an HFC-approved standard passage; an AC only on the ממ״ד's inner wall
   per ת״י 994 part 5; no change to the ממ״ד window or blast door without HFC approval — **name Home
-  Front Command as the decider**, and claim no passage system until item 1 above is answered.
+  Front Command as the decider**, and name no passage system or product (item 1 above: he did not
+  name it).
 - **The new-ממ״ד connection page (S3 `connect-new-mamad`) is unchanged** — §I still governs it.
 
 ---
@@ -121,25 +132,29 @@ true.** Both came off every visible surface, together with "משנת 2005" / "מ
 trust items that replaced them (hero chips and stats, trust bar, "why us" cards) use confirmed facts
 only: the diamond method, the owner's own engineer rule from his bio (no cut in a load-bearing
 element without an engineer), the confirmed area (גוש דן והמרכז) and a "הבעלים בשטח" item resting on
-his bio ("אני איש שטח, לא מנהל מרחוק"). **None of the three removed claims may return** — not in
-copy, metadata, schema, `llms.txt` or the live surfaces.
+his bio ("אני איש שטח, לא מנהל מרחוק"). A trust-bar item "פינוי — של הבטון שנחתך — כלול" added the
+same morning was **replaced in the second round** by "ללא מינימום — גם לקידוח בודד" (Q2), because
+removal is not included on every job (Q12, §C). **None of the three removed claims may return** — not
+in copy, metadata, schema, `llms.txt` or the live surfaces.
 
 ---
 
 ## C. Commercial terms
 
-| Fact                                    | Current value                                                                                       | Source                                  | Status                                                                                 |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------- | -------------------------------------------------------------------------------------- |
-| **Price figures on the site**           | **none** — no figure anywhere: copy, titles, descriptions, FAQs, schema, `llms.txt`                 | owner decision 2026-10-22, via the user | ✅ **decided** — a figure returns only with a new owner decision recorded here first   |
-| ניסור קירות — price from                | ~~`₪150 למ״ר`~~ — **removed 2026-10-24**                                                            | was `services[].priceFrom`              | ✅ off the site (was 🔶, never confirmed)                                              |
-| קידוח יהלום — price from                | ~~`₪190 למ׳`~~ — **removed 2026-10-24**                                                             | was `services[].priceFrom`              | ✅ off the site (was 🔶, never confirmed)                                              |
-| Pricing unit this business quotes       | — per hole by diameter × thickness? per running metre? per m²?                                      | nowhere                                 | 🔶 **Q2** — until answered, `/pricing/` says how the trade commonly prices, never "we" |
-| Minimum call-out / travel fee           | —                                                                                                   | nowhere                                 | 🔶 Q2                                                                                  |
-| Multi-hole discount                     | —                                                                                                   | nowhere                                 | 🔶 Q2                                                                                  |
-| Warranty / אחריות                       | not claimed                                                                                         | —                                       | ✅ nothing to substantiate                                                             |
-| Payment terms, VAT inclusion            | —                                                                                                   | nowhere                                 | 🔶                                                                                     |
-| Response speed ("מענה מהיר", "במהירות") | **removed 2026-10-24** from `CtaBanner`, the CTA card, `ContactSection`, `/contact/`, `/thank-you/` | no policy on record                     | 🔶 Q8 — returns only if the owner confirms a real policy                               |
-| "ללא התחייבות"                          | **removed 2026-10-24** from the same surfaces                                                       | no policy on record                     | 🔶 Q8                                                                                  |
+| Fact                                    | Current value                                                                                       | Source                                  | Status                                                                               |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Price figures on the site**           | **none** — no figure anywhere: copy, titles, descriptions, FAQs, schema, `llms.txt`                 | owner decision 2026-10-22, via the user | ✅ **decided** — a figure returns only with a new owner decision recorded here first |
+| ניסור קירות — price from                | ~~`₪150 למ״ר`~~ — **removed 2026-10-24**                                                            | was `services[].priceFrom`              | ✅ off the site (was 🔶, never confirmed)                                            |
+| קידוח יהלום — price from                | ~~`₪190 למ׳`~~ — **removed 2026-10-24**                                                             | was `services[].priceFrom`              | ✅ off the site (was 🔶, never confirmed)                                            |
+| Pricing unit — **drilling**             | **per hole** — "מחיר לכל קידוח"                                                                     | owner, 2026-10-25 (Q2), via the user    | ✅ **confirmed** — may be stated in "we" form; still no figure                       |
+| Pricing unit — **sawing**               | — per running metre? per opening? per m²?                                                           | nowhere                                 | 🔶 open (Q2 answered for holes only) — `/pricing/` keeps sawing in trade wording     |
+| Minimum charge / minimum visit charge   | **none** — "ללא מינימום הזמנה", "גם לקידוח בודד"                                                    | owner, 2026-10-25 (Q2), via the user    | ✅ **confirmed** — may be stated                                                     |
+| Multi-hole discount                     | —                                                                                                   | nowhere                                 | 🔶 open (Q2 follow-up) — never imply one                                             |
+| Removal of the cut concrete (פינוי)     | **not included on every job** — set in the quote ("נקבע בהצעת המחיר")                               | owner, 2026-10-25 (Q12), via the user   | ✅ **confirmed** — never write "פינוי כלול"                                          |
+| Warranty / אחריות                       | not claimed                                                                                         | —                                       | ✅ nothing to substantiate                                                           |
+| Payment terms, VAT inclusion            | —                                                                                                   | nowhere                                 | 🔶                                                                                   |
+| Response speed ("מענה מהיר", "במהירות") | **removed 2026-10-24** from `CtaBanner`, the CTA card, `ContactSection`, `/contact/`, `/thank-you/` | no policy on record                     | 🔶 Q8 — returns only if the owner confirms a real policy                             |
+| "ללא התחייבות"                          | **removed 2026-10-24** from the same surfaces                                                       | no policy on record                     | 🔶 Q8                                                                                |
 
 **✅ Decided 2026-10-22 (owner, via the user): no price numbers on the site.** Shipped 2026-10-24 on
 branch `seo-job-pages-wave-1` (commit `039f28e`, not deployed): `services[].priceFrom` and the
@@ -147,9 +162,29 @@ branch `seo-job-pages-wave-1` (commit `039f28e`, not deployed): `services[].pric
 by confirmed facts ("5 שירותי ניסור וקידוח", "14 ערים באזור השירות"); the sidebar price block, the
 `/services/` card prices and the guide's price mention removed; the FAQ "כמה עולה ניסור בטון?"
 rewritten. `/pricing/` is now **"כמה עולה ניסור בטון? ממה מורכב המחיר"** — cost factors per service
-and an "איך נהוג לתמחר בענף" column (`pricingBasis` in `lib/site.ts`, trade wording, no "we" until
-Q2); the nav label is "כמה זה עולה?". `public/llms.txt` states that the site publishes no prices.
-The old "מחירי התחלה להמחשה בלבד" disclaimer went with the table it qualified.
+and a pricing-basis column (`pricingBasis` in `lib/site.ts`); the nav label is "כמה זה עולה?".
+`public/llms.txt` states that the site publishes no prices. The old "מחירי התחלה להמחשה בלבד"
+disclaimer went with the table it qualified.
+
+**✅ Q2 answered 2026-10-25 (owner, via the user): drilling is priced per hole, and there is no
+minimum charge.** Done in code the same day (branch `seo-job-pages-wave-1`, not deployed): the
+`/pricing/` column is now "איך מתמחרים"; the core-drilling row reads "אצלנו: מחיר לכל קידוח, ללא
+מינימום הזמנה" while the other rows stay trade practice ("בענף"), and the footnote says which is
+which; the `/pricing/` answer block and the general FAQ "כמה עולה ניסור בטון?" say drilling is priced
+per hole with no minimum; the trust bar shows "ללא מינימום — גם לקידוח בודד"; the AC job page's first
+price factor says the same. **Still open:** the unit he quotes for **sawing** (the answer was about
+holes — sawing stays in trade wording) and whether there is a **discount for several holes**. Still
+**no figure** — the 2026-10-22 decision stands.
+
+**✅ Q12 answered 2026-10-25 (owner, via the user): removal of the cut concrete is not included on
+every job.** It is set in the quote. Done in code the same day: every "included" claim was rewritten
+— the pillar bullets, process steps and included lists, with a new first line in each pillar's
+excluded list ("פינוי הבטון שנחתך מהאתר — לא כלול בכל עבודה; נקבע בהצעת המחיר"); the two meta
+descriptions that said "פינוי כלול" (wall sawing, demolition); `/pricing/` (the "עבודות נלוות" factor,
+removal moved from the included list to the extras); the `/faq/` answer "האם אתם מפנים את פסולת
+הבטון?"; the `/about/` process paragraph; the "ניקיון ומסירה" process step; and the four job pages.
+**Taking the cut piece out of the wall or room is still described** — that is the cut itself; it is
+disposal **off site** that is conditional. The trust-bar item "פינוי — כלול" was replaced (§B).
 
 Why: neither figure was ever confirmed, every competitor read in depth contradicts its own prices,
 and a wrong number is a worse lead than none. The cost: price queries ("…מחיר", "כמה עולה…") become
@@ -184,14 +219,14 @@ reviews.
 
 ## E. Coverage
 
-| Fact                  | Current value                       | Source        | Status                              |
-| --------------------- | ----------------------------------- | ------------- | ----------------------------------- |
-| `schema.areaServed`   | `גוש דן והמרכז, ישראל`              | roster        | ✅                                  |
-| Area list (14 cities) | תל אביב … ראש העין                  | `lib/site.ts` | ✅ confirmed 2026-08-30             |
-| Area groups           | 3 groups, all inside גוש דן והמרכז  | `lib/site.ts` | ✅ confirmed 2026-08-30             |
-| FAQ coverage answer   | names the real area, no wider claim | `lib/site.ts` | ✅ confirmed 2026-08-30             |
-| Hero coverage stat    | `גוש דן` / אזור הפעילות             | `Hero.tsx`    | ✅ confirmed 2026-08-30             |
-| Travel / minimum job  | —                                   | nowhere       | 🔶 is there a callout minimum? (Q2) |
+| Fact                  | Current value                       | Source        | Status                  |
+| --------------------- | ----------------------------------- | ------------- | ----------------------- |
+| `schema.areaServed`   | `גוש דן והמרכז, ישראל`              | roster        | ✅                      |
+| Area list (14 cities) | תל אביב … ראש העין                  | `lib/site.ts` | ✅ confirmed 2026-08-30 |
+| Area groups           | 3 groups, all inside גוש דן והמרכז  | `lib/site.ts` | ✅ confirmed 2026-08-30 |
+| FAQ coverage answer   | names the real area, no wider claim | `lib/site.ts` | ✅ confirmed 2026-08-30 |
+| Hero coverage stat    | `גוש דן` / אזור הפעילות             | `Hero.tsx`    | ✅ confirmed 2026-08-30 |
+| Minimum job           | none — "ללא מינימום הזמנה"          | owner (Q2)    | ✅ confirmed 2026-10-25 |
 
 **✅ Resolved 2026-08-30 (owner decision).** The service area is **גוש דן והמרכז**, matching
 `schema.areaServed` exactly. All four surfaces were aligned in one pass:
@@ -205,9 +240,10 @@ Rationale, recorded so it is not silently re-widened: a coverage claim wider tha
 service does nothing for proximity-weighted local ranking, and it generates leads that have to be
 declined. Re-widening requires an owner decision and an update to this row.
 
-**Still open:** whether there is a minimum job size or a callout/travel fee (Q2). That one matters
-for the location silo (`/new-city`) and for `/pricing/`. Whether to publish a street address for
-directories is Q11.
+**✅ Answered 2026-10-25 (Q2): there is no minimum charge** — a single hole is a job ("גם לקידוח
+בודד"). That matters for the location silo (`/new-city`) and for `/pricing/`, and it is a selling
+point for single-hole jobs (an AC, a dryer vent, a hood duct). **Still open:** whether to publish a
+street address for directories (Q11).
 
 ---
 
@@ -268,17 +304,18 @@ A job page exists only for a job confirmed here. Nothing may imply a job, a tool
 | Job / capability                                                    | Status                                                                                 | Source                 | Still open                                                        |
 | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------- |
 | The five services (wall, core, floor/ceiling, wire saw, demolition) | ✅                                                                                     | roster + `lib/site.ts` | —                                                                 |
-| Door and window openings, AC drilling, wall removal (S1 job pages)  | ✅ inside the confirmed services (doors, windows and AC passages are named in his bio) | owner bio 2026-08-30   | block walls (Q5), typical durations (Q6)                          |
+| Door and window openings, AC drilling, wall removal (S1 job pages)  | ✅ inside the confirmed services (doors, windows and AC passages are named in his bio) | owner bio 2026-08-30   | typical durations (Q6)                                            |
 | Quiet hydraulic demolition                                          | ✅ **confirmed 2026-10-22**                                                            | owner, via the user    | which tool — splitter/burster, crusher jaws, robot? (Q4)          |
 | Elevator shafts in existing buildings                               | ✅ **confirmed 2026-10-22**                                                            | owner, via the user    | methods beyond wire saw, wall saw and core drilling (Q4)          |
 | Openings for **new** ממ״ד rooms (the cut that connects them)        | ✅ **confirmed 2026-10-22**                                                            | owner, via the user    | the builder builds the ממ״ד to an HFC-approved plan; watch row §I |
-| Drilling into and cutting **existing** ממ״ד walls                   | ✅ **confirmed 2026-10-25** (Q1)                                                       | owner, via the user    | which HFC-approved passage system / approval route (Q1) — see §A  |
+| Drilling into and cutting **existing** ממ״ד walls                   | ✅ **confirmed 2026-10-25** (Q1); uses an HFC-approved passage system (round 2)        | owner, via the user    | the system's name — not given; pages name none (§A)               |
 | Concrete core samples                                               | ✅ **confirmed 2026-10-22**                                                            | owner, via the user    | scope against accredited labs (who tests the sample)              |
 | Anchor drilling                                                     | ✅ **confirmed 2026-10-22**                                                            | owner, via the user    | the maker-approved method he uses                                 |
 | Asphalt sawing                                                      | ❌ **not offered** — never target it                                                   | owner, 2026-10-22      | —                                                                 |
 | Floor-joint sawing (תפרים)                                          | ❌ **not offered** — never target it                                                   | owner, 2026-10-22      | —                                                                 |
 | Stitch drilling                                                     | 🔶                                                                                     | —                      | Q4                                                                |
-| Block walls · apartment merging · post-tensioned slab work          | 🔶                                                                                     | —                      | Q5                                                                |
+| Block walls (קירות בלוקים)                                          | ✅ **confirmed 2026-10-25** (Q5)                                                       | owner, via the user    | — block-wall sections and a block-wall page are allowed (planned) |
+| Apartment merging · post-tensioned slab work                        | 🔶                                                                                     | —                      | Q5                                                                |
 | Concrete scanning — in-house or a partner?                          | 🔶 the core-drilling page says scanning is ordered separately                          | `lib/site.ts`          | Q5                                                                |
 | Core bits he carries (mm), maximum depth                            | 🔶                                                                                     | —                      | Q3 — blocks the hole-sizes page                                   |
 
@@ -307,39 +344,56 @@ approved **that page** (content-standards §6). Log each approval here with its 
 given; for a job page, set `ownerApproved` in `lib/jobs/<name>.ts` to the same date.
 
 **✅ Q9 answered 2026-10-25 (owner, via the user): אור שוורץ will approve each page under his name.**
-That is a yes to the process, not an approval of any page: every page still needs its own dated
-approval below. A job page gets the byline only when its `ownerApproved` date is set **after he has
-read that page**. Whether he ever reviewed the four guides is still unknown — they go to him in the
-same review round, with the five service pages.
+In the second round the same day he **reviewed the pages that exist** — the four job pages, the four
+guides and the five service pages — so every current byline is now covered. The four job pages carry
+`ownerApproved: "2026-10-25"` (byline, `author` and `Person` now show; branch `seo-job-pages-wave-1`,
+not deployed — the job pages deploy after wave 0). **Every new page still needs its own dated row
+here** — and, for a job page, its own `ownerApproved` — after he has read it.
 
-| Page(s)                                                                   | Byline shown?                               | Owner approval                          | Status                                                                                      |
-| ------------------------------------------------------------------------- | ------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 4 job pages (door-opening, window-opening, air-conditioner, wall-removal) | **no** — dates only (`ownerApproved` unset) | pending — per page, after he reads it   | ⏳ review round to schedule; until then they ship unsigned or wait — the user decides       |
-| 4 guides (`/guides/*`)                                                    | yes, since 2026-09-06 (`Article.author`)    | **not on record** — past review unknown | ⏳ in the same review round; if he does not approve a guide, revise it or remove the byline |
-| 5 service pages (`/services/<pillar>/`)                                   | yes, since 2026-09-06 (`WebPage.author`)    | not on record                           | ⏳ in the same review round                                                                 |
-| `/about/` bio                                                             | his own words                               | ✅ 2026-08-30                           | ✅                                                                                          |
+| Page(s)                                                                   | Byline shown?                                            | Owner approval                                | Status                         |
+| ------------------------------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------- | ------------------------------ |
+| 4 job pages (door-opening, window-opening, air-conditioner, wall-removal) | **yes** — `ownerApproved: "2026-10-25"` in each job file | ✅ 2026-10-25 — reviewed by him, via the user | ✅ signed (not deployed yet)   |
+| 4 guides (`/guides/*`)                                                    | yes, since 2026-09-06 (`Article.author`)                 | ✅ 2026-10-25 — reviewed by him, via the user | ✅                             |
+| 5 service pages (`/services/<pillar>/`)                                   | yes, since 2026-09-06 (`WebPage.author`)                 | ✅ 2026-10-25 — reviewed by him, via the user | ✅                             |
+| `/about/` bio                                                             | his own words                                            | ✅ 2026-08-30                                 | ✅                             |
+| Any **new** page (S2 onward)                                              | only after its own approval                              | per page, after he reads it                   | ⏳ log a dated row before ship |
 
 ---
 
-## K. Owner questions (asked 2026-10-24; Q1, Q7 and Q9 answered 2026-10-25)
+## K. Owner questions (asked 2026-10-24; Q1, Q2, Q5, Q7, Q9 and Q12 answered 2026-10-25, two rounds)
 
 Each answer unblocks named pages. Record the answer in the row it settles, with the date. Send the
-rows still open as one list.
+"still open" list under the table as one message.
 
-| #   | Question                                                                                                                                                                                                                                                                      | Unblocks                                                                      | Status                                                                                                                                                                                                                                             |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Q1  | **ממ״ד:** (a) do you drill AC or pipe passages through **existing** ממ״ד walls — with which HFC-approved system? (b) saw openings in existing ממ״ד walls under an HFC-approved plan? (c) only the cut that connects a **new** ממ״ד? What does "כולל ממ״דים" in your bio mean? | the ממ״ד guide, ממ״ד lines on the AC and window pages, any ממ״ד job page (§A) | 🟡 **answered 2026-10-25: yes** — he drills into and cuts existing ממ״ד walls (§H); S2 ממ״ד guide + job page unblocked under HFC's rules (§A). **Still open:** which HFC-approved passage system / approval route. "כולל ממ״דים" — meaning unknown |
-| Q2  | **Pricing:** which unit do you quote — per hole by diameter × thickness, per running metre, per m²? A minimum visit charge? A discount for several holes?                                                                                                                     | `/pricing/` wording ("we" instead of "the trade"), the drilling pages         | ⬜ open                                                                                                                                                                                                                                            |
-| Q3  | **Core bits** you carry (mm) and the maximum drilling depth.                                                                                                                                                                                                                  | the hole-sizes page (`core-drilling/4-inch`)                                  | ⬜ open                                                                                                                                                                                                                                            |
-| Q4  | **Quiet demolition tool** — splitter/burster, crusher jaws, a demolition robot? Do you do **stitch drilling**?                                                                                                                                                                | demolition pages, the elevator-shaft page                                     | ⬜ open                                                                                                                                                                                                                                            |
-| Q5  | **Block walls? Apartment merging? Post-tensioned slab work? Concrete scanning in-house or by a partner?**                                                                                                                                                                     | wave 2 pages; block-wall lines on door and wall-removal pages                 | ⬜ open                                                                                                                                                                                                                                            |
-| Q6  | **Typical durations** — an AC hole, a door opening — as ranges.                                                                                                                                                                                                               | answer blocks on the job pages                                                | ⬜ open                                                                                                                                                                                                                                            |
-| Q7  | **Insurance, +1,000 projects, founded 2005** (roadmap 1.6–1.8) — keep with proof, or remove?                                                                                                                                                                                  | §A, §B; the hero and trust bar                                                | ✅ **answered 2026-10-25: none of the three is true** — all removed from every visible surface, roster `foundedYear: null` synced, no `foundingDate` (§A, §B). Never reintroduce                                                                   |
-| Q8  | **Response time and "ללא התחייבות"** — is there a real policy?                                                                                                                                                                                                                | CTA wording (§C)                                                              | ⬜ open                                                                                                                                                                                                                                            |
-| Q9  | Will you **review each new page** — and the four guides and five service pages already under your name — before it goes live signed by you?                                                                                                                                   | bylines (§J)                                                                  | ✅ **answered 2026-10-25: yes**, page by page. Per-page approvals pending (§J); the 4 guides go in the same round                                                                                                                                  |
-| Q10 | Should the ממ״ד pages be **"calm"** — no seasonal pop-up card?                                                                                                                                                                                                                | `live.config.mjs` calm-page list, when ממ״ד pages exist                       | ⬜ open — now needed before the S2 ממ״ד pages ship                                                                                                                                                                                                 |
-| Q12 | **What does the price include?** The site says removal of the concrete cut from the job is included (`/pricing/` "כלול במחיר", the `/faq/` answer and, since 2026-10-25, the trust bar "פינוי — של הבטון שנחתך — כלול"). Is that true for every job?                          | trust bar, `/pricing/`, `/faq/`                                               | ⬜ open — remove the trust-bar item if the answer is no                                                                                                                                                                                            |
-| Q11 | **Google Business Profile** — does one exist? If not, create it. Publish a street address for directories?                                                                                                                                                                    | city pages (hard gate), `sameAs`, reviews (§B, §F)                            | ⬜ open                                                                                                                                                                                                                                            |
+| #   | Question                                                                                                                                                                                                                                                                      | Unblocks                                                                      | Status                                                                                                                                                                                                                                                                                           |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Q1  | **ממ״ד:** (a) do you drill AC or pipe passages through **existing** ממ״ד walls — with which HFC-approved system? (b) saw openings in existing ממ״ד walls under an HFC-approved plan? (c) only the cut that connects a **new** ממ״ד? What does "כולל ממ״דים" in your bio mean? | the ממ״ד guide, ממ״ד lines on the AC and window pages, any ממ״ד job page (§A) | ✅ **answered 2026-10-25: yes** — he drills into and cuts existing ממ״ד walls (§H); S2 ממ״ד guide + job page unblocked under HFC's rules (§A). Round 2: he **uses an HFC-approved passage system** but did not name it — pages name none. "כולל ממ״דים" — meaning unknown; no page interprets it |
+| Q2  | **Pricing:** which unit do you quote — per hole by diameter × thickness, per running metre, per m²? A minimum visit charge? A discount for several holes?                                                                                                                     | `/pricing/` wording ("we" instead of "the trade"), the drilling pages         | 🟡 **answered 2026-10-25 (round 2): drilling per hole, no minimum charge** — in code the same day (§C). **Still open:** the sawing unit, a multi-hole discount                                                                                                                                   |
+| Q3  | **Core bits** you carry (mm) and the maximum drilling depth.                                                                                                                                                                                                                  | the hole-sizes page (`core-drilling/4-inch`)                                  | ⬜ open                                                                                                                                                                                                                                                                                          |
+| Q4  | **Quiet demolition tool** — splitter/burster, crusher jaws, a demolition robot? Do you do **stitch drilling**?                                                                                                                                                                | demolition pages, the elevator-shaft page                                     | ⬜ open                                                                                                                                                                                                                                                                                          |
+| Q5  | **Block walls? Apartment merging? Post-tensioned slab work? Concrete scanning in-house or by a partner?**                                                                                                                                                                     | wave 2 pages; block-wall lines on door and wall-removal pages                 | 🟡 **answered 2026-10-25 (round 2): block walls yes** (§H) — block-wall sections on the door and wall-removal pages and a block-wall page are allowed (planned, not built). **Still open:** apartment merging, post-tensioned work, scanning                                                     |
+| Q6  | **Typical durations** — an AC hole, a door opening — as ranges.                                                                                                                                                                                                               | answer blocks on the job pages                                                | ⬜ open                                                                                                                                                                                                                                                                                          |
+| Q7  | **Insurance, +1,000 projects, founded 2005** (roadmap 1.6–1.8) — keep with proof, or remove?                                                                                                                                                                                  | §A, §B; the hero and trust bar                                                | ✅ **answered 2026-10-25: none of the three is true** — all removed from every visible surface, roster `foundedYear: null` synced, no `foundingDate` (§A, §B). Never reintroduce                                                                                                                 |
+| Q8  | **Response time and "ללא התחייבות"** — is there a real policy?                                                                                                                                                                                                                | CTA wording (§C)                                                              | ⬜ open                                                                                                                                                                                                                                                                                          |
+| Q9  | Will you **review each new page** — and the four guides and five service pages already under your name — before it goes live signed by you?                                                                                                                                   | bylines (§J)                                                                  | ✅ **answered 2026-10-25: yes**, page by page — and the same day he reviewed the 4 job pages, 4 guides and 5 service pages (§J). New pages: one approval each                                                                                                                                    |
+| Q10 | Should the ממ״ד pages be **"calm"** — no seasonal pop-up card?                                                                                                                                                                                                                | `live.config.mjs` calm-page list, when ממ״ד pages exist                       | ⬜ open — now needed before the S2 ממ״ד pages ship                                                                                                                                                                                                                                               |
+| Q11 | **Google Business Profile** — does one exist? If not, create it. Publish a street address for directories?                                                                                                                                                                    | city pages (hard gate), `sameAs`, reviews (§B, §F)                            | ⬜ open                                                                                                                                                                                                                                                                                          |
+| Q12 | **What does the price include?** The site said removal of the concrete cut from the job is included (`/pricing/` "כלול במחיר", the `/faq/` answer and, briefly on 2026-10-25, the trust bar "פינוי — של הבטון שנחתך — כלול"). Is that true for every job?                     | trust bar, `/pricing/`, `/faq/`, pillar and job pages                         | ✅ **answered 2026-10-25 (round 2): no** — removal is not included on every job; it is set in the quote. Every "included" claim rewritten and the trust-bar item replaced the same day (§C, §B). Never write "פינוי כלול"                                                                        |
+
+**Still open — send as one list:**
+
+1. **Q2** — the unit he quotes for **sawing** (per running metre, per opening, per m²?), and whether
+   there is a **discount for several holes**.
+2. **Q3** — the core bits he carries (mm) and the maximum drilling depth.
+3. **Q4** — the quiet hydraulic demolition tool (splitter/burster, crusher jaws, robot?), and whether
+   he does **stitch drilling**.
+4. **Q5** — **apartment merging**? **Post-tensioned slab work**? **Concrete scanning** — in-house or a
+   partner?
+5. **Q6** — typical durations (an AC hole, a door opening) as ranges.
+6. **Q8** — a real response-time policy, and "ללא התחייבות"?
+7. **Q10** — should the ממ״ד pages be "calm" (no seasonal card)?
+8. **Q11** — does a Google Business Profile exist (create one if not)? Publish a street address?
+9. **§A** — the **exact sentence** for "למעלה מעשור בענף הבנייה" (he said "yes" but sent no text).
 
 ---
 

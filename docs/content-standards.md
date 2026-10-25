@@ -170,11 +170,13 @@ Every service page, job page, location page and article opens with one:
 
 The example shows the **format** only. Its duration is not a confirmed fact about this business —
 typical durations are owner question Q6 ([business-facts.md](business-facts.md) §K). Do not copy it.
+(It no longer lists "פינוי" as part of the job: removal of the cut concrete is **not included on every
+job** — owner, 2026-10-25, Q12.)
 
 ```
 ## כמה זמן לוקח לפתוח פתח בקיר בטון?
 פתח סטנדרטי לדלת בקיר בטון בעובי 20 ס״מ נפתח בדרך כלל תוך 2–4 שעות עבודה, כולל סימון,
-ניסור, הוצאת האלמנט ופינוי. עובי גדול יותר, זיון צפוף או גישה מוגבלת מאריכים את הזמן,
+ניסור והוצאת האלמנט. עובי גדול יותר, זיון צפוף או גישה מוגבלת מאריכים את הזמן,
 ואת ההערכה המדויקת נותנים בבדיקה בשטח.
 ```
 
@@ -211,10 +213,19 @@ tables, schema, `llms.txt` or a WhatsApp prefill. The two 🔶 prices that used 
 
 What a page **may** say about price:
 
-- **What drives it** — thickness, reinforcement, access, water and power, debris removal, the number
-  of openings — qualitatively (job pages: `priceFactors`).
-- **How the trade commonly prices** — `pricingBasis` on `/pricing/`, worded "איך נהוג לתמחר בענף",
-  never "we": the unit this business quotes is still 🔶 (business-facts §C, Q2).
+- **What drives it** — thickness, reinforcement, access, water and power, the number of openings —
+  qualitatively (job pages: `priceFactors`).
+- **How this business prices drilling — confirmed 2026-10-25 (Q2):** **per hole** ("מחיר לכל
+  קידוח") and **no minimum charge** ("ללא מינימום הזמנה" — "גם לקידוח בודד"). These two are facts
+  in "we" form, on `/pricing/`, in the FAQ, the trust bar and the drilling job pages — **still without
+  a figure**. Never invent a discount for several holes (still 🔶).
+- **Everything else as trade practice** — the sawing unit (per running metre / per opening / per m²)
+  and the other `pricingBasis` rows stay worded "בענף", never "we": the unit this business quotes for
+  sawing is still 🔶 (business-facts §C).
+- **Removal of the cut concrete (פינוי) is not included on every job** — owner, 2026-10-25 (Q12). It
+  is "set in the quote" ("נקבע בהצעת המחיר" / "לפי הסיכום בהצעה") and belongs in the "not included"
+  or "priced separately" lists. **Never write "פינוי כלול"** or list removal off site as included —
+  taking the cut piece out of the wall or room is part of the cut and may be described.
 - **What to send for a quote** (job pages: `quoteChecklist`).
 
 A figure comes back only with a **new owner decision recorded in business-facts §C first**. Both
@@ -240,17 +251,21 @@ contradicting themselves on prices, wall thicknesses and ממ״ד rules. A numbe
 is written qualitatively: "the duct size is in your dryer's manual — we drill to it", not a guessed
 diameter.
 
-**Owner-confirmed jobs only.** Nothing may imply a hydraulic tool, stitch drilling, block-wall jobs, a
-pricing unit or a list of bit sizes until the owner answers the matching question (business-facts §H
-and §K, Q2–Q5).
+**Owner-confirmed jobs only.** Nothing may imply a hydraulic tool, stitch drilling, a sawing pricing
+unit, a multi-hole discount, a list of bit sizes, apartment merging, post-tensioned slab work or
+in-house scanning until the owner answers the matching question (business-facts §H and §K, Q2–Q5).
+**Block-wall jobs are confirmed (2026-10-25, Q5)** — block-wall sections on the door and wall-removal
+pages and a block-wall page may now be written, from primary sources and the owner, like any other
+job.
 
 **Existing ממ״ד walls — confirmed 2026-10-25 (Q1), under Home Front Command's rules.** The business
 drills into and cuts existing ממ״ד walls. A page about that work states HFC's rules with the official
 oref.org.il link — no chiselling ממ״ד walls; pipes only through an HFC-approved standard passage; an AC
 only on the ממ״ד's inner wall per ת״י 994 part 5; no change to the ממ״ד window or blast door without
-HFC approval — and names HFC as the decider. It names **no** passage system, product or approval
-route (still unknown), and it never interprets the bio's "כולל ממ״דים" (meaning unknown). The four S1
-job pages, as shipped, keep the 2026-10-24 rule: at most one neutral sentence pointing to HFC.
+HFC approval — and names HFC as the decider. The owner confirmed on 2026-10-25 that he works with
+an HFC-approved passage system but did not name it, so a page names **no** passage system, product or
+approval route, and it never interprets the bio's "כולל ממ״דים" (meaning unknown). The four S1 job
+pages, as shipped, keep the 2026-10-24 rule: at most one neutral sentence pointing to HFC.
 
 ### Legal content — rules, permits, Home Front Command, noise
 
@@ -277,9 +292,9 @@ A page shows **"מאת אור שוורץ"** — and carries `author` → `#owner
 after he has read and approved that page**, logged in business-facts §J. Until then the page ships
 **unsigned** with its dates, or waits. Job pages implement this with `ownerApproved` in
 `lib/jobs/<name>.ts`, set only after he has read that page. On 2026-10-25 he agreed to approve each
-page under his name (Q9) — a yes to the process, not an approval of any page. The four guides and the
-five service pages already carry his byline; whether he ever reviewed them is unknown, so they go to
-him in the same review round (§J).
+page under his name (Q9), and the same day he **reviewed the pages that exist**: the four job pages
+(`ownerApproved: "2026-10-25"`), the four guides and the five service pages — logged in §J. **Every
+new page still needs its own dated approval** before it is signed.
 
 ### Gated claims and hard nos
 

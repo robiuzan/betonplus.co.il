@@ -50,9 +50,10 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
     `PageNodeOptions.dateModified` lets the job's own date drive the node, the visible `עודכן:` line
     and the sitemap `<lastmod>`;
   - `personJsonLd()` **only when `ownerApproved` is set** — the same condition that shows the byline
-    and adds `author`. It is set only after the owner has read and approved that page (he agreed
-    2026-10-25 to approve each one; business-facts §J). Unapproved pages (all 4 today) carry dates
-    and no author;
+    and adds `author`. It is set only after the owner has read and approved that page
+    (business-facts §J). All 4 current job pages were approved 2026-10-25 (`ownerApproved:
+"2026-10-25"`), so each emits `author` + `Person`; a new, unapproved job page carries dates and
+    no author;
   - `BreadcrumbList` with 4 items (בית › שירותים › pillar › job), from the same array `PageHero` renders;
   - `FAQPage` from `jobFaq(job)` — the job's single `faq` block, rendered visibly by `<Faq>`.
 - `BreadcrumbList` on every nested route (22 of 23 content routes; the homepage correctly does not).

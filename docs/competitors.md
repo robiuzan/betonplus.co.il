@@ -130,7 +130,8 @@ sela-nisur's schema carries (observed 2026-10-24; any relationship not verified)
   headlines; legal posts cite nothing; thin project pages; Yoast-default schema only; DIY posts that
   draw people who will not hire; no anchor, core-sample, elevator or quiet-demolition page.
 - **Learn honestly:** one owner-checked diameter table (only the sizes the owner confirms, Q3); the
-  structure of a "what makes up the price" list, without numbers.
+  structure of a "what makes up the price" list, without numbers. Its hidden minimum is our contrast:
+  this business has **no minimum charge** (owner, 2026-10-25) — said plainly, with no figure.
 - **Never copy:** prices in titles, the reservist hook, review widgets or counts we cannot source.
 
 ### 4.5 aloni-drilling.co.il — אלוני ניסור וקידוח בטון
