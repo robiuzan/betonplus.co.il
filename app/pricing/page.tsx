@@ -68,7 +68,7 @@ export default function PricingPage() {
                   scope="col"
                   className="p-4 text-start font-heading text-sm font-bold sm:text-base"
                 >
-                  איך נהוג לתמחר בענף
+                  איך מתמחרים
                 </th>
               </tr>
             </thead>
@@ -91,7 +91,8 @@ export default function PricingPage() {
           </table>
         </div>
         <p className="mt-4 text-sm text-muted">
-          * כך נהוג לתמחר בענף. המחיר לעבודה שלכם נקבע בהצעת מחיר, אחרי שרואים את הקיר ואת המידות.
+          * בקידוח — כך אנחנו מתמחרים; בשאר השורות — כך נהוג לתמחר בענף. המחיר לעבודה שלכם נקבע
+          בהצעת מחיר, אחרי שרואים את הקיר ואת המידות.
         </p>
 
         <div className="mt-12">

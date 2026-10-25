@@ -7,7 +7,7 @@ import CtaBanner from "@/components/CtaBanner";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import { site, aboutAnswer, aboutSections, aboutPolicy, owner } from "@/lib/site";
+import { aboutAnswer, aboutSections, aboutPolicy, owner } from "@/lib/site";
 import { pageMetadata, breadcrumbJsonLd, aboutPageJsonLd, personJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -38,15 +38,14 @@ export default function AboutPage() {
           aboutPageJsonLd(
             "/about/",
             "אודות בטון פלוס",
-            "ניסור, קידוח והריסה מבוקרת של בטון ביהלום משנת 2005 בגוש דן והמרכז.", // 🔶 confirm — משנת 2005 (business-facts §A)
+            "ניסור, קידוח והריסה מבוקרת של בטון ביהלום בגוש דן והמרכז.",
           ),
           personJsonLd(),
         ]}
       />
       <PageHero
         title="אודות בטון פלוס"
-        // 🔶 confirm — "מעל 20 שנה" derives from foundedYear 2005 (business-facts §A, roadmap 1.8)
-        lead="מעל 20 שנה מנסרים, קודחים ומפרקים בטון ביהלום — מדויק, נקי ובזמן."
+        lead="מנסרים, קודחים ומפרקים בטון ביהלום בגוש דן והמרכז — מדויק, נקי ובזמן."
         crumbs={[{ name: "אודות", href: "/about/" }]}
       />
 
@@ -59,16 +58,16 @@ export default function AboutPage() {
           <p className="mt-4 text-lg leading-relaxed text-ink/90">{aboutAnswer.a}</p>
 
           <div className="mt-6 space-y-4 leading-relaxed text-muted">
-            {/* 🔶 confirm — foundedYear / yearsLabel are unevidenced (business-facts §A) */}
+            {/* No founding year or years-of-experience claim: "2005" / "מעל 20 שנה" came off
+                2026-10-25 (owner: not true — business-facts §A). */}
             <p>
-              בטון פלוס פועלת משנת {site.foundedYear} ומתמחה בניסור וקידוח בטון ביהלום. לאורך{" "}
-              {site.yearsLabel} צברנו ניסיון בכל סוגי העבודות — פתיחת פתחים בקירות בטון, קידוח ליבות
-              לצנרת וחשמל, ניסור רצפות ותקרות, ניסור בכבל יהלום והריסה מבוקרת.
+              בטון פלוס מתמחה בניסור וקידוח בטון ביהלום, בכל סוגי העבודות — פתיחת פתחים בקירות בטון,
+              קידוח ליבות לצנרת וחשמל, ניסור רצפות ותקרות, ניסור בכבל יהלום והריסה מבוקרת.
             </p>
             <p>
               אנחנו משרתים קבלנים, מהנדסים, מנהלי פרויקטים, ועדי בית ובעלי נכסים בכל גוש דן והמרכז.
-              מה שמנחה אותנו לא השתנה: איכות הביצוע, עמידה בלוחות זמנים, שמירה קפדנית על כללי
-              הבטיחות, ויחסי אמון והערכה עם הלקוח.
+              מה שמנחה אותנו: איכות הביצוע, עמידה בלוחות זמנים, שמירה קפדנית על כללי הבטיחות, ויחסי
+              אמון והערכה עם הלקוח.
             </p>
           </div>
 

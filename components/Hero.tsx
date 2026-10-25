@@ -2,11 +2,10 @@ import { Container, Button } from "@/components/ui";
 import Icon from "@/components/Icon";
 import { site, telHref, services, serviceAreas } from "@/lib/site";
 
-// 🔶 confirm — "מעל 20 שנה ניסיון" (foundedYear 2005) and "ביטוח צד ג׳" are both
-// UNCONFIRMED (business-facts §A/§B, roadmap 1.6–1.8) and render above the fold on the
-// highest-traffic page. Kept pending the owner's answer, but marked so the register and the
-// copy agree; each either becomes a sourced trust asset or comes out.
-const chips = ["מעל 20 שנה ניסיון", "ביטוח צד ג׳", "עמידה בלוחות זמנים", "חיתוך נקי ושקט"];
+// "מעל 20 שנה ניסיון" and "ביטוח צד ג׳" came off 2026-10-25 — the owner says neither is true
+// (business-facts §A/§B). The first chip is his own rule from his bio: no cut in a load-bearing
+// element without an engineer.
+const chips = ["באלמנט נושא — רק עם מהנדס", "עמידה בלוחות זמנים", "חיתוך נקי ושקט"];
 
 export default function Hero() {
   // No price tiles — the owner chose not to publish figures (2026-10-22, business-facts §C).
@@ -14,8 +13,8 @@ export default function Hero() {
   const stats = [
     { v: String(services.length), l: "שירותי ניסור וקידוח" },
     { v: String(serviceAreas.length), l: "ערים באזור השירות" },
-    { v: "2005", l: "פעילים משנת" }, // 🔶 confirm — see the chips note above
     { v: "גוש דן", l: "אזור הפעילות" },
+    { v: "יהלום", l: "חיתוך בלי שבירה" },
   ];
 
   return (
