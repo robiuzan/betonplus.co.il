@@ -47,7 +47,16 @@ list of what is still open sits under the §K table.
 
 ---
 
-## Wave 0 — fixes, before any new page — 🏗️ built 2026-10-24, not deployed
+## Wave 0 — fixes, before any new page — ✅ deployed 2026-10-25
+
+**Deployed 2026-10-25** from branch `deploy/wave-0` (commit `6908bbc` = wave 0 + only the files that
+correct live copy; no job pages), `deploy-site.ps1 -Confirm`, Pages deployment `42b1aa49`, gate 206
+files. Live-verified: new titles on `/`, `/pricing/`, the two retitled pillars and `/service-areas/`;
+0 price figures, 0 false claims, no `foundingDate`; "מחיר לכל קידוח, ללא מינימום" on `/pricing/`; the
+insurance FAQ gone; sitemap 19; GTM 200; HSTS/XFO/CSP-RO intact; `/reviews/` 301. Old WordPress URLs:
+the upper-case percent-hex rules (what browsers and Google send) 301 correctly; the lower-case hex rules
+do not fire on Cloudflare Pages (404) — harmless, recorded, no redeploy. `deploy/wave-0` merged back into
+`seo-job-pages-wave-1` (`8c4bc31`).
 
 Commit `039f28e` (prices off everywhere, search-language titles, honest CTA copy, the 4 guides in
 `llms.txt`, the duplicate FAQ removed) and the redirects commit `e3c6235` (exact 301s for the old
