@@ -42,8 +42,8 @@ export const dynamic = "force-static";
 Dynamic routes add `dynamicParams = false` so anything not pre-generated 404s.
 
 There are **three dynamic routes**: [app/services/[slug]/page.tsx](app/services/[slug]/page.tsx) (5
-pillars), `app/guides/[slug]/page.tsx` (4 guides) and the nested job route
-`app/services/[slug]/[job]/page.tsx` (since 2026-10-24). Everything else is a static directory under
+pillars), `app/guides/[slug]/page.tsx` (7 guides) and the nested job route
+`app/services/[slug]/[job]/page.tsx` (since 2026-10-24; 7 job pages). Everything else is a static directory under
 `app/`. Copy the pillar file's shape when adding another:
 
 ```tsx
@@ -110,8 +110,8 @@ export function generateStaticParams(): { slug: string; job: string }[] {
 
 ## Where the routes are
 
-23 sitemap routes: `/`, `/services/` + 5 service pages + 4 job pages under them, `/pricing/`,
-`/service-areas/`, `/about/`, `/faq/`, `/contact/`, `/privacy/`, `/accessibility/`, `/guides/` + 4
+29 sitemap routes: `/`, `/services/` + 5 service pages + 7 job pages under them, `/pricing/`,
+`/service-areas/`, `/about/`, `/faq/`, `/contact/`, `/privacy/`, `/accessibility/`, `/guides/` + 7
 guides. Plus `/thank-you/` (noindex, not in the sitemap), `/404/` + `/_not-found/` (from
 `app/not-found.tsx`, Hebrew), `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/icon.svg`.
 `/reviews/` was removed 2026-08-17 and 301s via `public/_redirects`, as do six old WordPress URLs

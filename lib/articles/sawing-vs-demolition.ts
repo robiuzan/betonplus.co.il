@@ -13,6 +13,7 @@ export const sawingVsDemolition: Article = {
   datePublished: "2026-09-06",
   dateModified: "2026-10-25",
   authorId: "owner",
+  ownerApproved: "2026-10-25",
   relatedServices: ["wall-sawing", "demolition", "floor-ceiling-sawing"],
   blocks: [
     {

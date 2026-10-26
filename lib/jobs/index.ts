@@ -18,10 +18,21 @@ import { doorOpening } from "./door-opening";
 import { windowOpening } from "./window-opening";
 import { airConditioner } from "./air-conditioner";
 import { wallRemoval } from "./wall-removal";
+import { mamad } from "./mamad";
+import { dryerVent } from "./dryer-vent";
+import { rangeHood } from "./range-hood";
 
 export type { Job } from "./types";
 
-export const jobs: Job[] = [doorOpening, windowOpening, airConditioner, wallRemoval];
+export const jobs: Job[] = [
+  doorOpening,
+  windowOpening,
+  airConditioner,
+  wallRemoval,
+  mamad,
+  dryerVent,
+  rangeHood,
+];
 
 export function jobKey(j: Job): string {
   return `${j.pillar}/${j.slug}`;

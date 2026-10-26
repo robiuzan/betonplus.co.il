@@ -143,9 +143,10 @@ What actually creates depth in this trade (and what competitors' pages usually l
 
 ## Job pages (sub-services)
 
-A job page is one real job under its pillar: `/services/<pillar>/<job>/` — four ship since
-2026-10-24 (`wall-sawing/door-opening`, `wall-sawing/window-opening`, `core-drilling/air-conditioner`,
-`demolition/wall-removal`). The demand behind them is Google autocomplete (he/IL) — research
+A job page is one real job under its pillar: `/services/<pillar>/<job>/` — seven are built: four
+since 2026-10-24 (S1, signed: `wall-sawing/door-opening`, `wall-sawing/window-opening`,
+`core-drilling/air-conditioner`, `demolition/wall-removal`) and three since 2026-10-26 (S2, unsigned:
+`core-drilling/mamad`, `core-drilling/dryer-vent`, `core-drilling/range-hood`); none deployed yet. The demand behind them is Google autocomplete (he/IL) — research
 2026-10-22/24 with the WebSearch tool and Google autocomplete, not a Google.co.il SERP, so no
 volumes and no rankings are claimed. The page H1 is the searched phrase; the page **owns** that query
 in the `docs/keyword-map.md` ownership table.
@@ -194,7 +195,8 @@ in the `docs/keyword-map.md` ownership table.
    `ownerApproved` to that approval's date and log it in the byline sign-off log
    (`docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page under his name and
    approved the first four job pages that day (`ownerApproved: "2026-10-25"`) — but only a dated
-   approval of _this_ page sets the field on a new one.
+   approval of _this_ page sets the field on a new one. The three S2 job pages (2026-10-26) ship
+   unsigned until he reads them.
 
 **The route only exists with ≥1 job.** Next's static export fails on a dynamic route with zero
 paths, so never empty `jobs[]` while `app/services/[slug]/[job]/` exists — remove the route in the
@@ -211,15 +213,16 @@ same commit, or keep one job.
   asphalt or floor-joint sawing (the business does not do them, owner 2026-10-22). **Block walls
   are confirmed (2026-10-25, Q5):** a block-wall page (it owns the `…בקיר בלוקים` queries,
   keyword-map §8.3) and block-wall sections on the door and wall-removal pages may now be planned.
-- **Existing ממ״ד walls — confirmed 2026-10-25, with conditions.** The planned S2 page
-  `core-drilling/mamad` ("קידוח בקיר ממ״ד — למזגן ולמעבר צנרת") may be built. It must state Home
+- **Existing ממ״ד walls — confirmed 2026-10-25, with conditions.** The S2 page
+  `core-drilling/mamad` ("קידוח בקיר ממ״ד — למזגן ולמעבר צנרת") was built on 2026-10-26 under these
+  rules (unsigned, not deployed); any edit keeps them. It must state Home
   Front Command's rules with the official oref.org.il link — no chiselling ממ״ד walls; pipes only
   through an HFC-approved standard passage; an AC only on the ממ״ד's inner wall per ת״י 994 part 5;
   no change to the ממ״ד window or blast door without HFC approval — name HFC as the decider, name no
   passage system or product (he uses an HFC-approved one, unnamed — business-facts §A), never
   interpret the bio's "כולל
-  ממ״דים", and wait for Q10 (calm page) before it ships. The four S1 pages keep their one neutral HFC
-  sentence.
+  ממ״דים". It is a calm page (`live.config.mjs`, default set 2026-10-26 pending Q10). The four S1
+  pages keep their one neutral HFC sentence.
 - **Another URL already owns the query** in the keyword-map ownership table — improve that page.
 - **It would only exist for a city name** — that is the doorway pattern (`/new-city`).
 - **It needs a fact nobody has sourced** — a figure, a duration, a legal rule without its official

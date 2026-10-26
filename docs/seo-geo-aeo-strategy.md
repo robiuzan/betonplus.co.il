@@ -26,12 +26,12 @@ of them well:
    והריסה). The head terms. Owned by the five pillars, `/services/<pillar>/`.
 2. **Job axis** — _the one job I have_ (פתיחת דלת בקיר בטון, פתיחת חלון בקיר בטון, קידוח בטון למזגן,
    הורדת קיר בטון בדירה, קידוח חור למייבש כביסה, פתיחת פיר מעלית). Owned by the job pages,
-   `/services/<pillar>/<job>/` — **four built 2026-10-24, not deployed**.
+   `/services/<pillar>/<job>/` — **seven built (four 2026-10-24, three 2026-10-26), not deployed**.
 3. **Place axis** — _who is near me_ (`<service> ב<city>`). **Owned by nothing today** — wave 3,
    gated (§2).
 4. **Question axis** — _can this even be done / is it allowed / what drives the cost / is it safe_
    (Tier 3 in [keyword-map.md](keyword-map.md) §2). Short answers on `/faq/`; long-form on the
-   `/guides/` hub (four articles since 2026-09-06).
+   `/guides/` hub (four articles live since 2026-09-06; three more built 2026-10-26, not deployed).
 
 **Why the job axis matters most now.** Real demand sits in job-specific searches — Google
 autocomplete (he/IL) returns the job phrases above and many more, while two former pillar titles
@@ -43,7 +43,8 @@ exist in this repo.)_ Details: [keyword-universe.md](keyword-universe.md),
 [competitors.md](competitors.md).
 
 The site covers axis 1 well (5 pillars, 456–574 unique words each, answer blocks, per-service
-`FAQPage`), axis 4 at `/faq/` and four guides, axis 2 with its first four pages (on a branch), and
+`FAQPage`), axis 4 at `/faq/` and seven guides (three on a branch), axis 2 with its first seven pages
+(on a branch), and
 axis 3 **not at all**. That imbalance — not any technical defect — is the ranking ceiling.
 
 **Price queries are an expected loss.** "…מחיר" and "כמה עולה…" variants are among the most common
@@ -81,7 +82,7 @@ has **two levels**: a pillar per method, and a job layer under each pillar.
    +---------------------+------------------------+-------------------------+
    |                     |                        |                         |
 /services/          /service-areas/          /guides/                 /faq/  /pricing/
-(hub: 5 pillars +   (hub; 14 chips,          (hub, 4 articles)        (cross-silo support,
+(hub: 5 pillars +   (hub; 14 chips,          (hub, 7 articles)        (cross-silo support,
  jobs per pillar)    unlinked until wave 3)       |                    not a silo)
    |                     |                   N x /guides/<slug>/
 5 x /services/<pillar>/  /locations/<city>/   one question, cited sources,
@@ -89,7 +90,7 @@ has **two levels**: a pillar per method, and a job layer under each pillar.
    |                     NOT BUILT
    N x /services/<pillar>/<job>/
    JOB — one searched job, the phrase as H1, 600w floor
-   4 built 2026-10-24 (branch, not deployed)
+   7 built: 4 on 2026-10-24, 3 on 2026-10-26 (branch, not deployed)
 ```
 
 ```
@@ -134,14 +135,16 @@ has **two levels**: a pillar per method, and a job layer under each pillar.
    contradiction would have been a liability, not an asset — this was the gate.)_
 4. ✅ **Guides hub** `/guides/` + four articles — shipped 2026-09-06, deployed 2026-09-16. The
    Tier-3 spine and the AEO engine (§4).
-5. 🟡 **Wave 0 + S1 — built 2026-10-24 on branch `seo-job-pages-wave-1`, not deployed.** Prices off
+5. 🟡 **Wave 0 + S1 — built 2026-10-24 on branch `seo-job-pages-wave-1`.** Prices off
    everywhere, search-language titles, old WordPress URLs 301'd, and the job layer with its first four
-   pages (door opening, window opening, AC drilling, wall removal).
-6. **S2 — guides + small drilling jobs.** The exterior-wall permit guide, the ממ״ד guide and a job page
-   for drilling and cutting **existing** ממ״ד walls (`core-drilling/mamad`) — both unblocked on
-   2026-10-25 by owner question Q1, and both stating Home Front Command's rules with the official link
-   and HFC as the decider — the noise-hours guide (after reading the demand cities' noise by-laws),
-   dryer-vent and range-hood holes, and the hole-sizes page (after Q3).
+   pages (door opening, window opening, AC drilling, wall removal). Wave 0 deployed 2026-10-25
+   (Pages `42b1aa49`, no job pages); S1 not deployed.
+6. 🟡 **S2 — guides + small drilling jobs — six pages built 2026-10-26 on the same branch, not
+   deployed, unsigned** (no `ownerApproved` yet). The exterior-wall permit guide, the ממ״ד guide and a
+   job page for drilling and cutting **existing** ממ״ד walls (`core-drilling/mamad`) — both unblocked
+   on 2026-10-25 by owner question Q1, and both stating Home Front Command's rules with the official
+   link and HFC as the decider — the noise-hours guide (after reading the demand cities' noise
+   by-laws), dryer-vent and range-hood holes. Still to come: the hole-sizes page (after Q3).
 7. **S3 — B2B and slabs.** The elevator-shaft job + the "הוספת מעלית לבניין קיים" guide; the opening
    that connects a **new** ממ״ד (written for the state after the temporary order's 26.10.2026 expiry);
    floor-and-ceiling drilling for plumbers and electricians; stair opening and roof exit.
@@ -217,12 +220,12 @@ interpolate a bare `ב${name}`, which produces wrong Hebrew for regions. See the
 
 An answer engine has to do four things in order. A failure at any step makes the next three moot.
 
-| #   | Step          | Our state                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| --- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1   | **Reach**     | ✅ `app/robots.ts` names 11 AI agents in an explicit allow list. ⚠️ Cloudflare's managed robots.txt can prepend an override at the edge — it blocked everything until at least 2026-08-17. **Verify with `curl https://betonplus.co.il/robots.txt`, never from source.**                                                                                                                                                                   |
-| 2   | **Parse**     | ✅ Static HTML, answers in the DOM at first paint, no client-fetched content, valid JSON-LD.                                                                                                                                                                                                                                                                                                                                               |
-| 3   | **Lift**      | 🟡 Answer blocks on the 5 pillars, the 4 guides and every job page; `/faq/`'s two comparison tables and one table per guide and job. **No cost table** — the site publishes no prices (owner decision 2026-10-22); cost questions get _what drives the price_ instead.                                                                                                                                                                     |
-| 4   | **Attribute** | 🟡 `dateModified` in every page node with a visible `עודכן:` line (2026-08-31); a named owner with a `Person` node and bylines (2026-09-06); four guides citable by title; `public/llms.txt` live. Job pages carry a sources slot (`SourcesList`, with a "נכון ל-" date) and ship unsigned until the owner approves them (he agreed 2026-10-25 to approve each page; per-page approvals pending). Still missing: `sameAs` (needs the GBP). |
+| #   | Step          | Our state                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| --- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Reach**     | ✅ `app/robots.ts` names 11 AI agents in an explicit allow list. ⚠️ Cloudflare's managed robots.txt can prepend an override at the edge — it blocked everything until at least 2026-08-17. **Verify with `curl https://betonplus.co.il/robots.txt`, never from source.**                                                                                                                                                                                                                           |
+| 2   | **Parse**     | ✅ Static HTML, answers in the DOM at first paint, no client-fetched content, valid JSON-LD.                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 3   | **Lift**      | 🟡 Answer blocks on the 5 pillars, the 7 guides and every job page; `/faq/`'s two comparison tables and one table per guide and job. **No cost table** — the site publishes no prices (owner decision 2026-10-22); cost questions get _what drives the price_ instead.                                                                                                                                                                                                                             |
+| 4   | **Attribute** | 🟡 `dateModified` in every page node with a visible `עודכן:` line (2026-08-31); a named owner with a `Person` node and bylines (2026-09-06); seven guides citable by title (three not deployed); `public/llms.txt` live. Job pages and guides carry a sources slot (`SourcesList`, with a "נכון ל-" date) and ship unsigned until the owner approves them (he agreed 2026-10-25 to approve each page and signed 13 that day; the 6 S2 pages are pending). Still missing: `sameAs` (needs the GBP). |
 
 ### The extraction unit
 
@@ -289,8 +292,8 @@ is **corroboration** — that requires `sameAs` (§3) and a named human
 
 ✅ Shipped 2026-08-31 at `public/llms.txt` (live, `text/plain`): what the business is, the service
 list, the area, the phone, links to the highest-value pages, and an explicit statement that the site
-carries no ratings. Since 2026-10-24 (branch, not deployed) it also lists the four guides and states
-that the site publishes no prices. **It carries no claim that [business-facts.md](business-facts.md)
+carries no ratings. Since 2026-10-24 (branch, not deployed) it also lists the guides and states
+that the site publishes no prices; since 2026-10-26 it lists all seven job pages and seven guides. **It carries no claim that [business-facts.md](business-facts.md)
 has not confirmed** — keep it that way when services or areas change, and group it by pillar / job /
 guide as the job pages ship.
 
@@ -309,8 +312,9 @@ Assistants and Google both discount undated, unattributed content. Three moves, 
    schema.
 3. Attribute to the named owner — **only on pages he has approved** (backlog §7.3,
    [eeat-and-trust.md](eeat-and-trust.md), [business-facts.md](business-facts.md) §J). He agreed on
-   2026-10-25 to approve each page under his name (Q9) and reviewed the 4 job pages, 4 guides and 5
-   service pages that day; each new page's approval is dated in §J. An unsigned, dated, sourced page
+   2026-10-25 to approve each page under his name (Q9) and reviewed the 4 S1 job pages, the first 4
+   guides and the 5 service pages that day; each new page's approval is dated in §J. The 6 S2 pages
+   (2026-10-26) are unsigned until he reads them. An unsigned, dated, sourced page
    is better than a signature he never gave.
 
 ---
@@ -326,7 +330,7 @@ Non-negotiable properties of the export. `/qa-build-gate` asserts each one:
 - Self-referencing canonical with trailing slash on every content route (only `/404/` and
   `/_not-found/` may lack one).
 - `sitemap.xml` parity with the emitted route tree, derived from `staticRoutes` + `services` +
-  `articles` + `jobs`, never hand-maintained (23 URLs expected with the four job pages).
+  `articles` + `jobs`, never hand-maintained (29 URLs with seven job pages and seven guides).
 - `/thank-you/` is `noindex` and absent from the sitemap — it is a conversion target, not a page.
 - No orphans: every indexable route reachable from the homepage in ≤3 clicks.
 - No internal link to a page that is not built — `scripts/check-links.mjs` fails `npm run build`.

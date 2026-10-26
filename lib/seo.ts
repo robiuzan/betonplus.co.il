@@ -229,7 +229,8 @@ export function articleJsonLd(a: Article, path: string): JsonLd {
     datePublished: a.datePublished,
     dateModified: a.dateModified,
     inLanguage: "he-IL",
-    author: { "@id": `${site.url}/#owner` },
+    // Only once the owner has approved the guide — the byline and the markup must agree (§J).
+    ...(a.ownerApproved ? { author: { "@id": `${site.url}/#owner` } } : {}),
     publisher: { "@id": `${site.url}/#business` },
     mainEntityOfPage: { "@id": absolute(path) },
     isPartOf: { "@id": `${site.url}/#website` },

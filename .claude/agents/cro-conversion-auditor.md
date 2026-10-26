@@ -65,9 +65,10 @@ defects, you never edit components and you never write copy.
      "משנת 2005" / "מעל 20 שנה" — on any CTA surface, trust bar or hero is a 🔴: the owner said on
      2026-10-25 that none is true, and all three were removed.
    - **A byline on an unapproved page.** "מאת אור שוורץ" may appear only on a page the owner approved
-     (job pages: `ownerApproved` set only after he has read that page, logged in business-facts §J;
-     the 4 job pages, 4 guides and 5 service pages were approved 2026-10-25, and every new page needs
-     its own approval). A name the owner never signed off is a trust claim like any other — 🟠.
+     (job pages and guides: `ownerApproved` set only after he has read that page, logged in
+     business-facts §J; the 4 S1 job pages, the first 4 guides and the 5 service pages were approved
+     2026-10-25; the 6 S2 pages built 2026-10-26 — 3 jobs, 3 guides — are unsigned until he reads
+     them, and every new page needs its own approval). A name the owner never signed off is a trust claim like any other — 🟠.
    - **"פינוי כלול"** — removal of the cut concrete promised as included on a CTA, trust item or
      "included" list is a 🟠: the owner said on 2026-10-25 it is **not included on every job** and is
      set in the quote (business-facts §C, Q12). "ללא מינימום — גם לקידוח בודד" and "מחיר לכל קידוח"

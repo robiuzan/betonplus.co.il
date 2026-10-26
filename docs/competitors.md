@@ -58,9 +58,9 @@ Structural facts, observed across the sweeps:
 | No photos or video of real work        | the trade sells on proof, and every deep-read contractor shows it     |
 | Google Business Profile status unknown | absent from the local pack; no review path                            |
 | Zero reviews                           | real, attributed reviews only — never a widget we cannot source       |
-| 4 job pages (built, not deployed)      | competitors run 12–36 each                                            |
+| 7 job pages (built, not deployed)      | competitors run 12–36 each                                            |
 | No prices                              | price queries are an expected loss (keyword-map §8.4)                 |
-| 4 guides                               | competitors run 25–60 articles each (concrete-pro, aloni, sela-nisur) |
+| 7 guides (3 built, not deployed)       | competitors run 25–60 articles each (concrete-pro, aloni, sela-nisur) |
 | Brand collision                        | concrete-plus.co.il (§6)                                              |
 
 ---

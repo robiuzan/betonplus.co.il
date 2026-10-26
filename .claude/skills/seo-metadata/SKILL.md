@@ -70,8 +70,9 @@ exist in the export now; the gate greps for them on every build.
 | Static   | the page's own subject — `כמה עולה ניסור בטון? ממה מורכב המחיר`       |
 | Article  | the question verbatim                                                 |
 
-Keep the **rendered** title under ~60 chars. The longest today are two question-form guides at 56
-(measured 2026-10-24); the old `/service-areas/` overrun is gone.
+Keep the **rendered** title under ~60 chars. The longest today are two job pages —
+`core-drilling/air-conditioner` at 58 and `core-drilling/dryer-vent` at 57 (measured 2026-10-26); the
+old `/service-areas/` overrun is gone.
 
 **Titles use the words people search** (wave 0, 2026-10-24): `קידוח בטון ביהלום` rather than
 `קידוח יהלום / קידוח ליבות`, `פירוק והריסת אלמנטי בטון` rather than `הריסה מבוקרת ופירוק אלמנטי
@@ -103,7 +104,7 @@ Verified state: every content route carries exactly one self-referencing canonic
 
 `app/sitemap.ts` derives everything (since 2026-08-17): service URLs from `services`, static
 routes from the exported **`staticRoutes`** const in `lib/site.ts`, guide URLs from `articles` and
-job URLs from `jobs` (`lib/jobs`) — 23 URLs. A new static page must be added to `staticRoutes` — that
+job URLs from `jobs` (`lib/jobs`) — 29 URLs (10 static + 5 services + 7 guides + 7 jobs). A new static page must be added to `staticRoutes` — that
 is the single registry, and the build gate's parity check catches drift. `/thank-you/` is noindex and
 deliberately absent from it.
 

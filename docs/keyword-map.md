@@ -83,10 +83,11 @@ four of them at article depth (marked ✅); the rest are owned in §8 or planned
   not deployed)
 - ✅ מתי צריך אישור קונסטרוקטור לפתיחת פתח? → `/guides/engineer-approval/`
 - ✅ קידוח יבש או רטוב — מה ההבדל? → `/guides/wet-vs-dry-drilling/`
-- עד איזו שעה מותר לקדוח ולנסר בטון? → planned S2 guide
-- האם מותר לקדוח בקיר ממ״ד? → planned S2 guide — unblocked 2026-10-25 (Q1: the business drills into
-  and cuts existing ממ״ד walls)
-- פתיחת חלון או דלת בקיר חיצוני — צריך היתר? → planned S2 guide
+- ✅ עד איזו שעה מותר לקדוח ולנסר בטון? → `/guides/noise-hours/` (built 2026-10-26, not deployed)
+- ✅ האם מותר לקדוח בקיר ממ״ד? → `/guides/mamad-drilling/` (built 2026-10-26, not deployed; Q1 answered
+  2026-10-25: the business drills into and cuts existing ממ״ד walls)
+- ✅ פתיחת חלון או דלת בקיר חיצוני — צריך היתר? → `/guides/exterior-wall-permit/` (built 2026-10-26, not
+  deployed)
 - כמה רעש ואבק יש בניסור בטון בדירה מאוכלסת? → Wave 2 guide (noise, dust and water)
 - כמה זמן לוקח לפתוח פתח לדלת בקיר בטון? → the door-opening job, once the owner gives ranges (Q6)
 - מה ההבדל בין ניסור דיסק לניסור בכבל יהלום? → candidate
@@ -223,6 +224,9 @@ Scaling a thin pattern multiplies risk, not reach.
 | `/services/wall-sawing/window-opening/`    | פתיחת חלון בקיר בטון                                 |
 | `/services/core-drilling/`                 | קידוח בטון ביהלום                                    |
 | `/services/core-drilling/air-conditioner/` | קידוח בטון למזגן                                     |
+| `/services/core-drilling/mamad/`           | קידוח בקיר ממ״ד                                      |
+| `/services/core-drilling/dryer-vent/`      | קידוח חור למייבש כביסה                               |
+| `/services/core-drilling/range-hood/`      | קידוח חור לקולט אדים (+ חור לוונטה)                  |
 | `/services/floor-ceiling-sawing/`          | ניסור תקרת בטון / ניסור רצפת בטון                    |
 | `/services/wire-saw/`                      | ניסור בכבל יהלום                                     |
 | `/services/demolition/`                    | פירוק והריסת אלמנטי בטון                             |
@@ -235,6 +239,9 @@ Scaling a thin pattern multiplies risk, not reach.
 | `/guides/opening-and-stability/`           | פתיחת פתח ויציבות המבנה + איך יודעים אם קיר תומך     |
 | `/guides/engineer-approval/`               | מתי צריך אישור קונסטרוקטור                           |
 | `/guides/wet-vs-dry-drilling/`             | קידוח יבש או רטוב                                    |
+| `/guides/exterior-wall-permit/`            | פתיחת חלון בקיר חיצוני היתר                          |
+| `/guides/mamad-drilling/`                  | האם מותר לקדוח בקיר ממ״ד                             |
+| `/guides/noise-hours/`                     | עד איזו שעה מותר לקדוח                               |
 | `/about/` `/contact/`                      | brand / navigational                                 |
 | `/privacy/` `/accessibility/`              | none (legal pages)                                   |
 | `/thank-you/`                              | none (noindex conversion target, not in the sitemap) |
@@ -266,49 +273,49 @@ comparison tables; `/guides/` (since 2026-09-06) carries the long-form answers; 
 
 ### 8.1 Live and built
 
-`live` = deployed (a wording change may still be waiting for the Wave 0 deploy). `built` = in the repo
-since 2026-10-24, not deployed.
+`live` = deployed (a wording change may still be waiting for the Wave 0 deploy). `built` = in the repo,
+not deployed — S1 since 2026-10-24, S2 since 2026-10-26.
 
-| Query (searched wording, with its close variants)                                                                                                                               | Owner                                      | Status                                                                   |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------ |
-| ניסור בטון · חיתוך בטון ביהלום · קבלן ניסור בטון · חברת ניסור בטון · בטון פלוס (brand)                                                                                          | `/`                                        | live                                                                     |
-| שירותי ניסור וקידוח בטון                                                                                                                                                        | `/services/`                               | live — hub, links to every pillar and job                                |
-| ניסור קירות בטון · ניסור קיר בטון · פתיחת פתח בקיר בטון                                                                                                                         | `/services/wall-sawing/`                   | live                                                                     |
-| פתיחת דלת בקיר בטון · ניסור דלת בטון · פתיחת קיר לדלת · הרחבת / הגדלת פתח דלת · פתח בניה לדלת 80 · כמה עולה לפתוח דלת בקיר בטון                                                 | `/services/wall-sawing/door-opening/`      | built                                                                    |
-| פתיחת חלון בקיר בטון · פתיחת חלון בקיר · ניסור חלון בטון · הגדלת / הרחבת חלון · הפיכת חלון לדלת · עלות פתיחת חלון בקיר חיצוני                                                   | `/services/wall-sawing/window-opening/`    | built                                                                    |
-| קידוח בטון ביהלום · קידוח יהלום בבטון · קידוח בטון · מה זה קידוח יהלום                                                                                                          | `/services/core-drilling/`                 | live                                                                     |
-| קידוח בטון למזגן · קידוח חור למזגן · קידוח יהלום למזגן · קוטר קידוח למזגן · חור בקיר למזגן · כמה עולה קידוח בטון למזגן                                                          | `/services/core-drilling/air-conditioner/` | built — not the `…בממ״ד` variants (they belong to the S2 ממ״ד job, §8.2) |
-| ניסור תקרת בטון · ניסור תקרה · ניסור רצפת בטון                                                                                                                                  | `/services/floor-ceiling-sawing/`          | live                                                                     |
-| ניסור בכבל יהלום · כבל יהלום · מסור כבל יהלום                                                                                                                                   | `/services/wire-saw/`                      | live                                                                     |
-| פירוק בטון · פירוק והריסת אלמנטי בטון · הריסה מבוקרת · קבלן הריסה (neutral use)                                                                                                 | `/services/demolition/`                    | live                                                                     |
-| הורדת קיר בטון (בדירה) · שבירת קיר בטון · הריסת קיר בטון · פירוק קיר בטון · שבירת קיר בין המטבח לסלון · הריסת קירות פנימיים · כמה עולה להוריד / לשבור קיר בטון · הורדת קיר תומך | `/services/demolition/wall-removal/`       | built                                                                    |
-| כמה עולה ניסור בטון · ניסור בטון מחיר (למטר / למ״ר) · מחירון ניסור בטון · קידוח בטון מחיר · קידוח יהלום מחיר                                                                    | `/pricing/`                                | live — no figures (§8.4)                                                 |
-| ניסור בטון במרכז · `ניסור בטון ב<city>` (interim, until Wave 3)                                                                                                                 | `/service-areas/`                          | live — city chips are not links                                          |
-| ניסור בטון או הריסה · לנסר או לשבור בטון                                                                                                                                        | `/guides/sawing-vs-demolition/`            | live                                                                     |
-| האם פתיחת פתח בקיר פוגעת ביציבות המבנה · איך יודעים אם קיר תומך · איך יודעים אם אפשר לשבור קיר · מה זה קיר נושא                                                                 | `/guides/opening-and-stability/`           | live — the `קיר תומך` H2 built 2026-10-24                                |
-| מתי צריך אישור קונסטרוקטור · אישור מהנדס לשבירת קיר · האם צריך אישור קונסטרוקטור לקידוח בטון                                                                                    | `/guides/engineer-approval/`               | live — title is a frozen sentence                                        |
-| קידוח יבש או רטוב · קידוח רטוב · מה זה קידוח יבש                                                                                                                                | `/guides/wet-vs-dry-drilling/`             | live                                                                     |
-| Tier-3 questions that have no guide or job yet                                                                                                                                  | `/faq/`                                    | live — interim host, owns nothing reserved                               |
+| Query (searched wording, with its close variants)                                                                                                                               | Owner                                      | Status                                                                      |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ | --------------------------------------------------------------------------- |
+| ניסור בטון · חיתוך בטון ביהלום · קבלן ניסור בטון · חברת ניסור בטון · בטון פלוס (brand)                                                                                          | `/`                                        | live                                                                        |
+| שירותי ניסור וקידוח בטון                                                                                                                                                        | `/services/`                               | live — hub, links to every pillar and job                                   |
+| ניסור קירות בטון · ניסור קיר בטון · פתיחת פתח בקיר בטון                                                                                                                         | `/services/wall-sawing/`                   | live                                                                        |
+| פתיחת דלת בקיר בטון · ניסור דלת בטון · פתיחת קיר לדלת · הרחבת / הגדלת פתח דלת · פתח בניה לדלת 80 · כמה עולה לפתוח דלת בקיר בטון                                                 | `/services/wall-sawing/door-opening/`      | built                                                                       |
+| פתיחת חלון בקיר בטון · פתיחת חלון בקיר · ניסור חלון בטון · הגדלת / הרחבת חלון · הפיכת חלון לדלת · עלות פתיחת חלון בקיר חיצוני                                                   | `/services/wall-sawing/window-opening/`    | built                                                                       |
+| קידוח בטון ביהלום · קידוח יהלום בבטון · קידוח בטון · מה זה קידוח יהלום                                                                                                          | `/services/core-drilling/`                 | live                                                                        |
+| קידוח בטון למזגן · קידוח חור למזגן · קידוח יהלום למזגן · קוטר קידוח למזגן · חור בקיר למזגן · כמה עולה קידוח בטון למזגן                                                          | `/services/core-drilling/air-conditioner/` | built — not the `…בממ״ד` variants (they belong to `core-drilling/mamad`)    |
+| ניסור תקרת בטון · ניסור תקרה · ניסור רצפת בטון                                                                                                                                  | `/services/floor-ceiling-sawing/`          | live                                                                        |
+| ניסור בכבל יהלום · כבל יהלום · מסור כבל יהלום                                                                                                                                   | `/services/wire-saw/`                      | live                                                                        |
+| פירוק בטון · פירוק והריסת אלמנטי בטון · הריסה מבוקרת · קבלן הריסה (neutral use)                                                                                                 | `/services/demolition/`                    | live                                                                        |
+| הורדת קיר בטון (בדירה) · שבירת קיר בטון · הריסת קיר בטון · פירוק קיר בטון · שבירת קיר בין המטבח לסלון · הריסת קירות פנימיים · כמה עולה להוריד / לשבור קיר בטון · הורדת קיר תומך | `/services/demolition/wall-removal/`       | built                                                                       |
+| כמה עולה ניסור בטון · ניסור בטון מחיר (למטר / למ״ר) · מחירון ניסור בטון · קידוח בטון מחיר · קידוח יהלום מחיר                                                                    | `/pricing/`                                | live — no figures (§8.4)                                                    |
+| ניסור בטון במרכז · `ניסור בטון ב<city>` (interim, until Wave 3)                                                                                                                 | `/service-areas/`                          | live — city chips are not links                                             |
+| ניסור בטון או הריסה · לנסר או לשבור בטון                                                                                                                                        | `/guides/sawing-vs-demolition/`            | live                                                                        |
+| האם פתיחת פתח בקיר פוגעת ביציבות המבנה · איך יודעים אם קיר תומך · איך יודעים אם אפשר לשבור קיר · מה זה קיר נושא                                                                 | `/guides/opening-and-stability/`           | live — the `קיר תומך` H2 built 2026-10-24                                   |
+| מתי צריך אישור קונסטרוקטור · אישור מהנדס לשבירת קיר · האם צריך אישור קונסטרוקטור לקידוח בטון                                                                                    | `/guides/engineer-approval/`               | live — title is a frozen sentence                                           |
+| קידוח יבש או רטוב · קידוח רטוב · מה זה קידוח יבש                                                                                                                                | `/guides/wet-vs-dry-drilling/`             | live                                                                        |
+| פתיחת חלון בקיר חיצוני היתר · פתיחת חלון / דלת בקיר חיצוני בבניין משותף · האם צריך היתר לפתיחת פתח בקיר                                                                         | `/guides/exterior-wall-permit/`            | built 2026-10-26 — unsigned; `engineer-approval` keeps the engineer queries |
+| האם מותר לקדוח בקיר ממ״ד · האם מותר לקדוח חורים בממ״ד · מזגן בממ״ד פיקוד העורף · חציבה בקיר ממ״ד                                                                                | `/guides/mamad-drilling/`                  | built 2026-10-26 — unsigned, calm page                                      |
+| קידוח בממ״ד · קידוח בקיר ממ״ד · קידוח יהלום בממ״ד · קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן · פתח מזגן לממ״ד · ניסור קיר ממ״ד                                                 | `/services/core-drilling/mamad/`           | built 2026-10-26 — unsigned, calm page                                      |
+| עד איזו / איזה שעה מותר לקדוח · שעות מותרות לקידוח / לשיפוצים · האם מותר לקדוח בין 14 ל-16 · האם מותר לקדוח בשישי · חוק רעש שיפוצים                                             | `/guides/noise-hours/`                     | built 2026-10-26 — unsigned                                                 |
+| קידוח חור למייבש כביסה · חור בקיר למייבש כביסה · פתח יציאה למייבש כביסה · מייבש כביסה בלי צינור (section)                                                                       | `/services/core-drilling/dryer-vent/`      | built 2026-10-26 — unsigned                                                 |
+| קידוח לקולט אדים · קידוח חור לקולט אדים · קידוח לונטה / חור לוונטה (H2) · האם צריך חור לקולט אדים                                                                               | `/services/core-drilling/range-hood/`      | built 2026-10-26 — unsigned                                                 |
+| Tier-3 questions that have no guide or job yet                                                                                                                                  | `/faq/`                                    | live — interim host, owns nothing reserved                                  |
 
-### 8.2 Planned — S2 and S3
+### 8.2 Planned — S2 (the 4-inch page) and S3
 
-Reserved now. Gates are the owner questions in [content-calendar.md](content-calendar.md) — Q1, Q2,
+Reserved now; the six built S2 pages moved to §8.1 on 2026-10-26. Gates are the owner questions in [content-calendar.md](content-calendar.md) — Q1, Q2,
 Q5, Q7, Q9 and Q12 answered 2026-10-25 (Q2 and Q5 in part), the rest open.
 
-| Query                                                                                                                               | Planned owner                                                                                | Batch · gate                                                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| פתיחת חלון בקיר חיצוני היתר · פתיחת חלון / דלת בקיר חיצוני בבניין משותף · האם צריך היתר לפתיחת פתח בקיר                             | guide "פתיחת חלון או דלת בקיר חיצוני — צריך היתר?" (`/guides/<slug TBD>/`)                   | S2 · sources checked at deploy; interim: the window and door jobs                                                         |
-| האם מותר לקדוח בקיר ממ״ד · האם מותר לקדוח חורים בממ״ד · מזגן בממ״ד פיקוד העורף · חציבה בקיר ממ״ד                                    | guide "האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף" (`/guides/<slug TBD>/`)                   | S2 · Q1 ✅ 2026-10-25 — HFC's rules with the official link, HFC as the decider · Q10                                      |
-| קידוח בממ״ד · קידוח בקיר ממ״ד · קידוח יהלום בממ״ד · קידוח חור למזגן בממ״ד · קידוח בממ״ד למזגן · פתח מזגן לממ״ד · ניסור קיר ממ״ד     | `/services/core-drilling/mamad/` "קידוח בקיר ממ״ד — למזגן ולמעבר צנרת" (existing ממ״ד walls) | S2 · Q1 ✅ 2026-10-25 — the same HFC rules and link; no passage system named (he uses an HFC-approved one, unnamed) · Q10 |
-| עד איזו / איזה שעה מותר לקדוח · שעות מותרות לקידוח / לשיפוצים · האם מותר לקדוח בין 14 ל-16 · האם מותר לקדוח בשישי · חוק רעש שיפוצים | guide "עד איזו שעה מותר לקדוח ולנסר בטון?" (`/guides/<slug TBD>/`)                           | S2 · the six demand cities' noise by-laws read first                                                                      |
-| קידוח חור למייבש כביסה · חור בקיר למייבש כביסה · פתח יציאה למייבש כביסה · מייבש כביסה בלי צינור (section)                           | `/services/core-drilling/dryer-vent/`                                                        | S2 · "no minimum — even a single hole" (Q2 ✅)                                                                            |
-| קידוח לקולט אדים · קידוח חור לקולט אדים · קידוח לונטה / חור לוונטה (H2) · האם צריך חור לקולט אדים                                   | `/services/core-drilling/range-hood/`                                                        | S2 · "no minimum — even a single hole" (Q2 ✅)                                                                            |
-| קידוח בטון 4 צול · קידוח יהלום 4 צול · קידוח בטון 2 / 3 / 6 / 8 / 10 צול · כמה זה 4 צול בס״מ · צול בממ                              | `/services/core-drilling/4-inch/` "קידוח בטון 4 צול — וכל הקטרים מ-2 עד 10 צול"              | S2 · Q3                                                                                                                   |
-| ניסור פיר מעלית · פתיחת פיר מעלית · פיר מעלית בבניין קיים                                                                           | `/services/floor-ceiling-sawing/elevator-shaft/`                                             | S3 · Q4 (methods)                                                                                                         |
-| הוספת מעלית לבניין קיים · התקנת מעלית בבניין קיים / ישן / משותף · מעלית חיצונית לבניין ישן                                          | guide "הוספת מעלית לבניין קיים" (`/guides/<slug TBD>/`)                                      | S3 · Land Law s.59ו checked at source                                                                                     |
-| חיבור ממ״ד לבית קיים · הוספת ממ״ד לבית קיים / לדירה קיימת · תוספת ממ״ד לבית קיים · בניית ממ״ד בבניין קיים (the cutting side only)   | `/services/wall-sawing/connect-new-mamad/` "חיבור ממ״ד חדש לבית קיים — פתיחת הפתח בקיר"      | S3 · scope confirmed 2026-10-22 · temporary-order re-check · Q10                                                          |
-| קידוח ברצפה · קידוח בתקרה · קידוח חור בתקרה · קידוח תקרה                                                                            | `/services/core-drilling/floor-and-ceiling/` "קידוח ברצפה ובתקרה לצנרת ולחשמל"               | S3                                                                                                                        |
-| פתח למדרגות בתקרה · פתח יציאה לגג · פתח עליה לגג                                                                                    | stair opening / roof exit (`/services/floor-ceiling-sawing/<slug TBD>/`)                     | S3                                                                                                                        |
+| Query                                                                                                                             | Planned owner                                                                           | Batch · gate                                                     |
+| --------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| קידוח בטון 4 צול · קידוח יהלום 4 צול · קידוח בטון 2 / 3 / 6 / 8 / 10 צול · כמה זה 4 צול בס״מ · צול בממ                            | `/services/core-drilling/4-inch/` "קידוח בטון 4 צול — וכל הקטרים מ-2 עד 10 צול"         | S2 · Q3                                                          |
+| ניסור פיר מעלית · פתיחת פיר מעלית · פיר מעלית בבניין קיים                                                                         | `/services/floor-ceiling-sawing/elevator-shaft/`                                        | S3 · Q4 (methods)                                                |
+| הוספת מעלית לבניין קיים · התקנת מעלית בבניין קיים / ישן / משותף · מעלית חיצונית לבניין ישן                                        | guide "הוספת מעלית לבניין קיים" (`/guides/<slug TBD>/`)                                 | S3 · Land Law s.59ו checked at source                            |
+| חיבור ממ״ד לבית קיים · הוספת ממ״ד לבית קיים / לדירה קיימת · תוספת ממ״ד לבית קיים · בניית ממ״ד בבניין קיים (the cutting side only) | `/services/wall-sawing/connect-new-mamad/` "חיבור ממ״ד חדש לבית קיים — פתיחת הפתח בקיר" | S3 · scope confirmed 2026-10-22 · temporary-order re-check · Q10 |
+| קידוח ברצפה · קידוח בתקרה · קידוח חור בתקרה · קידוח תקרה                                                                          | `/services/core-drilling/floor-and-ceiling/` "קידוח ברצפה ובתקרה לצנרת ולחשמל"          | S3                                                               |
+| פתח למדרגות בתקרה · פתח יציאה לגג · פתח עליה לגג                                                                                  | stair opening / roof exit (`/services/floor-ceiling-sawing/<slug TBD>/`)                | S3                                                               |
 
 `engineer-approval` keeps the engineer queries and its title (a frozen sentence); the permit guide owns
 only the exterior-wall permit wording.
@@ -358,9 +365,9 @@ then come from one source in `lib/site.ts` and this section is rewritten.
 
 ### 8.5 Not targeted on purpose
 
-- **`…בממ״ד` drilling and AC variants on the S1 AC job** — since Q1 was answered (2026-10-25) they
-  belong to the planned S2 `core-drilling/mamad` page (§8.2). The AC job, as shipped, keeps one
-  neutral Home Front Command pointer (plus reg 19(4)) and makes no claim about ממ״ד work.
+- **`…בממ״ד` drilling and AC variants on the S1 AC job** — they belong to `core-drilling/mamad`
+  (built 2026-10-26, §8.1). The AC job keeps one neutral Home Front Command pointer (plus reg 19(4)),
+  makes no claim about ממ״ד work, and since 2026-10-26 links to the ממ״ד guide and job page.
 - **Removing a ממ״ד wall** (`שבירת קיר ממ״ד`, `הורדת קיר הדף`) — the owner confirmed drilling and
   cutting, not removal; any change to a ממ״ד is Home Front Command's to approve.
 - **Whole-project prices** (`כמה עולה להוסיף ממ״ד`, `מחיר התקנת מעלית בבניין קיים`) — the cut is one

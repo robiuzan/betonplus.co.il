@@ -33,15 +33,16 @@ link to an unbuilt route — each throws); `postbuild` runs `check-titles.mjs`, 
 ## 2. Route count
 
 ```bash
-find out -name index.html | wc -l          # expect 26: 23 content routes + /thank-you/ + /404/ + /_not-found/
-find out -name '*.html' | wc -l            # expect 27: the 26 above + out/404.html
-ls out/services/*/*/index.html | wc -l     # expect 4 job pages
-grep -c '<url>' out/sitemap.xml            # expect 23: 10 static (incl. /guides/) + 5 services + 4 guides + 4 jobs
+find out -name index.html | wc -l          # expect 32: 29 content routes + /thank-you/ + /404/ + /_not-found/
+find out -name '*.html' | wc -l            # expect 33: the 32 above + out/404.html
+ls out/services/*/*/index.html | wc -l     # expect 7 job pages
+grep -c '<url>' out/sitemap.xml            # expect 29: 10 static (incl. /guides/) + 5 services + 7 guides + 7 jobs
 test -f out/robots.txt && echo ok
 test -f out/_headers && test -f out/_redirects && echo ok   # edge files ship with the export
 ```
 
-Before the job pages (wave 0 alone) the numbers were 22 / 23 / 0 / 19. If the counts move, something
+Before the job pages (wave 0 alone) the numbers were 22 / 23 / 0 / 19, and with only the four S1 job
+pages (before S2's three guides and three jobs, 2026-10-26) 26 / 27 / 4 / 23. If the counts move, something
 was added or dropped. Reconcile before shipping. The sitemap derives from `staticRoutes` in
 `lib/site.ts`, `services`, `articles` (`lib/articles`) and `jobs` (`lib/jobs`) — a new static page must
 be added to `staticRoutes` or it silently misses the sitemap; this parity check is what catches that.
@@ -58,7 +59,7 @@ The second command must return **nothing** — the historical `/about/` doubled-
 `<title>` or a description.
 
 Note the homepage title legitimately appears three times: `/`, `/404/` and `/_not-found/` inherit the
-layout default.
+layout default — so the 32 `index.html` files carry 30 unique titles (what `check-titles` reports).
 
 **The search-language titles of 2026-10-24 must hold.** The retired titles are kept in
 `docs/keyword-map.md` for a deliberate rollback only; none may reappear by accident:
@@ -72,7 +73,8 @@ grep -o '<title>[^<]*</title>' out/index.html                  # בטון פלו
 ```
 
 Job pages use the layout template (their `metaTitle` is bare); pillar pages use `absoluteTitle`.
-The longest rendered title is 56 characters (two guides, 2026-10-24) — keep new ones under ~60.
+The longest rendered title is 58 characters (`core-drilling/air-conditioner`, 2026-10-26) — keep new
+ones under ~60.
 
 ## 4. Canonicals
 
@@ -96,10 +98,10 @@ Expect no output.
 
 ```bash
 grep -rL 'application/ld+json' out --include=index.html   # expect empty
-grep -rl 'BreadcrumbList' out --include=index.html | wc -l  # expect 22 (all 23 content routes but /)
+grep -rl 'BreadcrumbList' out --include=index.html | wc -l  # expect 28 (all 29 content routes but /)
 grep -o '"@type":"ListItem"' out/services/wall-sawing/door-opening/index.html | wc -l  # expect 4 (בית › שירותים › pillar › job)
 grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html  # expect NONE
-grep -rl 'FAQPage' out --include=index.html | wc -l       # expect 14 (/faq/ + 5 services + 4 guides + 4 jobs)
+grep -rl 'FAQPage' out --include=index.html | wc -l       # expect 20 (/faq/ + 5 services + 7 guides + 7 jobs)
 grep -l 'FAQPage' out/index.html out/pricing/index.html   # expect NONE — never / or /pricing/
 grep -rlE 'OfferCatalog|"@type":"Offer"|priceSpecification' out --include=index.html  # expect NONE — no prices
 ```
@@ -108,22 +110,23 @@ Any `Review` or `AggregateRating` without a verifiable public source is a **stop
 (`docs/schema-graph.md` §4).
 
 **Bylines follow approval.** A page may show "מאת אור שוורץ" — and carry `author` + the `Person` node —
-only after the owner has approved it (logged in `docs/business-facts.md` §J; on a job page,
-`ownerApproved` in `lib/jobs/<slug>.ts`, set only after he has read that page). He agreed on
-2026-10-25 to approve each page under his name and approved every page that carries it that day;
-each **new** page still needs its own dated approval. The visible byline and the schema `author` must
+only after the owner has approved it (logged in `docs/business-facts.md` §J; on a job page or a
+guide, `ownerApproved` in `lib/jobs/<slug>.ts` or `lib/articles/<slug>.ts`, set only after he has
+read that page). He agreed on 2026-10-25 to approve each page under his name and approved every page
+that carried it that day; each **new** page still needs its own dated approval. The visible byline and the schema `author` must
 cover exactly the same pages:
 
 ```bash
 diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
      <(grep -rlF '"author":{"@id"' out --include=index.html | sort)   # expect no output
-grep -n 'ownerApproved' lib/jobs/*.ts    # each hit needs a matching row in the sign-off log
+grep -n 'ownerApproved' lib/jobs/*.ts lib/articles/*.ts   # each hit needs a matching row in the sign-off log
 ```
 
-Today the 5 pillars, the 4 guides and the 4 job pages all carry the byline, and all 13 are approved
-(2026-10-25, business-facts §J; the job pages via `ownerApproved: "2026-10-25"`). Each side of the
-diff should find 13 pages on a build that includes the job pages (9 on a wave-0 build without them),
-and the diff prints nothing. A new page with a byline and no §J row is a stop-ship.
+Today 13 pages carry the byline, all approved 2026-10-25 (business-facts §J): the 5 pillars, the
+first 4 guides and the 4 S1 job pages (guides and jobs via `ownerApproved: "2026-10-25"`). The 6 S2
+pages (3 jobs, 3 guides, 2026-10-26) are unsigned — no byline, no `author`, no `Person`. Each side of
+the diff should find 13 pages (9 on a wave-0 build without the job pages), the diff prints nothing,
+and `Person` (`#owner`) ships on 14 pages — those 13 plus `/about/`. A new page with a byline and no §J row is a stop-ship.
 
 ## 7. The fabricated-review check — betonplus-specific
 

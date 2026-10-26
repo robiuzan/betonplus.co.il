@@ -55,9 +55,20 @@ export interface Article {
   dateModified: string;
   /** Only "owner" exists today → `owner` in lib/site.ts. Never a name that is not in lib/site.ts. */
   authorId: "owner";
+  /**
+   * ISO date the owner read and approved this guide. Only then does it carry the byline and the
+   * `author` link (business-facts §J); a new guide ships with its dates and no named author until
+   * he has read it. The first four guides were approved 2026-10-25.
+   */
+  ownerApproved?: string;
   blocks: Block[];
   /** Service slugs this article supports; the service pages link back from these. */
   relatedServices: readonly string[];
   /** Official sources cited in the body, listed after the FAQ. */
   sources?: readonly Source[];
+  /**
+   * Who decides on this guide's rules, for the line under the sources — only when the default
+   * (the local committee, Home Front Command or the general assembly) is wrong for the topic.
+   */
+  sourcesDecider?: string;
 }

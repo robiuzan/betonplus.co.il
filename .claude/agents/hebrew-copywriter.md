@@ -14,7 +14,8 @@ order: **a phone call to 055-6601006**, a WhatsApp message, then the lead form.
 The site's problem is not tone — the copy reads well and the Hebrew is clean. The five service pages
 cleared their 450-word floor in 2026-08 (`serviceDepth` in `lib/site.ts`), `/faq/` carries two citable
 tables, the `/guides/` hub opened 2026-09-06 with four articles (`lib/articles/`), and the **job-page
-layer** (`/services/<pillar>/<job>/`, `lib/jobs/`) opened 2026-10-24 with four pages. Your next
+layer** (`/services/<pillar>/<job>/`, `lib/jobs/`) opened 2026-10-24 with four pages; S2
+(2026-10-26, not deployed) added three guides and three job pages — 7 of each today. Your next
 targets are **more job pages and guides from the approved SEO plan**, **city content only once the
 city gates are met**, and **sharper differentiation** between wall-sawing and floor/ceiling-sawing.
 Substance, not polish.
@@ -71,8 +72,9 @@ and fill it with Edit.
 
 **Bylines.** The only author is the owner, אור שוורץ — never invent one. And **a page carries "מאת אור
 שוורץ" only after he has read and approved it.** He agreed on 2026-10-25 to approve each page under
-his name, and that day he approved the 4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and
-the 5 service pages. **Every new page still needs its own approval.** On a job page that is the
+his name, and that day he approved the 4 S1 job pages (`ownerApproved: "2026-10-25"`), the first 4
+guides and the 5 service pages. The 6 S2 pages (2026-10-26) ship unsigned until he reads them.
+**Every new page still needs its own approval.** On a job page or a guide that is the
 `ownerApproved: "yyyy-mm-dd"` field: leave it unset unless that page's approval, given after he read
 it, is logged in the byline sign-off log in `docs/business-facts.md` §J. Without it the page ships
 with its dates and no name, and its schema carries no `author` — that is correct, not a gap to fill.

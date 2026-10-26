@@ -34,9 +34,9 @@ owner.
    ceiling has lifted.
 2. **Answer blocks.** Does each page targeting a question open with a 40–60 word self-contained
    answer under a question-form heading? Since waves 2–4: all 5 service pages plus `/faq/`,
-   `/service-areas/`, `/pricing/`, `/about/` and `/services/` do; the 4 guides and the 4 job pages
-   (2026-10-24) open with one by construction — on a job page its first sentence must also state the
-   scope. Audit for regressions and for any new page that skips it.
+   `/service-areas/`, `/pricing/`, `/about/` and `/services/` do; the 7 guides and the 7 job pages
+   (3 of each added in S2, 2026-10-26) open with one by construction — on a job page its
+   first sentence must also state the scope. Audit for regressions and for any new page that skips it.
 3. **Extractability.** Is the answer in the HTML at first paint, not behind an accordion, a tab, or a
    client-side fetch? `components/Faq.tsx` passes — native `<details>`, every answer ships in the DOM
    unconditionally. Check anything new against the same bar.
@@ -48,15 +48,17 @@ owner.
    `dateModified` from `routeUpdated` (real content dates, never build time) and the same date renders
    visibly as `עודכן: dd/mm/yyyy` in an LTR-isolated `<time>`. Service pages carry a `WebPage` node
    with `author: {@id #owner}`, emit the `Person` node (אור שוורץ, בעלים) on the same page, and render
-   a visible byline (`components/Byline.tsx`). The 4 guides (since 2026-09-06) carry `Article` with
-   `datePublished`, the byline and `author`. **Job pages carry their dates and no byline until the
-   owner approves each one** (`ownerApproved`, set only after he has read that page and logged in
-   business-facts §J). He approved the 4 current job pages, the 4 guides and the 5 service pages on
-   2026-10-25, so all of them are signed; a **new** unsigned page is correct, not a gap; a name on a
-   page he never approved is the finding. Flag a date that moved
+   a visible byline (`components/Byline.tsx`). The 7 guides carry `Article` with `datePublished`;
+   the byline and `author` follow approval. **Job pages and guides carry their dates and no byline
+   until the owner approves each one** (`ownerApproved`, set only after he has read that page and
+   logged in business-facts §J). He approved the 4 S1 job pages, the first 4 guides and the 5
+   service pages on 2026-10-25, so those 13 are signed; the 6 S2 pages (3 jobs, 3 guides, built
+   2026-10-26) ship unsigned until he reads them. A **new** unsigned page is correct, not a gap; a
+   name on a page he never approved is the finding. Flag a date that moved
    without a content change, or an `author` without a matching byline.
 6. **`llms.txt`.** Live at `/llms.txt` since 2026-08-31 (backlog §6.4): what the business does, the 5
-   services, the 4 job pages and 4 guides (since 2026-10-24), the 14 areas, contact and hours,
+   services, the job pages and guides (since 2026-10-24; 7 of each since 2026-10-26), the 14 areas,
+   contact and hours,
    canonical URLs — and it
    deliberately omits every 🔶 claim, states that the site carries no ratings and **publishes no
    prices**, so an assistant cannot invent either. A project count, insurance or a founding year in it
@@ -66,22 +68,24 @@ owner.
    `lib/articles` and `lib/jobs`; report drift or any 🔶 claim that crept in.
 7. **Citable substance.** Is there anything here an assistant would prefer over a competitor? Today:
    `/faq/` carries two genuinely citable tables (ניסור מול שבירה בפטישון, method selection), the safety
-   group answers the קונסטרוקטור question directly, four guides answer the trade's core questions, and
-   four job pages each carry one decision table. Cost is answered with **what drives it** — `/pricing/`
+   group answers the קונסטרוקטור question directly, seven guides answer the trade's core and legal
+   questions, and seven job pages each carry one decision table. Cost is answered with **what drives it** — `/pricing/`
    and each job's "ממה מורכב המחיר" — and **never with a figure** (owner decision 2026-10-22); don't
    recommend publishing one. One pricing fact is confirmed and citable: drilling is priced **per
    hole, with no minimum charge** (owner, 2026-10-25). Removal of the cut concrete is **not**
    included on every job — an answer that says "פינוי כלול" is wrong. The open edge is **cited official sources on legal questions** (permit,
    noise hours, ממ״ד rules): each rule with its conditions, who decides, the official link and the "נכון
-   ל-" date (`components/SourcesList.tsx`). The ממ״ד guide and the existing-ממ״ד job page are
-   unblocked since 2026-10-25 (the owner confirmed drilling into and cutting existing ממ״ד walls):
-   both state Home Front Command's rules with the oref.org.il link and HFC as the decider, name no
-   passage system (he uses an HFC-approved one but did not name it), and never interpret the bio's
-   "כולל ממ״דים". Still missing: the disc-vs-wire threshold as a number from a
-   primary source, and the noise-hours and exterior-wall-permit guides.
+   ל-" date (`components/SourcesList.tsx`). The ממ״ד guide and the existing-ממ״ד job page were
+   unblocked on 2026-10-25 (the owner confirmed drilling into and cutting existing ממ״ד walls) and
+   built in S2 on 2026-10-26 (`/guides/mamad-drilling/`, `/services/core-drilling/mamad/` — unsigned,
+   not deployed): both state Home Front Command's rules with the oref.org.il link and HFC as the
+   decider, name no passage system (he uses an HFC-approved one but did not name it), and never
+   interpret the bio's "כולל ממ״דים". The noise-hours and exterior-wall-permit guides were built the
+   same day (unsigned, not deployed). Still missing: the disc-vs-wire threshold as a number from a
+   primary source.
 8. **Structured data as machine context.** `Service`, `FAQPage`, `WebPage`/`Person` and `Article` are
-   what let an assistant resolve facts without parsing prose. `FAQPage` ships on exactly 14 routes
-   (`/faq/` + 5 services + 4 guides + 4 job pages; deliberately not `/` or `/pricing/`).
+   what let an assistant resolve facts without parsing prose. `FAQPage` ships on exactly 20 routes
+   (`/faq/` + 5 services + 7 guides + 7 job pages; deliberately not `/` or `/pricing/`).
    Cross-reference `schema-auditor` findings rather than duplicating them.
 
 ## Method

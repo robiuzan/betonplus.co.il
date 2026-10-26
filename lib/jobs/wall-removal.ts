@@ -23,7 +23,7 @@ export const wallRemoval: Job = {
     "קיר תומך או מחיצה, צנרת בקיר המטבח, היתר ופינוי הבטון — מה בודקים לפני שמורידים קיר.",
   whatsappText: "היי, הגעתי מהעמוד הורדת קיר בטון בדירה באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-24",
-  dateModified: "2026-10-25",
+  dateModified: "2026-10-26",
   ownerApproved: "2026-10-25",
   blocks: [
     {
@@ -156,8 +156,12 @@ export const wallRemoval: Job = {
       ],
     },
     {
-      kind: "paragraph",
-      text: "הניסור נשמע בקומות הסמוכות, והחתכים בקו התקרה ובקו הרצפה נשמעים גם בדירות שמעל ומתחת. לכן עובדים בשעות המותרות לעבודה רועשת לפי תקנות למניעת מפגעים (מניעת רעש), התשנ״ג–1992 ולפי חוקי העזר של הרשות המקומית, ומיידעים מראש את ועד הבית ואת השכנים מעל, מתחת ומהצד.",
+      kind: "paragraphLinks",
+      parts: [
+        "הניסור נשמע בקומות הסמוכות, והחתכים בקו התקרה ובקו הרצפה נשמעים גם בדירות שמעל ומתחת. לכן עובדים בשעות המותרות לעבודה רועשת לפי תקנות למניעת מפגעים (מניעת רעש), התשנ״ג–1992 ולפי חוקי העזר של הרשות המקומית, ומיידעים מראש את ועד הבית ואת השכנים מעל, מתחת ומהצד. השעות עצמן, בתקנות ובחוקי העזר של כמה ערים במרכז, במדריך ",
+        { text: "עד איזו שעה מותר לקדוח ולנסר בטון", href: "/guides/noise-hours/" },
+        ".",
+      ],
     },
     { kind: "heading", level: 2, text: "לאן הולך הבטון אחרי הריסת קיר בטון?" },
     {
@@ -266,5 +270,10 @@ export const wallRemoval: Job = {
     "wall-sawing/window-opening",
     "core-drilling/air-conditioner",
   ],
-  relatedGuides: ["sawing-vs-demolition", "opening-and-stability", "engineer-approval"],
+  relatedGuides: [
+    "sawing-vs-demolition",
+    "opening-and-stability",
+    "noise-hours",
+    "engineer-approval",
+  ],
 };

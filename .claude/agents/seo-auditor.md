@@ -21,12 +21,13 @@ metadata or rebuild the export.
   job page type).
 - The export: `out/**/index.html`, `out/sitemap.xml`, `out/robots.txt`.
 - `lib/site.ts` (`services` ×5, `staticRoutes` ×10 incl. `/guides/`, `routeUpdated`, `serviceAreas`
-  ×14 typed `ServiceArea[]`, `relatedServices`, `serviceDepth`), `lib/articles/` (4 guides),
-  `lib/jobs/` (4 job pages under `/services/<pillar>/<job>/`) and `app/sitemap.ts` → the set of
-  routes that must exist. The sitemap is **derived**: 10 static + 5 services + 4 guides + 4 jobs =
-  **23 URLs** (19 before the job pages); `/thank-you/` is noindex and deliberately absent. The export
-  holds **26 `index.html`** files (23 content routes + `/thank-you/` + `/404/` + `/_not-found/`) — **27
-  `.html` files** counting `out/404.html`.
+  ×14 typed `ServiceArea[]`, `relatedServices`, `serviceDepth`), `lib/articles/` (7 guides),
+  `lib/jobs/` (7 job pages under `/services/<pillar>/<job>/`) and `app/sitemap.ts` → the set of
+  routes that must exist. The sitemap is **derived**: 10 static + 5 services + 7 guides + 7 jobs =
+  **29 URLs** (19 before the job pages, 23 before S2 added three guides and three jobs on
+  2026-10-26); `/thank-you/` is noindex and deliberately absent. The export holds **32
+  `index.html`** files (29 content routes + `/thank-you/` + `/404/` + `/_not-found/`) — **33 `.html`
+  files** counting `out/404.html`.
 - The build gates: `postbuild` runs `scripts/check-titles.mjs` (fails on a doubled brand, a missing
   `<title>` or an unexpected duplicate), `scripts/check-links.mjs` (fails on any internal link to a
   page that is not in the export) and the live-kit `check-live-out`. `npm run check:depth` (manual,
@@ -40,8 +41,9 @@ metadata or rebuild the export.
    title mechanisms coexist here — static pages, guides **and job pages** use the layout `template`
    (job `metaTitle` is bare), service (pillar) pages use `absoluteTitle: true` with a brand-bearing
    `metaTitle`. Both are valid; **mixing them is the bug**. The historical `/about/` doubled title was
-   fixed 2026-08-17 and `check-titles.mjs` now guards it. The longest rendered titles are the two
-   question-form guides at 56 characters (measured 2026-10-24) — re-measure rather than repeat it.
+   fixed 2026-08-17 and `check-titles.mjs` now guards it. The longest rendered titles are two job
+   pages — `core-drilling/air-conditioner` at 58 characters and `core-drilling/dryer-vent` at 57
+   (measured 2026-10-26) — re-measure rather than repeat it.
    The homepage title legitimately appears on `/`, `/404/` and `/_not-found/`.
    **Search-language titles shipped 2026-10-24 (wave 0)** — the old titles must not come back (they
    are kept in `docs/keyword-map.md` for a deliberate rollback only):
@@ -63,8 +65,8 @@ metadata or rebuild the export.
    indexable content route carries a 150–160-character description that includes the phone, job
    pages included; `/privacy/` and `/accessibility/` are shorter legal pages by design and
    `/thank-you/` is noindex. Report drift from that state.
-3. **One H1 per page**, matched to intent, heading order unbroken. Expected correct on all 24 H1
-   routes (23 indexable + the noindex `/thank-you/`) — report any regression as High. On a job page
+3. **One H1 per page**, matched to intent, heading order unbroken. Expected correct on all 30 H1
+   routes (29 indexable + the noindex `/thank-you/`) — report any regression as High. On a job page
    the H1 is the searched phrase the page owns (keyword-map ownership table).
 4. **Canonicals.** One self-referencing `<link rel="canonical">` per content route, trailing slash.
    Only `/404/` and `/_not-found/` may lack one.

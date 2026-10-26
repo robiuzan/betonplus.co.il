@@ -98,15 +98,17 @@ sourced answer. What this site offers an assistant today, and what is still wort
   with no minimum charge** ("מחיר לכל קידוח, ללא מינימום הזמנה") — the sawing unit stays in trade
   wording until the owner names it.
 - ✅ **ניסור מול הריסה**, **קידוח יבש מול רטוב**, **מתי צריך אישור קונסטרוקטור**, **פתח ויציבות** — the
-  four guides.
-- ✅ **Job-specific answers** — four job pages, each with one decision table.
+  first four guides; S2 (2026-10-26, not deployed) added **היתר לפתח בקיר חיצוני**, **קידוח בקיר
+  ממ״ד** and **שעות עבודה רועשת** — seven guides.
+- ✅ **Job-specific answers** — seven job pages (three added in S2), each with one decision table.
 - **Cited official sources on legal questions** — the edge competitors leave open: no competitor we
   deep-read cites official sources on legal questions (competitor research 2026-10-22/24, WebSearch
   tool / Google autocomplete, not a Google.co.il SERP). A permit, noise or
   ממ״ד answer that states the rule **with its conditions**, says **who decides** and links the
-  official text is the citable answer. The ממ״ד guide and job page are unblocked since 2026-10-25
-  (the owner confirmed drilling into and cutting existing ממ״ד walls): Home Front Command's rules
-  with the oref.org.il link, HFC as the decider, no passage system named (he uses an HFC-approved
+  official text is the citable answer. The ממ״ד guide and job page were unblocked on 2026-10-25
+  (the owner confirmed drilling into and cutting existing ממ״ד walls) and built in S2 on 2026-10-26,
+  together with the permit and noise-hours guides (all four cite sources; unsigned, not deployed).
+  The ממ״ד pages carry Home Front Command's rules with the oref.org.il link, HFC as the decider, no passage system named (he uses an HFC-approved
   one but did not name it), and no reading of the bio's "כולל ממ״דים".
 - **דיסק מול כבל יהלום** — the thickness threshold where a disc saw stops being an option.
 - What goes wrong: cutting into rebar, hitting a live conduit, cracking at the corner of an opening.
@@ -124,26 +126,26 @@ official text (Nevo or the Knesset legislation database, oref.org.il, gov.il, a 
 maker's manual — never a competitor or a directory), and the fixed line **"מידע כללי ולא ייעוץ משפטי,
 נכון ל-dd/mm/yyyy"** with the deciding bodies named (הוועדה המקומית, פיקוד העורף, האסיפה הכללית). The
 date is the page's `dateModified`, so re-checking the rules means bumping that date. The job route
-renders the block whenever a job sets `sources`; the guide route does not render `Article.sources`
-yet — wire `<SourcesList>` into
-`app/guides/[slug]/page.tsx` the first time a guide cites one. The sentence in the body still carries
+renders the block whenever a job sets `sources`, and since S2 (2026-10-26) `app/guides/[slug]/page.tsx`
+renders `Article.sources` the same way — the three S2 guides cite theirs. The sentence in the body still carries
 its own conditions and decider; the block is the evidence, not a substitute
 (`docs/content-standards.md` §6).
 
 ## Freshness and authorship
 
 Assistants discount undated, unattributed content. ✅ Every page node carries `dateModified` with a
-visible `עודכן:` line (2026-08-31); service pages and articles carry a visible byline (`components/Byline.tsx`)
+visible `עודכן:` line (2026-08-31); service pages and approved articles carry a visible byline (`components/Byline.tsx`)
 with `author: {@id #owner}` and the owner's `Person` node (2026-09-06); articles carry `datePublished`
 too. The named person is **אור שוורץ, בעלים** — `owner` in `lib/site.ts`, consented (business-facts §A).
 No second person exists; **never invent an author**; a fabricated byline is a worse trust signal than
 an absent one — and this repo shipped three fabricated customers once (removed 2026-08-17).
 
-**A byline means the owner approved the page.** Job pages show `פורסם` / `עודכן` dates and **no
-name** until he has read and approved each one (`ownerApproved` in `lib/jobs/<slug>.ts`, logged in
-business-facts §J); only then do the byline, `author` and `Person` appear together. He reviewed the
-4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and the 5 service pages on 2026-10-25;
-**every new page still needs its own approval date**. An honest unsigned page beats a name he never
+**A byline means the owner approved the page.** Job pages and guides show `פורסם` / `עודכן` dates
+and **no name** until he has read and approved each one (`ownerApproved` in `lib/jobs/<slug>.ts` or
+`lib/articles/<slug>.ts`, logged in business-facts §J); only then do the byline, `author` and
+`Person` appear together. He reviewed the 4 S1 job pages (`ownerApproved: "2026-10-25"`), the first
+4 guides and the 5 service pages on 2026-10-25 — 13 signed pages; the 6 S2 pages (3 jobs, 3 guides,
+2026-10-26) ship unsigned until he reads them. **Every new page still needs its own approval date**. An honest unsigned page beats a name he never
 saw.
 
 ## Entity consistency
@@ -157,7 +159,7 @@ schema, the visible copy, and every off-site profile once they exist. See `/loca
 ✅ Shipped 2026-08-31, live as `text/plain`. A plain-language map at `public/llms.txt` — who the business is, what it does, the service and area
 lists, canonical URLs for the key answers, and contact. Keep it short and factual; it is a pointer
 file, not a second website. Gate 1 is currently open, so this is now worth shipping (backlog §6.4).
-Since 2026-10-24 it lists the 4 job pages and the 4 guides and tells answer engines that **the site
+Since 2026-10-24 it lists the job pages and the guides (7 of each since 2026-10-26) and tells answer engines that **the site
 publishes no prices**
 (so none may be attributed to it). It lists pages by hand: every new job page or guide needs its line
 there, grouped by pillar / job / guide — a page missing from it is drift.
@@ -169,8 +171,8 @@ there, grouped by pillar / job / guide — a page missing from it is drift.
 - [ ] Answers ship in the HTML at first paint.
 - [ ] Each answer is comprehensible with zero surrounding context.
 - [ ] At least one comparison or spec table exists that a competitor doesn't have.
-- [ ] Articles carry `datePublished`, `dateModified` and a real named author; job pages carry their
-      dates and a name only once the owner approved them.
+- [ ] Articles and job pages carry their dates, and a real named author only once the owner
+      approved them.
 - [ ] Every legal statement carries its conditions and its decider, and the page lists its official
       sources with the "מידע כללי ולא ייעוץ משפטי, נכון ל-…" line.
 - [ ] `public/llms.txt` published, accurate, and listing every guide and job page.

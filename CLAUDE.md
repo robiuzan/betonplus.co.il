@@ -18,8 +18,9 @@
 - **Hours:** ראשון–חמישי 07:00–18:00, שישי 07:00–13:00.
 - **Service area:** גוש דן והמרכז. 5 services, 14 named areas (typed `ServiceArea[]` with Hebrew
   slugs reserved for the silo) — **no location pages exist yet**. Under the 5 pillars sits a **job
-  layer** (`/services/<pillar>/<job>/`) — 4 job pages built 2026-10-24 on branch
-  `seo-job-pages-wave-1`, not deployed (roadmap Sprint 9).
+  layer** (`/services/<pillar>/<job>/`) — 7 job pages on branch `seo-job-pages-wave-1`, not deployed
+  (roadmap Sprint 9): 4 built 2026-10-24 and signed, 3 drilling jobs (`core-drilling/mamad`,
+  `dryer-vent`, `range-hood`) built 2026-10-26 with 3 S2 guides, unsigned until the owner reads them.
 - **Also does (owner, 2026-10-22):** quiet hydraulic demolition, elevator shafts in existing
   buildings, the opening for a **new** ממ״ד, concrete core samples, anchor drilling. **Does not do**
   asphalt or floor-joint sawing. **Also confirmed (owner, 2026-10-25):** drilling into and cutting
@@ -262,8 +263,9 @@ See the `rtl-hebrew` skill for the full rule set.
   owner has approved that page, logged in [docs/business-facts.md](docs/business-facts.md) §J. He
   agreed on 2026-10-25 to approve each page under his name and the same day reviewed every page that
   carries it — the 4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and the 5 service pages.
-  Job pages switch the byline with `ownerApproved`; **every new page still needs its own approval
-  date**, set only after he has read that page — until then it ships with dates only.
+  Job pages and guides switch the byline with `ownerApproved`; **every new page still needs its own
+  approval date**, set only after he has read that page — until then it ships with dates only (the 6
+  S2 pages of 2026-10-26 ship that way).
 - **Canonicals:** self-referencing, trailing slash, emitted by `pageMetadata()` in `lib/seo.ts`. Every
   content route has one; only `/404/` and `/_not-found/` do not, which is correct.
 - **JSON-LD** is built with `@ishub/site-kit/seo` via `lib/seo.ts` — `localBusinessJsonLd`,

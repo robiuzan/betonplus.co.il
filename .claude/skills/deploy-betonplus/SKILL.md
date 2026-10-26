@@ -89,8 +89,9 @@ curl -o /dev/null -w '%{http_code}\n' "https://www.googletagmanager.com/gtm.js?i
 
 Check: the page is the new build; the title carries the brand exactly once; `robots.txt` matches the
 intended AI-crawler stance (**Cloudflare prepends a managed block** — see `/aeo-answer-content`); the
-sitemap lists 19 URLs up to the wave-0 deploy and **23** once the job pages ship (14 before the
-guides hub); GTM returns 200; and any new `public/_headers` entries actually appear in the response
+sitemap lists 19 URLs since the wave-0 deploy (2026-10-25) and **29** once this branch ships with
+all seven job pages and seven guides (23 with only the four S1 job pages; 14 before the guides
+hub); GTM returns 200; and any new `public/_headers` entries actually appear in the response
 (`/web-security-headers`). After the deploy that carries the old-WordPress 301s, curl one redirect
 per target and `/reviews/` (`/qa-build-gate` §13), check each new job URL answers 200, and request
 indexing in Search Console.
@@ -98,8 +99,9 @@ indexing in Search Console.
 **Deploy order for the 2026-10 SEO work** (each step needs the user's OK): wave 0 first, alone, after
 a Search Console export (page × query + indexing) — since 2026-10-25 wave 0 also carries the
 false-claim removals and the removal/pricing fixes, **without the job pages**; the job pages a few
-days later. The owner approved all four on 2026-10-25 (`ownerApproved`, business-facts §J); any job
-page added after that ships signed only once its own approval is logged — otherwise unsigned.
+days later. The owner approved the four S1 job pages on 2026-10-25 (`ownerApproved`, business-facts §J); any
+job page or guide added after that ships signed only once its own approval is logged — otherwise
+unsigned, as the six S2 pages (three jobs, three guides, built 2026-10-26) are today.
 
 ## Rollback
 

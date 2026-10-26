@@ -19,7 +19,8 @@ cover.**
 hardcodes as `` `${m.url}/#business` `` (`@ishub/site-kit/src/seo/index.ts:98`) — `#website`, `#owner`
 (the `Person`), `<canonical>#page` on every page-type node (`WebPage` on the service pages,
 `CollectionPage` on `/services/`, `/service-areas/` and `/guides/`, `AboutPage`, `ContactPage`; the job
-pages add a `WebPage` each) and `<canonical>#article` on the four articles. `Service`, `FAQPage` and
+pages add a `WebPage` each) and `<canonical>#article` on the articles (seven on the 2026-10-26
+build). `Service`, `FAQPage` and
 `BreadcrumbList` nodes carry no `@id` at all.
 
 The two rows marked _target_ below are not built. Adopting them means extending the kit builders —
@@ -42,30 +43,33 @@ are ASCII, so escaping is a non-issue here — but keep the property if a Hebrew
 
 ## 2. Node per route type
 
-| Route                         | Emit                                                                                                                                                                                                           | Today                                                                                                                                                            |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                           | `GeneralContractor` + `WebSite`                                                                                                                                                                                | ✅ both (WebSite added 2026-08-17). `FAQPage` removed 2026-09-01 — never re-add it here (backlog §4.2)                                                           |
-| `/services/{slug}/`           | `Service` + `WebPage` (`author`, `dateModified`) + `Person` + `BreadcrumbList` + `FAQPage`                                                                                                                     | ✅ all five (per-service FAQPage 2026-08-17, author 2026-09-06)                                                                                                  |
-| `/services/{slug}/{job}/`     | `Service` (kit builder, explicit absolute `url`) + `WebPage` (`dateModified` from the job; `author` only once `ownerApproved` is set) + `Person` (only when approved) + `BreadcrumbList` (4 items) + `FAQPage` | 🟡 4 pages built 2026-10-24 on branch `seo-job-pages-wave-1`, not deployed. All 4 owner-approved 2026-10-25 (`ownerApproved`) → `author` + `Person` on each (§7) |
-| `/services/`                  | `CollectionPage` + `BreadcrumbList`                                                                                                                                                                            | ✅ both (2026-08-25)                                                                                                                                             |
-| `/pricing/`                   | `BreadcrumbList`                                                                                                                                                                                               | ✅. `OfferCatalog` **not planned** — no prices are published (owner decision 2026-10-22, backlog §4.3). `FAQPage` removed 2026-09-01                             |
-| `/faq/`                       | `FAQPage` + `BreadcrumbList`                                                                                                                                                                                   | ✅ both                                                                                                                                                          |
-| `/service-areas/`             | `CollectionPage` + `BreadcrumbList`                                                                                                                                                                            | ✅ both (2026-08-25)                                                                                                                                             |
-| `/about/`                     | `AboutPage` + `Person` + `BreadcrumbList`                                                                                                                                                                      | ✅ all three                                                                                                                                                     |
-| `/contact/`                   | `ContactPage` + `BreadcrumbList`                                                                                                                                                                               | ✅ both (2026-08-25)                                                                                                                                             |
-| `/reviews/`                   | — route **removed 2026-08-17** (fabricated testimonials); 301 via `public/_redirects`                                                                                                                          | ✅ gone; still **never** `Review`/`AggregateRating` without a source (§4)                                                                                        |
-| `/thank-you/`                 | nothing — noindex conversion page                                                                                                                                                                              | ✅ intentionally bare                                                                                                                                            |
-| `/privacy/` `/accessibility/` | `BreadcrumbList`                                                                                                                                                                                               | ✅                                                                                                                                                               |
-| `/locations/{slug}/` (wave 3) | `Service` + `areaServed` + `BreadcrumbList`                                                                                                                                                                    | — silo doesn't exist (gated — roadmap Sprint 9)                                                                                                                  |
-| `/guides/`                    | `CollectionPage` + `BreadcrumbList`                                                                                                                                                                            | ✅ both (2026-09-06)                                                                                                                                             |
-| `/guides/{slug}/`             | `Article` + `Person` + `BreadcrumbList` + `FAQPage` (from the `faq` block)                                                                                                                                     | ✅ shipped 2026-09-06 (`articleJsonLd()` in `lib/seo.ts`)                                                                                                        |
+| Route                         | Emit                                                                                                                                                                                                           | Today                                                                                                                                                                                                                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                           | `GeneralContractor` + `WebSite`                                                                                                                                                                                | ✅ both (WebSite added 2026-08-17). `FAQPage` removed 2026-09-01 — never re-add it here (backlog §4.2)                                                                                                                                                                                                |
+| `/services/{slug}/`           | `Service` + `WebPage` (`author`, `dateModified`) + `Person` + `BreadcrumbList` + `FAQPage`                                                                                                                     | ✅ all five (per-service FAQPage 2026-08-17, author 2026-09-06)                                                                                                                                                                                                                                       |
+| `/services/{slug}/{job}/`     | `Service` (kit builder, explicit absolute `url`) + `WebPage` (`dateModified` from the job; `author` only once `ownerApproved` is set) + `Person` (only when approved) + `BreadcrumbList` (4 items) + `FAQPage` | 🟡 7 pages on branch `seo-job-pages-wave-1`, not deployed. The 4 S1 pages (built 2026-10-24) owner-approved 2026-10-25 (`ownerApproved`) → `author` + `Person` on each; the 3 S2 pages (`core-drilling/mamad`, `dryer-vent`, `range-hood`, built 2026-10-26) unsigned → no `author`, no `Person` (§7) |
+| `/services/`                  | `CollectionPage` + `BreadcrumbList`                                                                                                                                                                            | ✅ both (2026-08-25)                                                                                                                                                                                                                                                                                  |
+| `/pricing/`                   | `BreadcrumbList`                                                                                                                                                                                               | ✅. `OfferCatalog` **not planned** — no prices are published (owner decision 2026-10-22, backlog §4.3). `FAQPage` removed 2026-09-01                                                                                                                                                                  |
+| `/faq/`                       | `FAQPage` + `BreadcrumbList`                                                                                                                                                                                   | ✅ both                                                                                                                                                                                                                                                                                               |
+| `/service-areas/`             | `CollectionPage` + `BreadcrumbList`                                                                                                                                                                            | ✅ both (2026-08-25)                                                                                                                                                                                                                                                                                  |
+| `/about/`                     | `AboutPage` + `Person` + `BreadcrumbList`                                                                                                                                                                      | ✅ all three                                                                                                                                                                                                                                                                                          |
+| `/contact/`                   | `ContactPage` + `BreadcrumbList`                                                                                                                                                                               | ✅ both (2026-08-25)                                                                                                                                                                                                                                                                                  |
+| `/reviews/`                   | — route **removed 2026-08-17** (fabricated testimonials); 301 via `public/_redirects`                                                                                                                          | ✅ gone; still **never** `Review`/`AggregateRating` without a source (§4)                                                                                                                                                                                                                             |
+| `/thank-you/`                 | nothing — noindex conversion page                                                                                                                                                                              | ✅ intentionally bare                                                                                                                                                                                                                                                                                 |
+| `/privacy/` `/accessibility/` | `BreadcrumbList`                                                                                                                                                                                               | ✅                                                                                                                                                                                                                                                                                                    |
+| `/locations/{slug}/` (wave 3) | `Service` + `areaServed` + `BreadcrumbList`                                                                                                                                                                    | — silo doesn't exist (gated — roadmap Sprint 9)                                                                                                                                                                                                                                                       |
+| `/guides/`                    | `CollectionPage` + `BreadcrumbList`                                                                                                                                                                            | ✅ both (2026-09-06)                                                                                                                                                                                                                                                                                  |
+| `/guides/{slug}/`             | `Article` (`author` only once `ownerApproved` is set) + `Person` (only when approved) + `BreadcrumbList` + `FAQPage` (from the `faq` block)                                                                    | ✅ 4 shipped 2026-09-06 (`articleJsonLd()` in `lib/seo.ts`), owner-approved 2026-10-25 → `author` + `Person`. 🟡 3 S2 guides built 2026-10-26, not deployed, unsigned → `Article` without `author`, no `Person`                                                                                       |
 
-**Counts.** Verified on the export on disk 2026-10-24 (built before the job route): 20 routes (19
-indexable + `/thank-you/`), `BreadcrumbList` on **18**, `FAQPage` on **10** (`/faq/` + 5 service pages + 4 guides), 19
-sitemap URLs. **Expected once the four job pages are built:** 27 HTML files (was 23), 23 sitemap URLs,
-`BreadcrumbList` on **22** (every content route except `/` and `/thank-you/`), `FAQPage` on **14**
-(`/faq/` + 5 pillars + 4 guides + 4 jobs — never `/` or `/pricing/`). Re-count with §8 after every
-batch of new pages.
+**Counts.** Verified on the export on disk 2026-10-26 (the S2 build, 7 job pages + 7 guides): 33 HTML
+files (27 with the four S1 job pages alone, 23 before them), 29 sitemap URLs, 30 routes with an H1
+(29 indexable + `/thank-you/`), `BreadcrumbList` on **28** (every content route except `/` and
+`/thank-you/`), `FAQPage` on **20** (`/faq/` + 5 pillars + 7 guides + 7 jobs — never `/` or
+`/pricing/`), `Person` (`#owner`) on **14** (the 13 signed pages — 5 pillars, 4 guides, 4 jobs — plus
+`/about/`), `Article` on 7, `Service` on 12 (5 pillars + 7 jobs). Before the job route (2026-10-24):
+20 routes (19 indexable + `/thank-you/`), `BreadcrumbList` on 18, `FAQPage` on 10, 19 sitemap URLs;
+with the four S1 job pages: 23 sitemap URLs, `BreadcrumbList` on 22, `FAQPage` on 14. Re-count with
+§8 after every batch of new pages.
 
 `CollectionPage` / `AboutPage` / `ContactPage` shipped 2026-08-25 (backlog §4.4). `OfferCatalog` is
 not planned while no prices are published — the owner decided on 2026-10-22 that the site shows no
@@ -112,7 +116,7 @@ Route both to [business-facts.md](business-facts.md), don't invent values.
    figure ever returns by a new owner decision, an `Offer` price must equal the visible figure. Never
    mark up hidden content.
 3. **`FAQPage` only where FAQs are visible, and one URL per Q&A set.** It ships on `/faq/`, the five
-   pillars, the four guides and each job page — each with its own visible set, derived from the same
+   pillars, each guide and each job page — each with its own visible set, derived from the same
    data that renders it. `/` and `/pricing/` stay unmarked since 2026-09-01 (backlog §4.2): marking up
    the same questions on three URLs made them compete for one entity. Keep the unconditional rendering
    in `components/Faq.tsx` — an accordion that conditionally renders would disqualify the markup.
@@ -125,11 +129,12 @@ Route both to [business-facts.md](business-facts.md), don't invent values.
    roster first.
 7. **`author` follows the visible byline.** A page carries `author` → `#owner` and the `Person` node
    only when it renders "מאת אור שוורץ" — and since 2026-10-24 a new page renders it only after the
-   owner has approved that page ([business-facts.md](business-facts.md) §J). On job pages one field,
-   `ownerApproved`, switches the byline, `author` and `Person` together, so they cannot disagree. The
-   owner agreed on 2026-10-25 (Q9) to approve each page under his name and reviewed the four job
-   pages that day, so all four carry `ownerApproved: "2026-10-25"`. A **new** job page gets
-   `ownerApproved` only with its own dated approval.
+   owner has approved that page ([business-facts.md](business-facts.md) §J). On job pages — and on
+   guides since 2026-10-26 — one field, `ownerApproved`, switches the byline, `author` and `Person`
+   together, so they cannot disagree. The owner agreed on 2026-10-25 (Q9) to approve each page under
+   his name and reviewed the four S1 job pages and the four guides that day, so all eight carry
+   `ownerApproved: "2026-10-25"`. The six S2 pages (three jobs, three guides, 2026-10-26) carry none
+   yet. A **new** page gets `ownerApproved` only with its own dated approval.
 
 ---
 
@@ -159,17 +164,18 @@ graph. Add `kind` and `prefixed` to the location entries before building the sil
 ## 6. Article schema (shipped 2026-09-06)
 
 `Article` with `headline`, `description`, `image`, `datePublished`, `dateModified`, `author`
-(`@id` → `#owner`, a `Person` with a **real** name), `publisher` (`@id` → `#business`),
+(`@id` → `#owner`, a `Person` with a **real** name — only once `ownerApproved` is set), `publisher` (`@id` → `#business`),
 `mainEntityOfPage`. Plus `BreadcrumbList` (`בית › מדריכים › {title}`) and `FAQPage` derived from the
 article's own FAQ block, so the schema cannot drift from the copy.
 
 The author is אור שוורץ, the owner (business-facts §A). He agreed on 2026-10-25 to approve each page
-under his name (Q9) and reviewed the four guides the same day (business-facts §J). A new article is
-signed only after its own logged approval. Never invent a byline.
+under his name (Q9) and reviewed the four guides that existed the same day (business-facts §J). A new
+article is signed only after its own logged approval — the three S2 guides (2026-10-26) ship
+`Article` without `author` and no `Person` until then. Never invent a byline.
 
 ---
 
-## 7. Job-page schema (built 2026-10-24, not deployed)
+## 7. Job-page schema (built 2026-10-24 and 2026-10-26, not deployed)
 
 `app/services/[slug]/[job]/page.tsx` emits, per job:
 
@@ -179,7 +185,8 @@ signed only after its own logged approval. Never invent a byline.
   as every other `Service` node.
 - **`WebPage`** via `webPageJsonLd(path, …, { author, dateModified })` — `dateModified` from the
   job's own field (`PageNodeOptions.dateModified`), the same date the visible line and the sitemap
-  use. `author` only when `ownerApproved` is set (all 4 since 2026-10-25).
+  use. `author` only when `ownerApproved` is set (the 4 S1 pages since 2026-10-25; the 3 S2 pages
+  not yet).
 - **`Person`** (`#owner`) — only when `ownerApproved` is set, so the `author` reference resolves
   in-page.
 - **`BreadcrumbList`** — 4 items: בית › שירותים › the pillar › the job, matching the visible trail.
@@ -196,11 +203,11 @@ job videos (none exist).
 # every deep page carries JSON-LD
 grep -rL 'application/ld+json' out --include=index.html
 
-# breadcrumbs everywhere they should be — expect 22 with the four job pages (18 before them):
-# every content route except / and /thank-you/
+# breadcrumbs everywhere they should be — expect 28 with seven job pages and seven guides
+# (22 with the four S1 job pages, 18 before them): every content route except / and /thank-you/
 grep -rl 'BreadcrumbList' out --include=index.html | wc -l
 
-# FAQPage — expect 14: /faq/ + 5 pillars + 4 guides + 4 jobs; never / or /pricing/
+# FAQPage — expect 20: /faq/ + 5 pillars + 7 guides + 7 jobs; never / or /pricing/
 grep -rl '"FAQPage"' out --include=index.html | wc -l
 
 # job pages: 4 breadcrumb items each (expect 4 per file)

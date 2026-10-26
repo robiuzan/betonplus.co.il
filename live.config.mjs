@@ -20,7 +20,15 @@ const config = {
    * `<div data-live-calm-page hidden />` (kit README step 5a) — and its body already offers the
    * call and the services.
    */
-  calm: ["/thank-you/", "/privacy/", "/accessibility/"],
+  calm: [
+    "/thank-you/",
+    "/privacy/",
+    "/accessibility/",
+    // Shelter pages: no seasonal promotion beside Home Front Command rules. Default chosen
+    // 2026-10-26 pending the owner (business-facts Q10); the wartime line still shows.
+    "/guides/mamad-drilling/",
+    "/services/core-drilling/mamad/",
+  ],
   /**
    * No card here, but the bar is normal: the lead form page — the card would compete with it.
    * (live.js also never opens the card while any form field has focus, so the homepage form is

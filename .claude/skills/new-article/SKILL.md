@@ -8,7 +8,8 @@ description: Publish a Hebrew knowledge-hub article under /guides/[slug]/ — th
 The guides hub **exists since 2026-09-06** (backlog §6.7): `app/guides/page.tsx` (index) and
 `app/guides/[slug]/page.tsx`, the typed block model in `lib/articles/types.ts`, the registry and
 helpers in `lib/articles/index.ts`, one file per article (`lib/articles/<name>.ts`), the renderer
-`components/ArticleBody.tsx`, and `articleJsonLd()` in `lib/seo.ts`. Four articles ship; the remaining
+`components/ArticleBody.tsx`, and `articleJsonLd()` in `lib/seo.ts`. Seven articles are built (four
+deployed and signed; three from S2, 2026-10-26, unsigned and not deployed yet); the remaining
 Tier-3 questions in `docs/keyword-map.md` §2 are the next ones. Adding an article = one new file +
 one line in the registry; the route, sitemap, schema, hub card and service-page cross-links follow.
 
@@ -112,10 +113,10 @@ A guide that answers a permit, noise, shared-building or Home Front Command ques
 legal-content policy (`docs/content-standards.md` §6): each rule **with its conditions**, **who
 decides** (הוועדה המקומית, פיקוד העורף, האסיפה הכללית), the official text linked in `sources` (Nevo or
 the Knesset legislation database, oref.org.il, gov.il, a municipal page), and the line "מידע כללי ולא
-ייעוץ משפטי, נכון ל-dd/mm/yyyy". `components/SourcesList.tsx` renders the list and that line; the
-guide route does **not** render `Article.sources` yet — wire `<SourcesList sources={a.sources}
-asOf={formatDateIL(a.dateModified)} />` after the FAQ in `app/guides/[slug]/page.tsx` with the first
-guide that cites one. A time-limited rule (a temporary order) also gets a watch row in
+ייעוץ משפטי, נכון ל-dd/mm/yyyy". `components/SourcesList.tsx` renders the list and that line; since
+S2 (2026-10-26) `app/guides/[slug]/page.tsx` renders `<SourcesList sources={a.sources}
+asOf={formatDateIL(a.dateModified)} />` after the FAQ whenever a guide sets `sources` — the three S2
+guides do. A time-limited rule (a temporary order) also gets a watch row in
 `docs/business-facts.md`.
 
 ### Frozen sentences
@@ -129,13 +130,14 @@ edit, split or move them; add new blocks beside them, and run
 ## Schema
 
 `Article` with `headline`, `description`, `image`, `datePublished`, `dateModified`, `author`
-(`{ "@id": "…/#owner" }`), `publisher` (`@id` → the site-wide business node), `mainEntityOfPage`.
+(`{ "@id": "…/#owner" }` — only once `ownerApproved` is set), `publisher` (`@id` → the site-wide business node), `mainEntityOfPage`.
 Plus `BreadcrumbList` (`בית › מדריכים › {title}` — `breadcrumbJsonLd()` prepends בית itself) and
 `FAQPage` derived from the `faq` blocks. See `docs/schema-graph.md` §6.
 
-`articleJsonLd(article, path)` in `lib/seo.ts` builds the node; the route also emits
-`personJsonLd()` on the same page so `#owner` resolves without a cross-page lookup, exactly as
-`app/services/[slug]/page.tsx` does.
+`articleJsonLd(article, path)` in `lib/seo.ts` builds the node; on an approved guide the route also
+emits `personJsonLd()` on the same page so `#owner` resolves without a cross-page lookup, exactly as
+`app/services/[slug]/page.tsx` does. An unsigned guide emits `Article` without `author` and no
+`Person` node.
 
 **The author is a real named person, and one exists:** אור שוורץ, בעלים — `owner` and
 `ownerJobTitle` in `lib/site.ts`, the `Person` node `#owner` from `personJsonLd()`, and the visible
@@ -146,11 +148,12 @@ fictional person.
 
 **A page carries his name only after he has read and approved it** (owner policy 2026-10-24, logged in
 the byline sign-off log in `docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page
-under his name, and the same day he **reviewed the 4 existing guides** (logged in §J), so their
-bylines are covered. **Every new guide still needs its own dated approval.** The guide route shows the
-byline unconditionally today, so a new guide he has not approved waits — or the route gets the same
-`showAuthor` switch the job pages use (`<Byline showAuthor={…} />`, `author` and `personJsonLd()`
-behind the same condition).
+under his name, and the same day he **reviewed the 4 guides that existed then** (`ownerApproved:
+"2026-10-25"`, logged in §J), so their bylines are covered. **Every new guide still needs its own
+dated approval.** Since S2 (2026-10-26) the guide route has the same switch the job pages use:
+`ownerApproved` on the `Article` turns on `<Byline showAuthor />`, `author` and `personJsonLd()`
+together; without it the guide ships with its dates and no name. The three S2 guides ship unsigned
+until he reads them.
 
 **Pricing and removal in an article:** no price figure, ever. Drilling is priced **per hole** with
 **no minimum charge** (owner, 2026-10-25) and may be stated; the sawing unit is still unconfirmed, so
@@ -165,19 +168,24 @@ the owner said on 2026-10-25 that none is true, and they were removed from the s
 Start from `docs/keyword-map.md` — the Tier-3 questions people actually type and the ownership table.
 Published (2026-09-06): ניסור בטון או הריסה · מתי צריך אישור קונסטרוקטור · האם פתיחת פתח פוגעת
 ביציבות המבנה (it also owns "איך יודעים אם קיר תומך (נושא)?" since 2026-10-24) · קידוח יבש או רטוב.
-Next in the approved plan, each owning its own queries:
+Built in S2 (2026-10-26, unsigned, not deployed), each owning its own queries:
 
-- פתיחת חלון או דלת בקיר חיצוני — צריך היתר? (exterior-wall permit queries; `engineer-approval` keeps
-  the engineer queries and its title)
-- עד איזו שעה מותר לקדוח ולנסר בטון? (only after reading the noise by-laws of the demand cities)
-- האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף — unblocked 2026-10-25 (the owner confirmed drilling
-  into and cutting existing ממ״ד walls). It states Home Front Command's rules with the official
+- פתיחת חלון או דלת בקיר חיצוני — צריך היתר? (`exterior-wall-permit`; exterior-wall permit queries;
+  `engineer-approval` keeps the engineer queries and its title)
+- עד איזו שעה מותר לקדוח ולנסר בטון? (`noise-hours`; written after reading the noise by-laws of the
+  demand cities)
+- האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף (`mamad-drilling`) — unblocked 2026-10-25 (the owner
+  confirmed drilling into and cutting existing ממ״ד walls). It states Home Front Command's rules with the official
   oref.org.il link — no chiselling ממ״ד walls; pipes only through an HFC-approved standard passage; an
   AC only on the ממ״ד's inner wall per ת״י 994 part 5; no change to the window or blast door without
   HFC approval — names HFC as the decider, names no passage system (he uses an HFC-approved one but
-  did not name it), never interprets the bio's "כולל ממ״דים", and waits for Q10 (calm page) before it ships. It owns "האם מותר לקדוח
+  did not name it), never interprets the bio's "כולל ממ״דים", and is a calm page (`live.config.mjs`,
+  default set 2026-10-26 pending Q10). It owns "האם מותר לקדוח
   בקיר ממ״ד" and "מזגן בממ״ד פיקוד העורף"; the drilling queries belong to the `core-drilling/mamad`
   job page.
+
+Next in the approved plan:
+
 - מה ההבדל בין ניסור דיסק לניסור בכבל יהלום — ובאיזה עובי עוברים ביניהם?
 
 Not a guide: "כמה עולה ניסור בטון" — `/pricing/` owns it, and it carries no figures by owner

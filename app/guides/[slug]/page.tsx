@@ -5,11 +5,12 @@ import PageHero from "@/components/PageHero";
 import CtaBanner from "@/components/CtaBanner";
 import Faq from "@/components/Faq";
 import Byline from "@/components/Byline";
+import SourcesList from "@/components/SourcesList";
 import ArticleBody from "@/components/ArticleBody";
 import JsonLd from "@/components/JsonLd";
 import Icon from "@/components/Icon";
 import { Section } from "@/components/ui";
-import { services } from "@/lib/site";
+import { services, formatDateIL } from "@/lib/site";
 import { articles, articlePath, articleFaq, getArticle, HUB_PATH, HUB_TITLE } from "@/lib/articles";
 import { jobsForGuide, jobPath } from "@/lib/jobs";
 import { pageMetadata, articleJsonLd, breadcrumbJsonLd, faqJsonLd, personJsonLd } from "@/lib/seo";
@@ -49,7 +50,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         data={[
           // Article + the owner's Person node on the same page so `author` resolves in-page.
           articleJsonLd(a, path),
-          personJsonLd(),
+          // The Person node only where the byline names him (owner-approved guides).
+          ...(a.ownerApproved ? [personJsonLd()] : []),
           breadcrumbJsonLd([
             { name: HUB_TITLE, path: HUB_PATH },
             { name: a.title, path },
@@ -69,7 +71,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div>
-            <Byline published={a.datePublished} updated={a.dateModified} />
+            <Byline
+              published={a.datePublished}
+              updated={a.dateModified}
+              showAuthor={Boolean(a.ownerApproved)}
+            />
             <ArticleBody blocks={a.blocks} />
           </div>
 
@@ -125,6 +131,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           tint="mist"
           title="שאלות נפוצות בנושא"
           lead="התשובות הקצרות לשאלות שעולות סביב הנושא הזה."
+        />
+      )}
+
+      {a.sources && a.sources.length > 0 && (
+        <SourcesList
+          sources={a.sources}
+          asOf={formatDateIL(a.dateModified)}
+          decider={a.sourcesDecider}
         />
       )}
 

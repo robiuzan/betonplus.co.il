@@ -9,6 +9,9 @@ import { sawingVsDemolition } from "./sawing-vs-demolition";
 import { openingAndStability } from "./opening-and-stability";
 import { engineerApproval } from "./engineer-approval";
 import { wetVsDryDrilling } from "./wet-vs-dry-drilling";
+import { exteriorWallPermit } from "./exterior-wall-permit";
+import { mamadDrilling } from "./mamad-drilling";
+import { noiseHours } from "./noise-hours";
 
 export type { Article, Block } from "./types";
 
@@ -28,6 +31,9 @@ export const articles: Article[] = [
   openingAndStability,
   engineerApproval,
   wetVsDryDrilling,
+  exteriorWallPermit,
+  mamadDrilling,
+  noiseHours,
 ];
 
 export function articlePath(a: Article): string {

@@ -16,7 +16,7 @@ the **job pages** and their link mesh (§8). What remains is maintenance, and th
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | ✅ Zero orphans                  | every emitted content route has an inbound internal link                                                              |
 | ✅ No dead links                 | `scripts/check-links.mjs` (postbuild) fails the build on any internal link to a page that is not in the export        |
-| ✅ Breadcrumbs                   | render **and** emit `BreadcrumbList` from the same crumb data on every nested route (22 routes; 4 items on job pages) |
+| ✅ Breadcrumbs                   | render **and** emit `BreadcrumbList` from the same crumb data on every nested route (28 routes; 4 items on job pages) |
 | ✅ Header + footer               | 8 nav items reach every static page; the footer lists all 5 services and every job page ("עבודות נפוצות")             |
 | ✅ Header reaches every service  | services dropdown (desktop) + inline list under שירותים (mobile) — every service is one hop from every page           |
 | ✅ Related services by relevance | `relatedServices` adjacency map in `lib/site.ts`, read by `app/services/[slug]/page.tsx`                              |

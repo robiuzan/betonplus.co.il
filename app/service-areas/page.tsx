@@ -109,6 +109,14 @@ export default function ServiceAreasPage() {
               <div>
                 <h3 className="text-lg">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                {item.link && (
+                  <Link
+                    href={item.link.href}
+                    className="mt-2 inline-block text-sm font-semibold text-steel underline hover:text-brand"
+                  >
+                    {item.link.text}
+                  </Link>
+                )}
               </div>
             </div>
           ))}

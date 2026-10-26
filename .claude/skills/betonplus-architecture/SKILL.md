@@ -7,9 +7,9 @@ user-invocable: true
 # betonplus.co.il architecture
 
 בטון פלוס — diamond concrete cutting, coring and controlled demolition, גוש דן והמרכז. Hebrew RTL
-marketing site, 23 indexable routes (+ a noindex `/thank-you/`) — 9 static pages, the `/guides/` hub
-and its 4 guides, 5 service pillars and, since 2026-10-24, 4 job pages under them — Next.js 16 App
-Router compiled to static HTML. Read this before changing anything.
+marketing site, 29 indexable routes (+ a noindex `/thank-you/`) — 9 static pages, the `/guides/` hub
+and its 7 guides, 5 service pillars and, since 2026-10-24, 7 job pages under them (S2 added three
+guides and three jobs on 2026-10-26, not deployed) — Next.js 16 App Router compiled to static HTML. Read this before changing anything.
 
 ## The thing that will confuse you first
 
@@ -64,8 +64,8 @@ site.config.json          SiteManifest              ← NEVER edit directly
 lib/site.ts    manifest · site · services[5] · serviceDepth · relatedServices · serviceAreas[14]
         │      serviceAreaGroups · navItems · staticRoutes[10] · routeUpdated · owner · faqs
         │      telHref · whatsappHref · whatsappHrefFor() · hoursLines · pricingBasis · trustStats …
-        ├─► lib/articles/   the 4 guides (typed blocks) + registry
-        ├─► lib/jobs/       the 4 job pages (typed blocks) + registry, validated at build time
+        ├─► lib/articles/   the 7 guides (typed blocks) + registry
+        ├─► lib/jobs/       the 7 job pages (typed blocks) + registry, validated at build time
         ├─► lib/seo.ts   pageMetadata() · localBusinessJsonLd() · personJsonLd() · serviceJsonLd()
         │                jobServiceJsonLd() · articleJsonLd() · faqJsonLd() · breadcrumbJsonLd()
         │                webPage/collectionPage/aboutPage/contactPageJsonLd() · webSiteJsonLd()
@@ -110,16 +110,16 @@ docs/        the acceptance bars (see below)
 | ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ----- |
 | `/`                                                                                                               | `app/page.tsx`                                          | 1     |
 | `/services/{slug}/`                                                                                               | `app/services/[slug]/page.tsx`                          | 5     |
-| `/services/{slug}/{job}/`                                                                                         | `app/services/[slug]/[job]/page.tsx` ← `lib/jobs/`      | 4     |
+| `/services/{slug}/{job}/`                                                                                         | `app/services/[slug]/[job]/page.tsx` ← `lib/jobs/`      | 7     |
 | `/services/` `/pricing/` `/service-areas/` `/about/` `/faq/` `/contact/` `/privacy/` `/accessibility/` `/guides/` | own dirs under `app/` — with `/`, the 10 `staticRoutes` | 9     |
-| `/guides/{slug}/`                                                                                                 | `app/guides/[slug]/page.tsx` ← `lib/articles/`          | 4     |
+| `/guides/{slug}/`                                                                                                 | `app/guides/[slug]/page.tsx` ← `lib/articles/`          | 7     |
 | `/thank-you/`                                                                                                     | `app/thank-you/page.tsx` — noindex, not in the sitemap  | 1     |
 | `/404/` `/_not-found/`                                                                                            | `app/not-found.tsx`                                     | —     |
 | `/sitemap.xml` `/robots.txt` `/opengraph-image`                                                                   | `app/sitemap.ts` `robots.ts` `opengraph-image.tsx`      | —     |
 
-**23 sitemap URLs** (`staticRoutes` 10 + 5 services + 4 guides + 4 jobs, derived in
-`app/sitemap.ts`; 19 before the job pages) and **24 routes with an H1** (those 23 + `/thank-you/`);
-the export holds 26 `index.html` files. All emitted slugs are ASCII — Next 16.2.9's static export
+**29 sitemap URLs** (`staticRoutes` 10 + 5 services + 7 guides + 7 jobs, derived in
+`app/sitemap.ts`; 19 before the job pages, 23 before S2) and **30 routes with an H1** (those 29 +
+`/thank-you/`); the export holds 32 `index.html` files (33 `.html` with `out/404.html`). All emitted slugs are ASCII — Next 16.2.9's static export
 aborts on a Hebrew dynamic param. `/reviews/` was removed 2026-08-17 (fabricated testimonials) —
 there is no `reviews` export and no `Reviews` component. **There is no location silo** —
 `serviceAreas` is a typed `ServiceArea[]` (`slug`, `name`, `kind`, `prefixed`) rendered as

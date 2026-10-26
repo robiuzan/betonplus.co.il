@@ -22,7 +22,7 @@ export const airConditioner: Job = {
     "מעבר לצנרת המזגן בקוטר ובשיפוע שהמתקין קבע, ומתי התקנת המזגן פטורה מהיתר לפי תקנה 19.",
   whatsappText: "היי, הגעתי מהעמוד קידוח בטון למזגן באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-24",
-  dateModified: "2026-10-25",
+  dateModified: "2026-10-26",
   ownerApproved: "2026-10-25",
   blocks: [
     {
@@ -116,7 +116,7 @@ export const airConditioner: Job = {
     {
       kind: "paragraphLinks",
       parts: [
-        "בענף נהוג לתמחר קידוח לפי קוטר הקידוח, עובי הקיר וכמות הקידוחים; מה עוד משפיע על המחיר — בעמוד ",
+        "אנחנו מתמחרים קידוח לפי חור: מחיר לכל קידוח, ללא מינימום הזמנה — גם חור בודד למזגן. מה משפיע על המחיר של כל חור — בעמוד ",
         { text: "ממה מורכב המחיר של ניסור וקידוח בטון", href: "/pricing/" },
         ".",
       ],
@@ -192,6 +192,10 @@ export const airConditioner: Job = {
           text: "פיקוד העורף",
           href: "https://www.oref.org.il/heb/questions-answers/protected-space-faq/",
         },
+        ". את הכללים עצמם ריכזנו במדריך ",
+        { text: "האם מותר לקדוח בקיר ממ״ד", href: "/guides/mamad-drilling/" },
+        ", ואת קידוח החור למעבר מאושר בקיר ממ״ד קיים — בעמוד ",
+        { text: "קידוח בקיר ממ״ד למזגן ולמעבר צנרת", href: "/services/core-drilling/mamad/" },
         ".",
       ],
     },
@@ -265,7 +269,7 @@ export const airConditioner: Job = {
     "מחיר לכל קידוח, ללא מינימום הזמנה — גם חור בודד למזגן",
     "עובי הקיר וצפיפות הזיון בנקודת הקידוח, בעיקר סמוך לקורה או למשקוף",
     "קוטר הכוס שנדרש לצרור הצנרת, הניקוז והשרוול",
-    "כמה מעברים נקדחים באותו ביקור, ובכמה חדרים או דירות",
+    "מספר המעברים — כל מעבר מתומחר כקידוח נפרד",
     "הגישה לנקודה — גובה, ריהוט שצריך לפנות, והגנה על החזית ועל מה שמתחת",
     "האם אפשר לעבוד רטוב, או שמים בחדר אסורים וצריך פתרון אחר",
   ],
@@ -287,10 +291,6 @@ export const airConditioner: Job = {
       href: "https://www.oref.org.il/heb/questions-answers/protected-space-faq/",
     },
   ],
-  relatedJobs: [
-    "wall-sawing/window-opening",
-    "wall-sawing/door-opening",
-    "demolition/wall-removal",
-  ],
-  relatedGuides: ["wet-vs-dry-drilling", "engineer-approval"],
+  relatedJobs: ["core-drilling/mamad", "core-drilling/dryer-vent", "wall-sawing/window-opening"],
+  relatedGuides: ["wet-vs-dry-drilling", "mamad-drilling", "engineer-approval"],
 };

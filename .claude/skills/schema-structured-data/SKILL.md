@@ -41,8 +41,10 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
   `WebPage` with `dateModified` on the service pages.
 - All 5 service pages emit `Service` + `WebPage` (`author: {@id #owner}` + the `Person` node on the
   same page, matching the visible `<Byline>`) + `BreadcrumbList` + their own `FAQPage`.
-- Every article emits `Article` (author, publisher, dates from the article's own fields) + `Person` +
-  `BreadcrumbList` + `FAQPage` derived from its `faq` block (`lib/articles`).
+- Every article emits `Article` (publisher, dates from the article's own fields) + `BreadcrumbList` +
+  `FAQPage` derived from its `faq` block (`lib/articles`); `author` on the `Article` and the `Person`
+  node only when `ownerApproved` is set (since 2026-10-26) — the 4 approved guides carry both, the 3
+  S2 guides (`exterior-wall-permit`, `mamad-drilling`, `noise-hours`) neither.
 - Every **job page** (`/services/<pillar>/<job>/`, `lib/jobs`, since 2026-10-24) emits:
   - `Service` via `jobServiceJsonLd(job, path)` — the kit's `serviceJsonLd` with an explicit
     absolute `url` (the canonical), `provider` → the business `@id`;
@@ -51,16 +53,17 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
     and the sitemap `<lastmod>`;
   - `personJsonLd()` **only when `ownerApproved` is set** — the same condition that shows the byline
     and adds `author`. It is set only after the owner has read and approved that page
-    (business-facts §J). All 4 current job pages were approved 2026-10-25 (`ownerApproved:
-"2026-10-25"`), so each emits `author` + `Person`; a new, unapproved job page carries dates and
-    no author;
+    (business-facts §J). The 4 S1 job pages were approved 2026-10-25 (`ownerApproved:
+"2026-10-25"`), so each emits `author` + `Person`; the 3 S2 job pages (`core-drilling/mamad`,
+    `dryer-vent`, `range-hood`, 2026-10-26) are not approved yet and, like any new unapproved job
+    page, carry dates and no author;
   - `BreadcrumbList` with 4 items (בית › שירותים › pillar › job), from the same array `PageHero` renders;
   - `FAQPage` from `jobFaq(job)` — the job's single `faq` block, rendered visibly by `<Faq>`.
-- `BreadcrumbList` on every nested route (22 of 23 content routes; the homepage correctly does not).
+- `BreadcrumbList` on every nested route (28 of 29 content routes; the homepage correctly does not).
   `breadcrumbJsonLd()` prepends בית itself, because `PageHero` renders that crumb outside the
   `crumbs` prop — the two surfaces cannot drift.
-- `FAQPage` on exactly the routes that own a distinct Q&A set — **14**: `/faq/` (15 questions since
-  2026-10-24), the 5 service pages, the 4 articles, the 4 job pages. **Not** on `/` or `/pricing/` —
+- `FAQPage` on exactly the routes that own a distinct Q&A set — **20**: `/faq/` (15 questions since
+  2026-10-24), the 5 service pages, the 7 articles, the 7 job pages. **Not** on `/` or `/pricing/` —
   removed 2026-09-01 because three URLs marking up the same six Q&As competed for one entity.
 - **The "מקורות" list adds no node.** `components/SourcesList.tsx` renders a page's official sources
   and the "מידע כללי ולא ייעוץ משפטי, נכון ל-…" line as visible HTML only. Don't invent `citation` or
@@ -91,7 +94,7 @@ price-level symbol, not a figure; any change to it is a roster decision, not a p
 | `/pricing/`               | `WebPage` + `BreadcrumbList` — no `FAQPage` (since 2026-09-01), no `Offer`/`OfferCatalog` (no prices)                                        |
 | `/faq/`                   | `FAQPage` (15 visible questions) + `BreadcrumbList`                                                                                          |
 | `/guides/`                | `CollectionPage` + `BreadcrumbList`                                                                                                          |
-| `/guides/{slug}/`         | `Article` + `Person` + `BreadcrumbList` + `FAQPage` from the `faq` block                                                                     |
+| `/guides/{slug}/`         | `Article` (author only if approved) + `Person` only if approved + `BreadcrumbList` + `FAQPage` from the `faq` block                          |
 | `/service-areas/`         | `CollectionPage` + `BreadcrumbList`                                                                                                          |
 | `/about/` `/contact/`     | `AboutPage` / `ContactPage` + `BreadcrumbList`                                                                                               |
 | `/locations/{slug}/`      | `Service` with `areaServed` + `BreadcrumbList` (silo not built)                                                                              |
@@ -150,7 +153,7 @@ Fourteen of them would imply fourteen premises that don't exist and is a recogni
 
 - [ ] Every nested route emits `BreadcrumbList` built from the same array the UI renders.
 - [ ] Every `FAQPage` question is visible on the page.
-- [ ] `author` on a `WebPage`/`Article` node only where a visible byline names the same person, with the `Person` node emitted on that page — on job pages only once `ownerApproved` is set.
+- [ ] `author` on a `WebPage`/`Article` node only where a visible byline names the same person, with the `Person` node emitted on that page — on job pages and guides only once `ownerApproved` is set.
 - [ ] Job pages: `Service` with the absolute canonical `url`, `dateModified` from the job, a 4-item `BreadcrumbList`.
 - [ ] No `Offer`, `OfferCatalog`, `price` or `priceSpecification` anywhere.
 - [ ] No `Review` or `AggregateRating` without a public source URL.
@@ -161,14 +164,15 @@ Fourteen of them would imply fourteen premises that don't exist and is a recogni
 
 ```bash
 grep -rL 'application/ld+json' out --include=index.html          # pages with no schema
-grep -rl 'BreadcrumbList' out --include=index.html | wc -l       # expect 22
-grep -rl 'FAQPage' out --include=index.html | wc -l              # expect 14 — never / or /pricing/
+grep -rl 'BreadcrumbList' out --include=index.html | wc -l       # expect 28
+grep -rl 'FAQPage' out --include=index.html | wc -l              # expect 20 — never / or /pricing/
 grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html   # expect none
 grep -rlE 'OfferCatalog|"@type":"Offer"|priceSpecification' out --include=index.html  # expect none
 diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
      <(grep -rlF '"author":{"@id"' out --include=index.html | sort)   # expect no output
 ```
 
-(Before the job pages are in the export the counts are 18 and 10.)
+(Before the job pages are in the export the counts are 18 and 10; with only the four S1 job pages and
+four guides, 22 and 14.)
 
 Then run Google's Rich Results Test on one URL per route type. Zero errors is the bar.

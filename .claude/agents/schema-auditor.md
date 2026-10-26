@@ -1,6 +1,6 @@
 ---
 name: schema-auditor
-description: Read-only validation of the JSON-LD graph in the built HTML against docs/schema-graph.md — the GeneralContractor node with manifest-sourced NAP and hours, WebSite on the homepage, Person (#owner) wherever a byline is visible, Service + WebPage(author, dateModified) + BreadcrumbList + FAQPage on the 5 service pages, CollectionPage/AboutPage/ContactPage on the index routes, BreadcrumbList on 22 routes, FAQPage on exactly 14, no Offer/OfferCatalog (no prices by owner decision), and Review/AggregateRating only when genuinely sourced. Invoke with "schema audit", "validate the JSON-LD", or "check structured data". Reports only; never edits or fabricates.
+description: Read-only validation of the JSON-LD graph in the built HTML against docs/schema-graph.md — the GeneralContractor node with manifest-sourced NAP and hours, WebSite on the homepage, Person (#owner) wherever a byline is visible, Service + WebPage(author, dateModified) + BreadcrumbList + FAQPage on the 5 service pages, CollectionPage/AboutPage/ContactPage on the index routes, BreadcrumbList on 28 routes, FAQPage on exactly 20, no Offer/OfferCatalog (no prices by owner decision), and Review/AggregateRating only when genuinely sourced. Invoke with "schema audit", "validate the JSON-LD", or "check structured data". Reports only; never edits or fabricates.
 model: sonnet
 tools: Read, Grep, Glob, Bash, WebFetch
 ---
@@ -37,25 +37,27 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    contact NAP byte for byte. Note the address is deliberately region-only
    (`addressRegion: מרכז`, `addressCountry: IL`) with no `streetAddress` — report it as a gap to
    confirm (`docs/business-facts.md` §A), not as an error.
-3. **BreadcrumbList.** Every nested route emits one matching its visible trail. **Target: 22** — all
-   23 content routes except `/` (the root); `/thank-you/` is noindex and intentionally bare, and
-   `/404/` and `/_not-found/` carry none. (It was 18 before the four job pages, expected in the
-   export from 2026-10-24.) Since 2026-08-31 `breadcrumbJsonLd()` prepends `בית` itself, so `PageHero`
+3. **BreadcrumbList.** Every nested route emits one matching its visible trail. **Target: 28** — all
+   29 content routes except `/` (the root); `/thank-you/` is noindex and intentionally bare, and
+   `/404/` and `/_not-found/` carry none. (It was 18 before the four S1 job pages of 2026-10-24, and
+   22 before S2's three job pages and three guides of 2026-10-26.) Since 2026-08-31 `breadcrumbJsonLd()` prepends `בית` itself, so `PageHero`
    and the graph draw from one place — flag any new page that builds crumbs separately, because that
    is how markup and graph drift.
 4. **Service pages.** Each `/services/{slug}/` carries `Service` (tied to the provider `@id`), a
    `WebPage` node with `dateModified` from `routeUpdated` and `author: {@id #owner}`, the `Person`
    node itself, `BreadcrumbList` (3 items) and a per-service `FAQPage` from `serviceDepth[slug].faqs`.
-   **Job pages.** Each `/services/{pillar}/{job}/` (4 today, `lib/jobs/`) carries:
+   **Job pages.** Each `/services/{pillar}/{job}/` (7 today, `lib/jobs/`) carries:
    - `Service` from `jobServiceJsonLd()` (the kit's `serviceJsonLd` with an **explicit absolute
      `url`** equal to the canonical) — `provider` → `#business`, never a second business node;
    - `WebPage` whose `dateModified` comes from the **job's own** `dateModified` (not `routeUpdated`)
      and equals the visible `עודכן:` date and the sitemap `<lastmod>`;
    - `author: {@id #owner}` on that `WebPage` **and** the `Person` node **only when `ownerApproved` is
      set** — then the byline shows too. `ownerApproved` is set only after the owner has read and
-     approved that page (each approval is logged in business-facts §J). All 4 current job pages were
+     approved that page (each approval is logged in business-facts §J). The 4 S1 job pages were
      approved 2026-10-25 (`ownerApproved: "2026-10-25"`), so each must carry `author` + `Person` +
-     the visible name; a new, unapproved job page carries no `author`, no `Person`, no name;
+     the visible name; the 3 S2 job pages (`core-drilling/mamad`, `core-drilling/dryer-vent`,
+     `core-drilling/range-hood`, built 2026-10-26) are not approved yet, so — like any new,
+     unapproved job page — each carries no `author`, no `Person`, no name;
    - `BreadcrumbList` with **4 items** — בית › שירותים › the pillar › the job — matching the visible
      trail;
    - `FAQPage` from the job's single `faq` block, every question visible on the page.
@@ -64,8 +66,10 @@ into `out/**/index.html` against schema.org and against the page's own visible c
 
 5. **Person and `author` — markup must match the visible surface.** `personJsonLd()` emits `#owner`
    (name, `jobTitle`, `worksFor` → `#business`, deliberately **not** `founder` — nobody has said he
-   founded the business, and no founding year exists). It ships on `/about/`, the 5 service pages, the 4 guides, and
-   a job page only once that page is owner-approved. **Rule:**
+   founded the business, and no founding year exists). It ships on `/about/`, the 5 service pages, and a guide or
+   job page only once that page is owner-approved — 14 pages today (`/about/` + 5 pillars + the 4
+   signed guides + the 4 signed job pages). The 3 S2 guides (`exterior-wall-permit`,
+   `mamad-drilling`, `noise-hours`) are unsigned: `Article` without `author`, no `Person`. **Rule:**
    any page node carrying `author` must render a visible byline naming the same person
    (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) **and** emit the `Person`
    node on that same page so the `@id` resolves without a cross-page lookup. `author` without a
@@ -75,7 +79,7 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    `Article` on guides. Each carries `@id` from the canonical, `inLanguage: he-IL`, `dateModified`
    (from `routeUpdated`, or from the article's or job's own field), `isPartOf` → `#website`, `about`
    → `#business`. A `dateModified` that equals build time is a defect.
-7. **FAQPage — exactly 14 routes:** `/faq/` + the 5 service pages + the 4 guides + the 4 job pages.
+7. **FAQPage — exactly 20 routes:** `/faq/` + the 5 service pages + the 7 guides + the 7 job pages.
    `/faq/` carries 15 questions since 2026-10-24 (the duplicate "מה קורה אם יש צנרת או חשמל בתוך
    הקיר?" was removed there; it stays on `/services/wall-sawing/`). **Never on `/` or `/pricing/`:**
    `/` still renders the global `faqs` visibly but deliberately emits no `FAQPage` since 2026-09-01
@@ -109,12 +113,13 @@ into `out/**/index.html` against schema.org and against the page's own visible c
 2. For each route type, compare the emitted node set against schema-graph §2 and list what's absent.
 3. Diff schema values against `site.config.json` and against the visible text on the same page.
 4. Grep specifically for `aggregateRating` and `"@type": "Review"` and verify a real source exists.
-5. Count and cross-check (the counts assume the four job pages are in the export — check
-   `ls out/services/*/*/index.html` first; with no job pages the targets are 18 and 10):
+5. Count and cross-check (the counts assume the seven job pages and seven guides are in the export
+   — check `ls out/services/*/*/index.html` (expect 7) first; an S1-only build with 4 job pages and
+   4 guides gives 22 and 14, and one with no job pages 18 and 10):
 
    ```bash
-   grep -rl 'BreadcrumbList' out --include=index.html | wc -l      # expect 22
-   grep -rl 'FAQPage' out --include=index.html | wc -l             # expect 14
+   grep -rl 'BreadcrumbList' out --include=index.html | wc -l      # expect 28
+   grep -rl 'FAQPage' out --include=index.html | wc -l             # expect 20
    grep -l 'FAQPage' out/index.html out/pricing/index.html         # expect nothing
    grep -rlE 'OfferCatalog|"@type":"Offer"|priceSpecification' out --include=index.html  # expect nothing
    diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \

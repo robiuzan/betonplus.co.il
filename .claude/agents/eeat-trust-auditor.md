@@ -45,17 +45,21 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    the fake reviews.
 4. **The named human — exists; guard it.** אור שוורץ, בעלים, is named on `/about/` in his own words
    (owner-supplied 2026-08-30, name and photo consent given), with a `Person` node `#owner`
-   (`worksFor` the business — deliberately **not** `founder`). Service pages and guides render a
+   (`worksFor` the business — deliberately **not** `founder`). Service pages and approved guides render a
    visible byline (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) and their page
-   node carries `author: {@id #owner}`. **Job pages (`/services/<pillar>/<job>/`) carry no byline
-   until the owner approves each one** — `ownerApproved` in `lib/jobs/<slug>.ts` turns on the name,
-   the `author` link and the `Person` node together; until then the page shows its dates only.
+   node carries `author: {@id #owner}`. **Job pages (`/services/<pillar>/<job>/`) and guides carry no
+   byline until the owner approves each one** — `ownerApproved` in `lib/jobs/<slug>.ts` or
+   `lib/articles/<slug>.ts` turns on the name, the `author` link and the `Person` node together;
+   until then the page shows its dates only.
    **Sign-off rule (owner policy, 2026-10-24): a page may say "מאת אור שוורץ" only after he has read and
    approved it**, logged in the byline sign-off log in `docs/business-facts.md` §J. On 2026-10-25 he
    agreed to approve each page under his name (Q9) and the same day **reviewed every page that
-   carries it** — the 4 job pages (`ownerApproved: "2026-10-25"`), the 4 guides and the 5 service
-   pages, all logged in §J. **Every new page still needs its own dated row in §J**, and a new job
-   page's `ownerApproved` is set only after he has read it. A byline — or an `ownerApproved` date — on
+   carried it** — the 4 S1 job pages (`ownerApproved: "2026-10-25"`), the first 4 guides and the 5
+   service pages, all logged in §J: 13 signed pages. The 6 S2 pages built 2026-10-26 (3 jobs:
+   `core-drilling/mamad`, `dryer-vent`, `range-hood`; 3 guides: `exterior-wall-permit`,
+   `mamad-drilling`, `noise-hours`) ship **unsigned** — no byline, no `author`, no `Person` — until he
+   reads them. **Every new page still needs its own dated row in §J**, and a new page's
+   `ownerApproved` is set only after he has read it. A byline — or an `ownerApproved` date — on
    a page with no logged approval is a **High** finding. What you guard: (a) the four
    biographical paragraphs in `owner`
    (`lib/site.ts`, ~:712) are first-person claims by a real person — **nothing in them may be
@@ -169,7 +173,7 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    ```bash
    diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html | sort) \
         <(grep -rlF '"author":{"@id"' out --include=index.html | sort)
-   grep -n 'ownerApproved' lib/jobs/*.ts
+   grep -n 'ownerApproved' lib/jobs/*.ts lib/articles/*.ts
    ```
 
 5. Read every legal or regulatory sentence on the job pages and guides against item 12.

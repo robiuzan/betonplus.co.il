@@ -139,7 +139,8 @@ grep -rn 'href={telHref}\|href={whatsappHref}' components app | grep -v 'data-ct
 - **Search Console:** resolved 2026-08-17 — the token lives in the roster manifest
   (`analytics.googleSiteVerification`), synced to `site.config.json`, read from the manifest in
   `app/layout.tsx` (renders nothing when null, so clones don't inherit it). Sitemap submitted
-  2026-09-03 (14 URLs, 0 errors); resubmit after the guides hub ships (19 URLs).
+  2026-09-03 (14 URLs, 0 errors); resubmit after the guides hub ships (19 URLs), and again once
+  the job pages and the S2 guides ship (29 URLs).
 
 ## Verifying a deploy
 

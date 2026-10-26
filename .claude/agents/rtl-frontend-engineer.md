@@ -29,7 +29,7 @@ the export and are live at the Cloudflare edge; a change to either is live only 
 the page component. Every route sets `export const dynamic = "force-static"`. Read
 `node_modules/next/dist/docs/` before touching routing, metadata or image APIs.
 
-**Dynamic routes:** `app/services/[slug]/page.tsx` (5 pillars), `app/guides/[slug]/page.tsx` (4
+**Dynamic routes:** `app/services/[slug]/page.tsx` (5 pillars), `app/guides/[slug]/page.tsx` (7
 guides) and the nested **job route `app/services/[slug]/[job]/page.tsx`** (2026-10-24) — its
 `generateStaticParams()` returns `{ slug, job }` pairs from `jobs` in `lib/jobs/index.ts`, with
 `dynamicParams = false` and `notFound()` on a miss. Next's static export **fails on a dynamic route
@@ -44,7 +44,7 @@ ASCII (Next 16.2.9 aborts the export on a Hebrew param).
   (`Hero`, `TrustBar`, `ServicesGrid`, `WhyUs`, `ProcessSteps`, `Faq`, `ServiceAreasSection`,
   `CtaBanner`, `ContactSection`, `ContactForm`, `CompareTable`), the small typed helpers `Hours`
   (hour ranges, each LTR-isolated) and `Byline` (author + `עודכן:` date, matching the page's
-  schema `author`/`dateModified`; `showAuthor={false}` on a job page the owner has not approved),
+  schema `author`/`dateModified`; `showAuthor={false}` on a job page or guide the owner has not approved),
   plus `Icon` and `JsonLd`. The job-page set (2026-10-24): `ServiceCtaCard` (the sticky quote card,
   shared by pillars and jobs through a `ctaPrefix`), `JobQuoteChecklist` ("מה לשלוח לנו כדי לקבל
   הצעה" + "ממה מורכב המחיר" — the job's own `quoteChecklist`/`priceFactors`, no figures),

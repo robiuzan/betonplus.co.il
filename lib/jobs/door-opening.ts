@@ -22,7 +22,7 @@ export const doorOpening: Job = {
   cardTeaser: "פתח חדש או הרחבת פתח קיים, עד הרצפה ובמידות פתח הבנייה של ספק הדלת.",
   whatsappText: "היי, הגעתי מהעמוד פתיחת דלת בקיר בטון באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-24",
-  dateModified: "2026-10-25",
+  dateModified: "2026-10-26",
   ownerApproved: "2026-10-25",
   blocks: [
     {
@@ -133,6 +133,8 @@ export const doorOpening: Job = {
           text: "פיקוד העורף",
           href: "https://www.oref.org.il/heb/questions-answers/protected-space-faq/",
         },
+        ". מה אסור ומה מותר בקירות של ממ״ד קיים — במדריך ",
+        { text: "כללי פיקוד העורף לקירות ממ״ד", href: "/guides/mamad-drilling/" },
         ".",
       ],
     },
@@ -195,6 +197,11 @@ export const doorOpening: Job = {
         {
           text: "פתיחת חלון בקיר חיצוני בבית משותף",
           href: "/services/wall-sawing/window-opening/",
+        },
+        ", והשוואה לפי סוג הפתח במדריך ",
+        {
+          text: "פתיחת חלון או דלת בקיר חיצוני — צריך היתר?",
+          href: "/guides/exterior-wall-permit/",
         },
         ".",
       ],
@@ -284,5 +291,10 @@ export const doorOpening: Job = {
     "demolition/wall-removal",
     "core-drilling/air-conditioner",
   ],
-  relatedGuides: ["engineer-approval", "opening-and-stability", "sawing-vs-demolition"],
+  relatedGuides: [
+    "engineer-approval",
+    "opening-and-stability",
+    "exterior-wall-permit",
+    "sawing-vs-demolition",
+  ],
 };

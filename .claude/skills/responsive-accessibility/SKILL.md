@@ -36,7 +36,8 @@ Brand colours are roster tokens — a contrast fix belongs upstream in the manif
 
 ## Semantics
 
-- **One `<h1>` per page** — currently correct on all 15 routes. Everything else `<h2>`/`<h3>`, no
+- **One `<h1>` per page** — currently correct on all 30 routes (29 indexable + `/thank-you/`; measured
+  2026-10-26). Everything else `<h2>`/`<h3>`, no
   skipped levels.
 - Landmarks: `header`, `nav`, `main`, `footer` — present. `app/layout.tsx:68` has a real skip link
   (`דלגו לתוכן`) targeting `#main`. Keep it.

@@ -10,15 +10,15 @@ agent writes to and the bar the `seo-auditor` and `eeat-trust-auditor` measure a
 Unique **body** words, excluding the ~110 words of site chrome (header nav, footer, sticky CTA,
 CTA banner).
 
-| Page type                               | Floor | Current state                                                                      |
-| --------------------------------------- | ----- | ---------------------------------------------------------------------------------- |
-| Service page (pillar)                   | 450   | ✅ 456–574 unique-to-page words since 2026-08-17 (`serviceDepth` in `lib/site.ts`) |
-| Job page (`/services/<pillar>/<job>/`)  | 600   | 🟡 4 built 2026-10-24 on branch `seo-job-pages-wave-1`, not deployed (`lib/jobs/`) |
-| Location page                           | 350   | — the silo does not exist yet (Sprint 9 wave 3, gated — roadmap)                   |
-| Index (`/services/`, `/service-areas/`) | 250   | ✅ 377 / 434 unique words (waves 3–4)                                              |
-| `/pricing/` `/about/` `/faq/`           | 300   | ✅ 602 / 525 / 850 unique words (waves 3–4); `/pricing/` rewritten 2026-10-24      |
-| Article (`/guides/`)                    | 900   | ✅ hub + 4 articles shipped 2026-09-06, each over the floor (`lib/articles/`)      |
-| Legal pages                             | none  | ✅ `/privacy/`, `/accessibility/` are fine as they are                             |
+| Page type                               | Floor | Current state                                                                                                           |
+| --------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------- |
+| Service page (pillar)                   | 450   | ✅ 456–574 unique-to-page words since 2026-08-17 (`serviceDepth` in `lib/site.ts`)                                      |
+| Job page (`/services/<pillar>/<job>/`)  | 600   | 🟡 7 built (4 on 2026-10-24, 3 on 2026-10-26) on branch `seo-job-pages-wave-1`, not deployed (`lib/jobs/`)              |
+| Location page                           | 350   | — the silo does not exist yet (Sprint 9 wave 3, gated — roadmap)                                                        |
+| Index (`/services/`, `/service-areas/`) | 250   | ✅ 377 / 434 unique words (waves 3–4)                                                                                   |
+| `/pricing/` `/about/` `/faq/`           | 300   | ✅ 602 / 525 / 850 unique words (waves 3–4); `/pricing/` rewritten 2026-10-24                                           |
+| Article (`/guides/`)                    | 900   | ✅ hub + 4 articles shipped 2026-09-06, each over the floor (`lib/articles/`); 🟡 3 more built 2026-10-26, not deployed |
+| Legal pages                             | none  | ✅ `/privacy/`, `/accessibility/` are fine as they are                                                                  |
 
 `/pricing/` lost its price table on 2026-10-24 (§6) and became "ממה מורכב המחיר" — re-measure it
 against its 300 floor before the next deploy.
@@ -290,11 +290,13 @@ permit-exemption temporary order, valid until 26.10.2026.
 
 A page shows **"מאת אור שוורץ"** — and carries `author` → `#owner` plus the `Person` node — **only
 after he has read and approved that page**, logged in business-facts §J. Until then the page ships
-**unsigned** with its dates, or waits. Job pages implement this with `ownerApproved` in
-`lib/jobs/<name>.ts`, set only after he has read that page. On 2026-10-25 he agreed to approve each
-page under his name (Q9), and the same day he **reviewed the pages that exist**: the four job pages
-(`ownerApproved: "2026-10-25"`), the four guides and the five service pages — logged in §J. **Every
-new page still needs its own dated approval** before it is signed.
+**unsigned** with its dates, or waits. Job pages and guides implement this with `ownerApproved` in
+`lib/jobs/<name>.ts` or `lib/articles/<name>.ts`, set only after he has read that page. On 2026-10-25
+he agreed to approve each page under his name (Q9), and the same day he **reviewed the pages that
+existed then**: the four S1 job pages and the four guides (`ownerApproved: "2026-10-25"`) and the five
+service pages — logged in §J. The six S2 pages (three jobs, three guides, built 2026-10-26) ship
+unsigned until he reads them. **Every new page still needs its own dated approval** before it is
+signed.
 
 ### Gated claims and hard nos
 

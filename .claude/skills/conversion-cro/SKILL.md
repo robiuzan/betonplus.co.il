@@ -87,9 +87,10 @@ copy, badges or counters, check `docs/business-facts.md`:
   2026-10-24 — no such policy is on record (business-facts §C). They return only with the owner's
   confirmation.
 - **No price figure** in or near a CTA — the site publishes none (owner decision 2026-10-22).
-- **No byline the owner hasn't approved** — job pages show "מאת אור שוורץ" only once `ownerApproved`
-  is set, after he has read that page, and logged (business-facts §J). The 4 job pages, 4 guides and
-  5 service pages were approved 2026-10-25; every new page needs its own approval date.
+- **No byline the owner hasn't approved** — job pages and guides show "מאת אור שוורץ" only once
+  `ownerApproved` is set, after he has read that page, and logged (business-facts §J). The 4 S1 job
+  pages, the first 4 guides and the 5 service pages were approved 2026-10-25; the 6 S2 pages (3 jobs,
+  3 guides, 2026-10-26) are unsigned until he reads them; every new page needs its own approval date.
 - **No legal shortcut as a hook** — "לא צריך היתר" next to a button without its conditions, who
   decides and the official source (`docs/content-standards.md` §6).
 - The highest-value CRO change available is not a button colour — it is replacing absent proof with
