@@ -4,7 +4,7 @@ import type { Job } from "./types";
  * Job page — קידוח בקיר ממ״ד (/services/core-drilling/mamad/), EXISTING ממ״ד walls only.
  * Scope (owner, 2026-10-25, business-facts §A Q1): we core-drill the hole that an HFC-approved
  * passage needs. Whether we supply or install the passage is not on record — the page lists it
- * under "not included" and says no more (🔶 Q14, business-facts §K). No system
+ * under "not included" and says no more (Q14: wording approved by the owner 2026-10-27, business-facts §K). No system
  * or product is named (§A item 1), and the bio's "כולל ממ״דים" is not interpreted (§A item 2).
  * Home Front Command is the decider throughout; a sawn opening in a ממ״ד wall needs a signed
  * structural plan (lib/site.ts, the owner's bio and the openings copy) and HFC decides if it is
@@ -19,12 +19,12 @@ import type { Job } from "./types";
  * requires one for a passage hole (HFC FAQ 3382: one "can" consult a certified engineer); the page
  * says "only on a structural engineer's written instruction" as OUR practice — the owner-approved
  * engineer-approval guide ("ובכל ממ״ד, אנחנו מתחילים לעבוד רק כשיש תוכנית חתומה בידינו") and
- * /guides/mamad-drilling/ say the same; 🔶 Q13 asks whether that holds for every passage hole.
+ * /guides/mamad-drilling/ say the same; the owner confirmed "always" on 2026-10-27 (Q13).
  * Not stated, because not found: a per-job HFC approval procedure or any
  * HFC route for approving a deviation (reg 197(ב) covers only the 197(א) principles — removed
  * 2026-10-26 after the fact-check), the body of ת״י 994 part 5. The approved-products list is linked through HFC's guide page, not
  * the PDF (the FAQ's PDF is stale), and no product from it is named. Calm page (Q10, set in
- * live.config.mjs). No byline until `ownerApproved` is set after the owner reads this page.
+ * live.config.mjs). Signed: the owner approved it on 2026-10-27 (business-facts §J).
  */
 export const mamad: Job = {
   pillar: "core-drilling",
@@ -39,11 +39,12 @@ export const mamad: Job = {
   whatsappText: "היי, הגעתי מהעמוד קידוח בקיר ממ״ד — למזגן ולמעבר צנרת באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-26",
   dateModified: "2026-10-26",
+  ownerApproved: "2026-10-27",
   blocks: [
     {
       kind: "answer",
       q: "מה כולל קידוח בקיר ממ״ד?",
-      // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+      // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
       a: "בקידוח בקיר ממ״ד קיים אנחנו קודחים בכוס יהלום את הקדח שדורש מעבר בעל אישור פיקוד העורף — לצנרת מזגן, לניקוז או לכבלים — בקוטר שהמוצר דורש, עד 8 אינץ׳ לפי המפרט, ורק לפי הנחיה בכתב של מהנדס קונסטרוקציה. ניסור פתח בקיר ממ״ד והפתח לחיבור ממ״ד חדש אינם בעמוד הזה. חציבה בקירות הממ״ד, וכל שינוי בחלון הממ״ד או בדלת ההדף, אסורים.",
     },
     { kind: "heading", level: 2, text: "קידוח בקיר ממ״ד קיים — מה המפרט קובע לקדח?" },
@@ -126,7 +127,7 @@ export const mamad: Job = {
     {
       kind: "paragraphLinks",
       parts: [
-        // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+        // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
         "בעובי כזה קודחים בכוס יהלום על מעמד, במים שמקררים את היהלום ושוטפים את החריץ, והקידוח איטי יותר מאשר במחיצה. הליבה יוצאת כגליל שלם, וכך נשארת דופן עגולה וחלקה, כפי שהמפרט דורש, בלי פטישון ובלי חציבה סביב הקדח. הכוס חותכת גם כל מוט זיון שהיא פוגשת. את מיקום הקדח קובעים מראש — לפי הנחיית מהנדס הקונסטרוקציה ובתיאום עם מתקין המעבר — לא תוך כדי קידוח. על הציוד — בעמוד ",
         { text: "קידוח בטון ביהלום", href: "/services/core-drilling/" },
         ".",
@@ -149,7 +150,7 @@ export const mamad: Job = {
           text: "דף ״תכנון ובניית מרחבים מוגנים״ של פיקוד העורף",
           href: "https://www.oref.org.il/heb/articles/emergency-preparedness/shelters-protected-rooms/2306/",
         },
-        // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+        // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
         ". המוצר שנבחר מהרשימה קובע את הקוטר ואת סוג הקיר שהוא מאושר לו; בתוך הגבולות האלה, ההנחיה בכתב של מהנדס הקונסטרוקציה קובעת באיזה קיר, היכן ובאיזה קוטר קודחים, בתיאום עם המתקין.",
       ],
     },
@@ -205,19 +206,19 @@ export const mamad: Job = {
     {
       kind: "callout",
       tone: "warn",
-      // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+      // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
       text: "לפני שקובעים יום קידוח בממ״ד, ודאו שלמוצר המעבר יש אישור תקף של פיקוד העורף, שיש מתקין עם תעודת הסמכה, ושיש הנחיה בכתב של מהנדס קונסטרוקציה — באיזה קיר, היכן ובאיזה קוטר קודחים. חציבה בקירות הממ״ד, וכל שינוי בחלון הממ״ד או בדלת ההדף, אסורים. בכל ספק פיקוד העורף מחליט — לא אנחנו ולא המתקין.",
     },
     { kind: "heading", level: 2, text: "מה כלול בקידוח בקיר ממ״ד, ומה לא?" },
     {
       kind: "list",
       items: [
-        // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+        // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
         "כלול: בדיקת הקיר, הנקודה והקוטר מול המוצר שנבחר, מול הנחיית המהנדס ומול המתקין, לפני הקידוח",
         "כלול: קידוח ליבה רטוב בכוס יהלום, שליפת הליבה מהקיר וניקוי הקדח לדופן חלקה",
         "כלול: הגנה על הרצפה משני צידי הקיר ואיסוף מי הקידוח והבוצה",
         "פינוי הבטון שנחתך מהאתר — לא כלול בכל עבודה; נקבע בהצעת המחיר",
-        // 🔶 confirm — Q14 (business-facts §K): who supplies / installs the passage is open.
+        // Q14: wording approved by the owner 2026-10-27 — we drill; the passage is not included.
         "לא כלול: מוצר המעבר, התקנתו ואיטומו — לפי המפרט, רק בידי מתקין עם תעודת הסמכה מהיצרן או מהמשווק בישראל",
         "לא כלול: ברזי הניקוז וחיבור המזגן",
         "לא כלול: בדיקת האטימות לפי ת״י 4577, שהמפרט דורש אחרי התקנת המעבר, וכל פנייה לפיקוד העורף",
@@ -242,17 +243,17 @@ export const mamad: Job = {
         },
         {
           q: "מה קורה אם הכוס פוגשת ברזל זיון בקיר הממ״ד?",
-          // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+          // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
           a: "כוס יהלום חותכת את המוט יחד עם הבטון; היא לא עוקפת אותו. המפרט מורה להימנע מחיתוך רשתות זיון, אבל קיר ממ״ד הוא בטון מזוין, ומיקום שנקבע מראש לבדו לא מבטיח שהכוס לא תפגוש מוט. את מקום הקדח קובע מראש מהנדס הקונסטרוקציה, בתיאום עם מתקין המעבר ולפי המוצר, ובכל ספק לגבי חיתוך זיון בקיר ממ״ד ההכרעה של המהנדס ושל פיקוד העורף — לא שלנו ולא של המתקין.",
         },
         {
           q: "מי מאשר קידוח בקיר ממ״ד, ומה עם מהנדס?",
-          // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+          // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
           a: "פיקוד העורף קובע את הכללים ומאשר את מוצרי המעבר. לקדח בממ״ד קיים המפרט דורש קדח עגול עד 8 אינץ׳ בקידוח בטון, מעבר בעל אישור תקף, מתקין עם תעודת הסמכה ובדיקת אטימות לפי ת״י 4577 אחרי ההתקנה. אצלנו גם קדח למעבר מאושר נעשה רק לפי הנחיה בכתב של מהנדס קונסטרוקציה, שקובע אם מותר, היכן ובאיזה קוטר. פתח מנוסר — רק לפי תוכנית חתומה של מהנדס קונסטרוקציה ואחרי שפיקוד העורף אישר אותו; אם העבודה טעונה היתר בנייה, מחליטה עליו הוועדה המקומית לתכנון ולבנייה. בכל ספק פנו לפיקוד העורף לפני הקידוח; פרטי הפנייה בדף השאלות והתשובות שלו.",
         },
         {
           q: "מה צריך להיות מוכן ביום הקידוח בממ״ד?",
-          // 🔶 confirm — Q13 (business-facts §K); changes together with lib/articles/mamad-drilling.ts.
+          // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
           a: "מוצר מעבר בעל אישור תקף של פיקוד העורף; הנחיה בכתב של מהנדס קונסטרוקציה — באיזה קיר, היכן ובאיזה קוטר קודחים; נקודה שסומנה לפיה, בתיאום עם המתקין המוסמך; וגישה פנויה לנקודה משני צידי הקיר — ארונות ומדפים שפונו, או שסוכם בהצעת המחיר מי מפנה אותם. את מערכת הסינון אנחנו מכסים לפני הקידוח. חציבה בקירות הממ״ד, וכל שינוי בחלון הממ״ד או בדלת ההדף, אסורים, ובכל ספק פיקוד העורף מחליט.",
         },
       ],

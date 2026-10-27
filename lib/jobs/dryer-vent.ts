@@ -19,8 +19,8 @@ import type { Job } from "./types";
  * ממ״ד air purification), no exemption covers a dryer vent (Nevo text read 26/10/2026), so the
  * local committee decides; land law s.52 + model bylaws s.2/s.64. ממ״ד: one neutral pointer to
  * Home Front Command. No price figure (drilling per hole, no minimum — owner 2026-10-25), no bit
- * sizes we carry (Q3), no durations, no scanning claim. No `ownerApproved` — ships unsigned until
- * the owner has read it.
+ * sizes we carry (Q3), no durations, no scanning claim. Signed: the owner approved it on
+ * 2026-10-27 (business-facts §J).
  */
 export const dryerVent: Job = {
   pillar: "core-drilling",
@@ -35,6 +35,7 @@ export const dryerVent: Job = {
   whatsappText: "היי, הגעתי מהעמוד קידוח חור למייבש כביסה באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-26",
   dateModified: "2026-10-26",
+  ownerApproved: "2026-10-27",
   blocks: [
     {
       kind: "answer",

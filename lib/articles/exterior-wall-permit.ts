@@ -12,8 +12,8 @@ import type { Article } from "./types";
  * read. The facade-window referral to HFC quotes HFC's letter of 10/02/2019 §8א; the ממ״ד window and
  * AC rules quote the oref.org.il FAQ, with HFC as the decider. The new-ממ״ד connecting opening and
  * the temporary order in regs 30א–30ו were not researched and are kept out of scope. No price, no
- * business figure (content-standards §6). Unsigned: no ownerApproved until the owner has read this
- * page (business-facts §J).
+ * business figure (content-standards §6). Signed: the owner approved it on 2026-10-27
+ * (business-facts §J).
  */
 export const exteriorWallPermit: Article = {
   slug: "exterior-wall-permit",
@@ -23,6 +23,7 @@ export const exteriorWallPermit: Article = {
   datePublished: "2026-10-26",
   dateModified: "2026-10-26",
   authorId: "owner",
+  ownerApproved: "2026-10-27",
   relatedServices: ["wall-sawing", "core-drilling"],
   blocks: [
     {
@@ -74,7 +75,7 @@ export const exteriorWallPermit: Article = {
     },
     {
       kind: "paragraph",
-      text: "תקנה 19 היא הפטור היחיד שמזכיר פתח במעטפת הבניין. עברנו על כל רשימת העבודות הפטורות, תקנות 5–39ט, בנוסח שבנבו נכון ל-26/10/2026: מלבד הוראת השעה להקמת ממ״ד (תקנות 30א–30ו), שאינה בעמוד הזה, לא מצאנו בתקנות הפטור פטור לחלון או לדלת חדשים בקיר חיצוני של דירה קיימת, להגדלת פתח, או לפתח אוורור בקיר חיצוני.",
+      text: "תקנה 19 היא הפטור היחיד שמזכיר פתח במעטפת הבניין. עברנו על כל רשימת העבודות הפטורות, תקנות 5–39ט, בנוסח שבנבו נכון ל-26/10/2026: מלבד הוראת השעה להקמת ממ״ד (תקנות 30א–30ו, בתוקף לפי נבו עד 26.10.2026), שאינה בעמוד הזה, לא מצאנו בתקנות הפטור פטור לחלון או לדלת חדשים בקיר חיצוני של דירה קיימת, להגדלת פתח, או לפתח אוורור בקיר חיצוני.",
     },
     {
       kind: "paragraph",
@@ -115,7 +116,7 @@ export const exteriorWallPermit: Article = {
           "פתח למזגן",
           "פטור לפי תקנה 19 כשהמערכת עצמה מותקנת לפי סדר המיקומים שבה — מקום ייעודי בהיתר, מסתור הכביסה או הגג, ורק אז קיר חיצוני שאינו פונה לרחוב — עד 60,000 BTU, בתנאי מניעת הרעש ובתנאי תקנה 2; אחרת — היתר מהוועדה המקומית",
           "הפטור אינו מחליף הסכמות (תקנה 4); פגיעה ברכוש המשותף או בחזות — האסיפה הכללית",
-          // 🔶 confirm — Q13 (business-facts §K), same as mamad-drilling.ts and lib/jobs/mamad.ts.
+          // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
           "בקיר נושא, מקשיח או בספק — מהנדס; בממ״ד — אנחנו קודחים רק לפי הנחיה בכתב של מהנדס קונסטרוקציה, והמזגן — לפי פיקוד העורף על הקיר הפנימי בלבד, וצנרת המיזוג עוברת ״בקיר פנימי״ דרך מעבר בעל אישור תקף מהפיקוד — לא דרך הקיר החיצוני של הממ״ד; הפיקוד מכריע",
         ],
         [

@@ -24,8 +24,8 @@ const config = {
     "/thank-you/",
     "/privacy/",
     "/accessibility/",
-    // Shelter pages: no seasonal promotion beside Home Front Command rules. Default chosen
-    // 2026-10-26 pending the owner (business-facts Q10); the wartime line still shows.
+    // Shelter pages: no seasonal promotion beside Home Front Command rules. Confirmed by the
+    // owner 2026-10-27 (business-facts Q10); the wartime line still shows.
     "/guides/mamad-drilling/",
     "/services/core-drilling/mamad/",
   ],

@@ -16,7 +16,7 @@ import type { Article } from "./types";
  * when a by-law and the regulations differ, and whether a core-drilling rig is a "machine".
  * Time ranges are written "בין X ל-Y" / "מ-X עד Y", never "X–Y": in an RTL paragraph the bidi
  * algorithm reverses "20:00–07:00" (see hoursLines in lib/site.ts).
- * No ownerApproved: the page ships unsigned until the owner has read it (business-facts §J).
+ * Signed: the owner approved it on 2026-10-27 (business-facts §J).
  */
 export const noiseHours: Article = {
   slug: "noise-hours",
@@ -26,6 +26,7 @@ export const noiseHours: Article = {
   datePublished: "2026-10-26",
   dateModified: "2026-10-26",
   authorId: "owner",
+  ownerApproved: "2026-10-27",
   relatedServices: ["wall-sawing", "core-drilling", "demolition"],
   // Noise hours are enforced by municipal inspectors and the police, not by planning or HFC.
   sourcesDecider: "פקחי הרשות המקומית והמשטרה בשטח, ובמחלוקת — בית המשפט",

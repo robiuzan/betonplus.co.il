@@ -10,10 +10,10 @@ import type { Article } from "./types";
  * up to 8 inches, approved product, certified installer, airtightness test).
  * Names no passage system or product and never says we install one — only that we drill the
  * hole (business-facts §A, §H). Never interprets the bio's "כולל ממ״דים".
- * Engineer before a passage hole is written as "always", framed as OUR practice, pending owner
- * question Q13 (§K) — every line marked 🔶 changes together with lib/jobs/mamad.ts and the
- * llms.txt note. No official text requires one (HFC: "ניתן לפנות"), and the page says so.
- * No ownerApproved: ships unsigned until the owner reads it (business-facts §J).
+ * Engineer before a passage hole: "always", framed as OUR practice — confirmed by the owner on
+ * 2026-10-27 (Q13, §K); the lines marked Q13 match lib/jobs/mamad.ts and the llms.txt note. No
+ * official text requires one (HFC: "ניתן לפנות"), and the page says so.
+ * Signed: the owner approved it on 2026-10-27 (business-facts §J).
  */
 export const mamadDrilling: Article = {
   slug: "mamad-drilling",
@@ -23,6 +23,7 @@ export const mamadDrilling: Article = {
   datePublished: "2026-10-26",
   dateModified: "2026-10-26",
   authorId: "owner",
+  ownerApproved: "2026-10-27",
   relatedServices: ["core-drilling", "wall-sawing"],
   blocks: [
     {
@@ -137,7 +138,7 @@ export const mamadDrilling: Article = {
     {
       kind: "paragraphLinks",
       parts: [
-        // 🔶 confirm — Q13 (business-facts §K), same as the engineer paragraph, the checklist and the FAQ.
+        // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
         "בבטון פלוס אנחנו קודחים בקירות ממ״ד קיימים את הקדח שדורש מעבר מאושר, בקוטר שהמוצר דורש ובמיקום שקבע מהנדס הקונסטרוקציה. הפרטים בעמוד ",
         {
           text: "קידוח בקיר ממ״ד למזגן ולמעבר צנרת",
@@ -185,7 +186,7 @@ export const mamadDrilling: Article = {
     {
       kind: "paragraphLinks",
       parts: [
-        // 🔶 confirm — Q13 (business-facts §K): engineer before a ממ״ד passage hole — always, or only when the wall, rebar or position is uncertain. Written as "always" (engineer-approval guide: "בכל ממ״ד … רק כשיש תוכנית חתומה").
+        // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
         "ומהנדס? לבדיקת תקינות מבנה הממ״ד, פיקוד העורף כותב ש״ניתן לפנות למהנדס מוסמך על מנת לגבש חוות דעת בהתאם לתקנות פיקוד העורף״. הוראה רשמית שמחייבת מהנדס לקדח כזה לא מצאנו; אצלנו, גם קדח למעבר מאושר אנחנו קודחים רק לפי הנחיה בכתב של מהנדס קונסטרוקציה. פתח שאינו קדח למעבר מאושר עד 8 אינץ׳ — לדלת, לחלון או קדח גדול יותר — אינו בגדר מה שהמפרט מתיר: פיקוד העורף מחליט אם הוא מותר בכלל, ושאלה כזו מפנים אליו לפני כל עבודה. אם הוא מותר, נדרשת לו תוכנית חתומה של מהנדס קונסטרוקציה, ואם העבודה טעונה היתר בנייה — מחליטה עליו הוועדה המקומית; על התוכנית ההנדסית — במדריך ",
         {
           text: "מתי נדרש אישור מהנדס קונסטרוקציה לפתח",
@@ -222,7 +223,7 @@ export const mamadDrilling: Article = {
       items: [
         "אישור פיקוד העורף למעבר שנבחר, בתוקף, ובאיזה קיר הוא מאושר: חיצוני ופנימי, או פנימי בלבד.",
         "הקוטר והמיקום שהמעבר דורש, עד 8 אינץ׳, ומי המתקין המוסמך שיתקין אותו אחרי הקידוח.",
-        // 🔶 confirm — Q13 (business-facts §K), same as the engineer paragraph and the FAQ.
+        // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
         "הנחיה בכתב של מהנדס קונסטרוקציה לקדח: אם מותר, היכן ובאיזה קוטר.",
         "סוג הקיר ועוביו אם ידוע. לפי תקנה 208 העובי המינימלי הוא 20 ס״מ בקיר פנימי, 25 ס״מ בקיר חיצוני, 15 ס״מ בקיר המשותף לשני מרחבים מוגנים צמודים, ו-30 ס״מ בקיר שבו מותקן חלון הדף נגרר; ביישובים קדמיים חלות הוראות נפרדות.",
         "בניקוז: איזה פתרון נבחר — צמד ברזים או ברז תלת־דרכי.",
@@ -253,7 +254,7 @@ export const mamadDrilling: Article = {
         },
         {
           q: "צריך מהנדס כדי לקדוח מעבר בממ״ד?",
-          // 🔶 confirm — Q13 (business-facts §K). If the owner answers "only when uncertain", replace "תמיד" with "כשאין ודאות לגבי הקיר, הזיון או מיקום הקדח —".
+          // Q13 ✅ owner 2026-10-27: always — our practice (business-facts §K).
           a: "מצד פיקוד העורף, את התנאים לקדח עצמו קובעים המפרט ותנאי האישור של מוצר המעבר; הוראה רשמית שמחייבת מהנדס לקדח כזה לא מצאנו. אצלנו קודחים בקיר ממ״ד תמיד רק לפי הנחיה בכתב של מהנדס קונסטרוקציה, שקובע אם מותר, היכן ובאיזה קוטר. פתח שאינו קדח למעבר מאושר — לדלת, לחלון או מעל 8 אינץ׳ — אינו בגדר מה שהמפרט מתיר: פיקוד העורף מחליט אם הוא מותר בכלל; אם כן — רק לפי תוכנית חתומה של מהנדס קונסטרוקציה, ואם העבודה טעונה היתר בנייה, מחליטה עליו הוועדה המקומית.",
         },
       ],

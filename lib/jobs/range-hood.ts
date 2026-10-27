@@ -11,7 +11,7 @@ import type { Job } from "./types";
  * Second Schedule 2.40, 2.44, 2.45, 2.61 for the windowless service room. Deciders: the local
  * committee, the general assembly, the structural engineer, Home Front Command (one ממ״ד pointer).
  * Pricing: per hole, no minimum (owner, Q2) — no figure. Removal off site is set in the quote
- * (Q12). Unsigned: no `ownerApproved` until the owner has read this page (business-facts §J).
+ * (Q12). Signed: the owner approved it on 2026-10-27 (business-facts §J).
  */
 export const rangeHood: Job = {
   pillar: "core-drilling",
@@ -25,6 +25,7 @@ export const rangeHood: Job = {
   whatsappText: "היי, הגעתי מהעמוד קידוח חור לקולט אדים באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-26",
   dateModified: "2026-10-26",
+  ownerApproved: "2026-10-27",
   blocks: [
     {
       kind: "answer",
