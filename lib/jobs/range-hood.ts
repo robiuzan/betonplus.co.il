@@ -163,6 +163,7 @@ export const rangeHood: Job = {
         ".",
       ],
     },
+    { kind: "figure", slot: "detail" },
     { kind: "heading", level: 2, text: "קידוח לונטה — חור לוונטה בשירותים ובמקלחת" },
     {
       kind: "paragraphLinks",

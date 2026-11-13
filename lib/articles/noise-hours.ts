@@ -74,6 +74,7 @@ export const noiseHours: Article = {
         ".",
       ],
     },
+    { kind: "figure", slot: "mid" },
     { kind: "heading", level: 2, text: "האם מותר לקדוח בין 14 ל-16?" },
     {
       kind: "paragraph",

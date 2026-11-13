@@ -1,8 +1,11 @@
 # docs/photo-briefs/ — shot lists for the owner's camera
 
-This site ships **zero photographs** (`business-facts.md` §D, `optimization-backlog.md` §7.2). The
-work photography is an owner-supply item: real openings, real core holes, the diamond kit on a real
-floor. **Never stock, never generated, never a competitor's image** —
+This site ships **zero photographs** (`business-facts.md` §D, `optimization-backlog.md` §7.2). Its
+page images, since the owner's decision of 2026-10-29, are **AI illustrations** under a site-wide note
+(CLAUDE.md §15) — they are not these photographs and do not replace them. The work photography is an
+owner-supply item: real openings, real core holes, the diamond kit on a real floor. A real photograph
+would enter the page-image manifest as `owner-supplied` and replace a rendering one for one, and is the
+only thing that can be captioned as evidence of a job. **Never stock, never a competitor's image** —
 [eeat-and-trust.md](../eeat-and-trust.md) §6.
 
 A brief here is what the owner reads before he puts his phone in front of a job: which slot the
@@ -10,9 +13,10 @@ picture fills, what has to be in frame, what must survive a `cover` crop, what m
 and the Hebrew `alt` and technical caption that will ship with it.
 
 **Written by** the `image-art-director` agent. **Slot widths and ratios** come from
-`.claude/skills/page-imagery/SKILL.md` — never guessed. **Generated assets that depict nothing
-readable as our work** (the share card, an abstract texture) are not briefed here; they are Media
-Studio prompt files under `Media Studio/prompts/betonplus/`.
+`.claude/skills/page-imagery/SKILL.md` — never guessed. The AI illustrations are not briefed here: they
+are planned in `content/images/plan.json` and rendered from Media Studio prompt files under
+`Media Studio/prompts/betonplus/` (skill `page-images-pipeline`). The slot names in the table below are
+the original 2026-09-06 ones and map onto the current slots (`main` / `detail` / `work`).
 
 Format:
 

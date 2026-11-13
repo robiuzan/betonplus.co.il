@@ -46,3 +46,23 @@
 /opengraph-image
   Content-Type: image/png
   Cache-Control: public, max-age=86400
+
+# The owner's logo files (public/brand/, 2026-10-29) and the icons. Next puts a ?<hash> query on
+# the icon links it emits, but a browser asking for /favicon.ico on its own, and every /brand/*
+# request, carries none — so a change waits out this window at the edge and in browsers. One day,
+# like the share card above: the header logo is on every page, and a revalidation per visit would
+# be a wasted round trip.
+/brand/*
+  Cache-Control: public, max-age=86400
+
+# Page images (CLAUDE.md §15). An installed file is never edited in place: a replacement is a NEW
+# slug and the old file stays 60 days, so a month at the edge and in browsers is safe. The
+# review-only /images/_candidates/ folder is pruned from every production export.
+/images/*
+  Cache-Control: public, max-age=2592000
+/favicon.ico
+  Cache-Control: public, max-age=86400
+/icon.png
+  Cache-Control: public, max-age=86400
+/apple-icon.png
+  Cache-Control: public, max-age=86400

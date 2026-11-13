@@ -1,0 +1,3544 @@
+{
+  "version": 1,
+  "site": "betonplus.co.il",
+  "gates": {
+    "minPerContentPage": 0,
+    "maxImageBytes": 204800,
+    "maxPageImageBytes": 614400,
+    "maxTotalBytes": 12582912,
+    "pageBudgets": {
+      "/gallery/": 2097152
+    }
+  },
+  "images": [
+    {
+      "id": "about-work",
+      "file": "about/tidy-finished-opening-kit-on-trolley-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 75312,
+      "sha256": "f4ff16e9d2ea4cb0216b6f33cca28871a268263a31173b903d2a4f175dcc0e5d",
+      "sizeClass": "half",
+      "alt": "עגלה עמוסה בציוד ניסור: יחידה הידראולית, צינורות, דיסק יהלום ושואב רטוב, ומאחוריה פתח חתוך בקיר בטון באור יום רך.",
+      "caption": "בסיום עבודת ניסור אורזים את הציוד על עגלה אחת: יחידה הידראולית, מסילה, דיסק יהלום, צינורות מים ושואב רטוב, כדי לפנות את החדר בסדר.",
+      "altEn": "Cart loaded with wall saw kit, power pack, hoses, diamond blade and wet vacuum, facing a clean cut opening in a concrete wall in soft daylight.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/about/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/about-work.md",
+        "promptSha": "12bc4b984b2a702ba9a2e1b9834c89a2f64ab29e47cb77aa7a497ebf67da76a0",
+        "masterSha": "274a55f013cd101eac57521966fbe20f9eec1f33559d131068a5582b2dc1613b",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "unsafe-opening",
+            "impossible",
+            "scene-mismatch",
+            "season-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "service-areas-strip-2",
+      "file": "areas/freshly-cut-window-opening-private-house-exterior-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 96754,
+      "sha256": "10d134a2a1e88b802131a9ed79b23fbaee366907c38c0d6eaac5f5d52d322022",
+      "sizeClass": "tile",
+      "alt": "פתח מרובע בקיר בלוקים מטויח מבחוץ, עם סמוכה מתחת לקורת עץ, סולם אלומיניום, בלוקים על קורות ויריעת ניילון על שביל רטוב.",
+      "caption": null,
+      "altEn": "Square opening cut in a plastered block wall with a steel prop under a timber plank, a ladder, stacked blocks and plastic sheeting on a wet garden path.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/",
+          "slot": "strip-2",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/service-areas-strip-2.md",
+        "promptSha": "163f993c4a74a9ecb5a60a87cd178236a155741d5fb2b2ef820042afd02b9f7d",
+        "masterSha": "c008293371735b06dd5d52421016b0295388b42f21b26da7368189735e1e63cd",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "service-areas-strip-1",
+      "file": "areas/man-wall-saw-older-walk-up-flat-terrazzo-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 57682,
+      "sha256": "53eb363e12e544cdfae65f68658a7015d1a1fbce60785e48b387bd5393eec049",
+      "sizeClass": "tile",
+      "alt": "עובד מכוון מסור קיר על מסילת פלדה בקיר טיח, עם צינור מים, יחידה הידראולית, שואב רטוב ויריעות ניילון על הרצפה.",
+      "caption": null,
+      "altEn": "Worker guides a rail-mounted wall saw along a steel rail on a plaster wall, with a water hose, power pack, wet vacuum and plastic sheeting on the floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/",
+          "slot": "strip-1",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/service-areas-strip-1.md",
+        "promptSha": "dec0412ec9eb51010de48d5febfeb6762edf6b179aae951fae6e683f1d0d59f2",
+        "masterSha": "015d87ef82eebd3d9d6bf34b128b118c3b3712ceed7c21b3dab69189f369c242",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch",
+            "season-mismatch",
+            "missing-ppe",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "reject"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "service-areas-strip-3",
+      "file": "areas/technician-floor-saw-industrial-hall-slab-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 67084,
+      "sha256": "39ae88e0e1f884a4cacee76680ecfbb874f9e973f54258df8c2aac262f5484d6",
+      "sizeClass": "tile",
+      "alt": "עובד עם אוזניות מגן ומשקפי מגן מנחה מסור רצפה עם דיסק יהלום לאורך קו גיר על פלטת בטון באולם, כשמים זורמים אל הדיסק",
+      "caption": null,
+      "altEn": "Worker in ear defenders and safety glasses guides a walk-behind floor saw along a chalk line on a concrete slab in a large hall, with water at the blade.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/service-areas/",
+          "slot": "strip-3",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "floor-ceiling-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/service-areas-strip-3.md",
+        "promptSha": "96ef61567a4b4c629596b064d8d97dacec4e8e491300c31028daab3213d4582a",
+        "masterSha": "796e82bdf5d5f93ce217c5468633389b4402a322c00abd319710eca14a062190",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch",
+            "photoshoot-look",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "contact-main",
+      "file": "contact/technician-photographing-marked-wall-with-phone-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 57142,
+      "sha256": "7607ac3642ccc3d226d17edefe73af26c0c2532ee1d027c21ae56edd56ec96fc",
+      "sizeClass": "half",
+      "alt": "אדם עם משקפי מגן על המצח מותח מטר מדידה לאורך סימון מלבן בסרט הדבקה כחול על קיר בטון מטויח, ומצלם את הקיר בטלפון.",
+      "caption": null,
+      "altEn": "Man with safety glasses on his forehead holds a tape along a blue masking tape rectangle on a plastered concrete wall while photographing it with a phone.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/contact/",
+          "slot": "main",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "diagnosis",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/contact-main.md",
+        "promptSha": "1dfe741a23fb6baa073643a1393133f4c2dbcb84811eebf081ebfb4e4f2c812d",
+        "masterSha": "edf864a5ade58d4e8ddfadfb9212643315165c75ab6696143fb2bf5175b7c209",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "badge-missing",
+            "busy-corner",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-2",
+      "file": "gallery/core-holes-with-conduits-parking-level-wall-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 68720,
+      "sha256": "be58bd3064fa7fad10d7438cc2d50488bc7812a0efc8e2db1a5e135f39e9ac3e",
+      "sizeClass": "half",
+      "alt": "שורת חורי קידוח יהלום עגולים בקיר בטון חשוף בחניון, צינורות גרוע אפורים עוברים בחלק מהם וקו סימון מעליהם, ויריעות מקופלות על הרצפה.",
+      "caption": "קידוח יהלום במעבר צנרת נעשה לאורך קו סימון אחד, כך שכל הפתחים באותו גובה והצנרת עוברת ישר. יריעות מגינות על הרצפה מפני הבוצה.",
+      "altEn": "Row of round diamond-drilled holes in a bare concrete car park wall, grey conduits through some, a pencil line above and folded dust sheets below.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 2
+        }
+      ],
+      "status": "candidate",
+      "people": [],
+      "phase": "done",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/gallery-generated-2.md",
+        "promptSha": "93bfbeae462c0dbb51f5980c0e00f5ce5e9cd193108d85cf81d0e582a8034ce6",
+        "masterSha": "3c638ed48708f515f884c2e282712150c033d1ddffbd465cf99a12fdb21540c3",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "scene-mismatch",
+            "impossible"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": null
+      },
+      "approved": null,
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-6",
+      "file": "gallery/crew-kit-packed-on-trolley-at-apartment-door-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 89234,
+      "sha256": "75e60420c7bd002748eeee2023025d6b8a40a7c6b64b594ed33ab824236b23a2",
+      "sizeClass": "half",
+      "alt": "עגלת הובלה מפלדה עם שואב רטוב, צינור מים, ארגזי דיסק יהלום ומסילה, ובמרחק פתח קידוח וחיתוך בקיר, באור שקיעה חם.",
+      "caption": "בסיום עבודה אורזים את הציוד על עגלה אחת: צינור המים מגולגל, השואב הרטוב ריק והמסילה והדיסקים מקובעים, כדי שיוצאים בלי להשאיר אבק או בוצה.",
+      "altEn": "Steel sack truck loaded with a wet vacuum, water hose, diamond blade cases and a rail, with cut openings in the far room in warm light.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 6
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/gallery-generated-6.md",
+        "promptSha": "849c93db4e2431b180fb4305ee600ed269b39a475796e2f7c9e05e8d6339fa86",
+        "masterSha": "0aeed26f13c678f8a544cc12f63a63bdddcc67dfcc34e3e1869e3b13f30aed9e",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "photoshoot-look"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-3",
+      "file": "gallery/cut-slab-opening-seen-from-below-props-hoist-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 97660,
+      "sha256": "af96d275b3cd192b5ee4725a79cebefed4fa5645ab58145ee702e62f5dd9f449",
+      "sizeClass": "half",
+      "alt": "פתח מלבני בפלטת בטון מזוין מבט מלמטה, סמוכות פלדה סביבו, מנוף שרשרת קטן, יריעת ניילון ושואב רטוב על הרצפה ואור שמש חזק.",
+      "caption": "לפני השלמת החיתוך הפלטה נתמכת בסמוכות, ובוצת החיתוך נאספת על יריעת ניילון ובשואב רטוב כדי לשמור על סביבת עבודה נקייה.",
+      "altEn": "Rectangular opening cut in a reinforced concrete slab seen from below, with steel props, a chain hoist, plastic sheeting, a wet vacuum and bright sun.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "floor-ceiling-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/gallery-generated-3.md",
+        "promptSha": "8b0343764a9e7edb015b3a3eabd61c887af7e9e86522a56829bc30f9d0f6cfa4",
+        "masterSha": "a513b894b998b62bd3a4329ba55e0084a3b34284624a0841fbb312f06f39388a",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch",
+            "unsafe-opening"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-1",
+      "file": "gallery/wide-finished-doorway-between-rooms-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 60512,
+      "sha256": "5f487637a8d4be56631594b9b612f33389d2e31423ea30f87afcac1c3c4aaf83",
+      "sizeClass": "half",
+      "alt": "פתח רחב בקיר בטון בין סלון למטבח, עם חיתוכים ישרים, אגרגט גלוי, ריצוף אחיד שממשיך דרכו ויריעת ניילון על הרצפה.",
+      "caption": "בסיום ניסור קיר בטון נבדקים קווי החיתוך, הפינות והמשקוף, וגם הרצפה מכוסה ביריעת ניילון כדי להגן על הריצוף בזמן העבודה.",
+      "altEn": "Wide doorway cut through a concrete wall between living room and kitchen, with straight edges, visible aggregate, tiled floor and plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/gallery-generated-1.md",
+        "promptSha": "ed1370883e3110637215a590599bab2e5c4febd7c8cef5405d70f7992940bffa",
+        "masterSha": "4fdd63273d45575821177a250dbcc225eba4fda3cd0c35905f4650d65ec0a3a7",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "unsafe-opening",
+            "scene-mismatch",
+            "impossible"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "gallery-generated-4",
+      "file": "gallery/wire-cut-block-lifted-by-chain-hoist-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 149356,
+      "sha256": "5d055c30398a8ce6e06101ed1957b005f582b057100d3e34633584838459bc7b",
+      "sizeClass": "half",
+      "alt": "גוש בטון מנוסר תלוי על שרשראות מגביה, מעל קורות עץ, וכבל יהלום מגולגל על יריעת ניילון ליד יחידת הנעה ושואב רטוב.",
+      "caption": "אחרי ניסור בכבל יהלום הגוש מורם על רתמת שרשרת ומונח על קורות עץ. כך מפנים חלקי בטון בצורה מבוקרת, והכבל והמנוע נשארים מחוץ לאזור התלוי.",
+      "altEn": "Cut concrete block hanging from a chain sling above timber blocks, with coiled diamond wire, a drive unit and a wet vacuum on plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 4
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "wire-saw",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/gallery-generated-4.md",
+        "promptSha": "ee194ed142ad8a87eaab990f6b18f4b27301549d97612f4dc739f17bec29cf66",
+        "masterSha": "7ba1dcd2e05975f98a92130ec8e60bf47925d2c1cb454b6c5b1be6db97d80b33",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "guides-exterior-wall-permit-lead",
+      "file": "guides/chalk-outline-window-on-exterior-wall-ladder-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 70962,
+      "sha256": "bc4b7028f493ce5b6c2431ded1753dc508a06bfcfb01f7fc6ad7f10c2540903d",
+      "sizeClass": "half",
+      "alt": "קיר חוץ מטוייח בהיר עם מלבן סימון בגיר לפתח, סרגל מים אדום על הריצוף, סולם אלומיניום נשען ומטר תלוי על מסמר, וצללי עלים על הטיח.",
+      "caption": "סימון הפתח בגיר על הקיר החיצוני נעשה לפני כל חיתוך, עם פלס ומטר, כדי שקווי הניסור ייקבעו ויתבדקו מראש בגובה ובקו ישר.",
+      "altEn": "Pale plaster exterior wall with a chalk rectangle marking an opening, a red spirit level on the paving, a leaning aluminium ladder and a hanging tape measure.",
+      "thumb": {
+        "file": "guides/chalk-outline-window-on-exterior-wall-ladder-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 15974,
+        "sha256": "b360c78e77b93aa803791513e0054b7103640927011bcdee6c9385191013cfb1"
+      },
+      "placements": [
+        {
+          "route": "/guides/exterior-wall-permit/",
+          "slot": "lead",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/guides-exterior-wall-permit-lead.md",
+        "promptSha": "03f9052d75426939de81f779855a9367d94aecf73e23eb3a4867dbb7ce058274",
+        "masterSha": "84c5ff775ed6990a085123278b3c31edec3f31d04901df3ae29db0f486827659",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "guides-sawing-vs-demolition-lead",
+      "file": "guides/man-checking-clean-sawn-opening-edges-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 54144,
+      "sha256": "d6e23dde5c4d96000d64c660a180cfea3282eb8923c99909ba0c2a6250372cf0",
+      "sizeClass": "half",
+      "alt": "אדם עם משקפי מגן על המצח מעביר כף יד לאורך שפת פתח מנוסר בקיר פנימי, ולצדו גוש בטון על קורות עץ, יריעת ניילון וכבל מסודר",
+      "caption": "אחרי ניסור קירות עוברים בכף היד על שפת הפתח כדי לבדוק ישירות את הקו והזוויות. גם הגוש שהוצא מונח בצד על קורות עץ.",
+      "altEn": "Man with safety glasses on his forehead runs his palm along the cut edge of a wall opening, with a concrete block, plastic sheeting and a cable nearby.",
+      "thumb": {
+        "file": "guides/man-checking-clean-sawn-opening-edges-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 11496,
+        "sha256": "1de0233b4c610da913bb1110fffa5be0c0fd7c6514c910e58c480e1b7f96d8c9"
+      },
+      "placements": [
+        {
+          "route": "/guides/sawing-vs-demolition/",
+          "slot": "lead",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "done",
+      "service": "demolition",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/guides-sawing-vs-demolition-lead.md",
+        "promptSha": "32680e73f04903ee2e566106c6f90c7c6a3fc291af20b917769e74a8cf8fa090",
+        "masterSha": "709032881a746e0e8e0b69134b97f89812650a6f6a3ab70067726ae68300ff46",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "photoshoot-look",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "guides-mamad-drilling-lead",
+      "file": "guides/shelter-room-marked-point-scanner-on-floor-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 64578,
+      "sha256": "5e21fe1e858ea8388172c1461d5813f714cfb0b66ebca89f933140135380d390",
+      "sizeClass": "half",
+      "alt": "חדר ממ״ד עם קירות בטון אפורים וסימון בעיפרון על הקיר, ובסמוך סורק זיון, מעמד מקדח ליבה מוטה, גליל יריעת ניילון ומטר גלגלי על הרצפה.",
+      "caption": "לפני כל קידוח יהלום מסמנים נקודה על הקיר וסורקים את הבטון המזוין, כדי לאתר ברזל זיון ולבחור מיקום בטוח לקידוח.",
+      "altEn": "Shelter room with grey concrete walls, a pencil cross on the wall, and a rebar scanner, core drill stand, plastic sheeting roll and tape on the floor.",
+      "thumb": {
+        "file": "guides/shelter-room-marked-point-scanner-on-floor-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 11688,
+        "sha256": "b2e52dbfd3ecfece97d38f1df026295a7d8af91ef470457619c60f1b8b07420e"
+      },
+      "placements": [
+        {
+          "route": "/guides/mamad-drilling/",
+          "slot": "lead",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/guides-mamad-drilling-lead.md",
+        "promptSha": "b576042a4a49e18367b9d20df9f77fca4e14d814c7154df346a52d71b2ae1731",
+        "masterSha": "53c031dfd61cda58c715674265f80ef2603d61d56a1cf201b09ba03eb283c881",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "scene-mismatch",
+            "impossible"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "guides-noise-hours-lead",
+      "file": "guides/technician-coiling-hose-end-of-day-rig-on-stand-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 91986,
+      "sha256": "5f5f6e39967e4641a157a97474ae02c5897f414dc562c4335cb15b5476deff35",
+      "sizeClass": "half",
+      "alt": "אדם כורע על יריעת ניילון ומלפף צינור מים שקוף, ולצידו מקדח ליבה על המסילה, ליבת בטון על הרצפה ושואב רטוב ליד הדלת.",
+      "caption": "בסיום קידוח יהלום מקפלים את צינור המים, מכסים את הרצפה ביריעת ניילון ומפנים את הציוד, כדי שהאתר יישאר נקי ומסודר.",
+      "altEn": "A man crouches on plastic sheeting coiling a clear water hose, with a core drill on its stand, a concrete core and a wet vacuum nearby.",
+      "thumb": {
+        "file": "guides/technician-coiling-hose-end-of-day-rig-on-stand-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 22438,
+        "sha256": "46a0105261f307fa0cadfb5df3db08fe14931b8d6cf39c36ce89ecbc1c667a66"
+      },
+      "placements": [
+        {
+          "route": "/guides/noise-hours/",
+          "slot": "lead",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "done",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/guides-noise-hours-lead.md",
+        "promptSha": "7ce338d9788815ec7746e3159b582ba32a0e685af8f3b7cf02a48fdc10f0f949",
+        "masterSha": "5ac16f991e35d5285f406703a5b891b6816c4e3a2d2ed8136108513b1686318e",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "home-strip-2",
+      "file": "home/core-drill-rig-bit-in-wall-water-ring-wide-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 38598,
+      "sha256": "a09758eb873a6fbe680b7cab6074aa3a57ebea56fac863473bae036a28c86635",
+      "sizeClass": "tile",
+      "alt": "מקדח ליבה מעוגן לקיר בטון מטויח בחדר ריק, עם כוס קידוח יהלום, שואב רטוב ויריעת ניילון על הרצפה ודלי בוצה.",
+      "caption": null,
+      "altEn": "Core drill anchored to a plastered concrete wall in an empty room, with wet vacuum, plastic sheeting, water hose and a slurry bucket on the floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/",
+          "slot": "strip-2",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/home-strip-2.md",
+        "promptSha": "67c3015bdaf554e7ed0f165cce395401ca36860a93ef3fcfaa9e58778fb9ea8f",
+        "masterSha": "b00637c1f3cc1a031e82d594c76d22a26e3dc0a99eb8780e1efc81a2d344ea30",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "home-strip-3",
+      "file": "home/man-beside-opening-where-wall-stood-blocks-stacked-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 52536,
+      "sha256": "a087913d55d8cd40734779e3a601861969491c8ee367549637bb5d8a6b471d34",
+      "sizeClass": "tile",
+      "alt": "פועל מודד בסרט מדידה פלדה את שפת הפתח החתוך בבטון, ולצדו בלוקים מנוסרים על משטח עץ ושקי פסולת באור שקיעה חם.",
+      "caption": null,
+      "altEn": "Worker measures the edge of a saw-cut concrete opening with a steel tape, with stacked blocks on timber and rubble bags nearby in warm low light.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/",
+          "slot": "strip-3",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "done",
+      "service": "demolition",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/home-strip-3.md",
+        "promptSha": "88ac9f5446e3a66ee41e0a8b14fb96c1e07285938b271b43618b0ce81346ba38",
+        "masterSha": "de84997235910668958852ef97a5c3906ea10973af2a8bda1dc36ec123b2ed52",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "unsafe-opening",
+            "impossible",
+            "scene-mismatch",
+            "foreign"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "home-strip-1",
+      "file": "home/technician-rail-wall-saw-cutting-door-opening-01.webp",
+      "legacySrc": null,
+      "width": 960,
+      "height": 720,
+      "bytes": 64774,
+      "sha256": "29d97506d44096c25eae7e3c761155cd5ef7acc417cff4ecad9e0522c35dc6e3",
+      "sizeClass": "tile",
+      "alt": "עובד עם משקפי מגן ואטמי אוזניים מחזיק שלט בקרה ליד מסור קיר על מסילה, עם בוצה על הטיח, שואב רטוב ויחידה הידראולית על יריעת ניילון.",
+      "caption": null,
+      "altEn": "Worker in safety glasses and ear defenders holds a control box beside a rail-mounted wall saw, with slurry on the plaster and a wet vacuum on plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/",
+          "slot": "strip-1",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/home-strip-1.md",
+        "promptSha": "a9c2967911ad1cc69cf0a91c4ab63b803fea9425e42cef7662df0ea271b604c0",
+        "masterSha": "0c470f98dfcefbba054f17c005b5543e4e1be58b72a5a94a29b3c8f515f49e23",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "unsafe-opening",
+            "scene-mismatch",
+            "badge-missing",
+            "missing-ppe",
+            "photoshoot-look"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "reject"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "home-team",
+      "file": "home/two-man-crew-before-cut-opening-saw-and-rig-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 85682,
+      "sha256": "241ed8c82d676aedade417ea539a4d696dce0a9c22e514f257701b9042a569ff",
+      "sizeClass": "half",
+      "alt": "שני גברים עומדים מול פתח חתוך בקיר בטון מטויח, ולצדם מסור קיר על מסילה, מקדח ליבה על מעמד, יחידה הידראולית וצינורות על יריעת ניילון",
+      "caption": "לפני תחילת העבודה מפרסים יריעת ניילון ומציבים את הציוד במקומו: מסילה, מקדח ליבה ויחידה הידראולית. סידור מסודר מקל על חיתוך רטוב ועל ניקוי הבוצה.",
+      "altEn": "Two men stand beside a cut doorway in a plastered concrete wall, with a wall saw on its rail, a core drill rig, a power pack and hoses on plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/",
+          "slot": "team",
+          "order": 4
+        },
+        {
+          "route": "/about/",
+          "slot": "team",
+          "order": 1
+        },
+        {
+          "route": "/contact/",
+          "slot": "team",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner",
+        "aviad"
+      ],
+      "phase": "materials",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/home-team.md",
+        "promptSha": "65244cc78434630234639c410c325aca3e7a2109733faacdb7d740d87cc68f31",
+        "masterSha": "247e49f57572311cce1820b460526a1963c650029763ef695ead88971c4a8b26",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "aviad-01",
+          "aviad-02",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "unsafe-opening",
+            "photoshoot-look"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-mamad-detail",
+      "file": "jobs/bit-entering-thick-shelter-wall-water-ring-close-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 64014,
+      "sha256": "f7b845da2b4a6a138b1fd0bafdb01657c476a8bb366019c335642875ddc93ee2",
+      "sizeClass": "half",
+      "alt": "כוס קידוח יהלום נכנסת בקיר בטון צבוע, עם בוצה זולגת על הצבע, מעמד אופקי מעוגן לקיר ויריעת ניילון על הרצפה",
+      "caption": "בקידוח יהלום רטוב המים מקררים את כוס הקידוח ומפחיתים אבק, והמעמד המעוגן שומר על קידוח ישר. יריעת ניילון אוספת את הבוצה.",
+      "altEn": "Diamond core bit drilling into a painted concrete wall, grey slurry running down, anchored horizontal stand, plastic sheeting on the floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/mamad/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-mamad-detail.md",
+        "promptSha": "dd5c80915be6fe02fd1bb5e0ed530072b2a6487239ffe40363355d2b36bbddb3",
+        "masterSha": "00fa43517e83a4578bf1c2169596ad47a92f068100a4b7d35103aa4d709fc1d4",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-air-conditioner-main",
+      "file": "jobs/core-rig-beside-window-bedroom-wall-hole-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 87358,
+      "sha256": "44ec5cfb3ea620f1506acd6fc6ea9cd3fb3658ea3f5d8d7c23736e0a2a82af4b",
+      "sizeClass": "half",
+      "alt": "עובד עם משקפי מגן ומגני אוזניים מפעיל מקדח ליבה על קיר בטון מטויח בחדר שינה, כשצינור שואב רטוב אוסף בוצה ויריעות ניילון מכסות את הרצפה.",
+      "caption": "בקידוח יהלום רטוב המים מקררים את כוס הקידוח, והשואב הרטוב אוסף את הבוצה. יריעות הניילון על הרצפה ועל הריהוט מגינות על החדר.",
+      "altEn": "Worker in safety glasses and ear defenders runs a core drill on a plastered concrete wall, wet vacuum hose collecting slurry, plastic sheeting on floor and bed.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/air-conditioner/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 12
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-air-conditioner-main.md",
+        "promptSha": "8b46b6f50eba5fb45ee8ebbbde2844d9fd33fb6042108f692bc6541b666a58bc",
+        "masterSha": "de647ad28cb640ceacb8275ff73047e2bf47bb2eede8fe7bdfd4e095d1284129",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-mamad-main",
+      "file": "jobs/core-rig-in-shelter-room-wall-drilling-only-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 69874,
+      "sha256": "3742c1cf6f54223603725f76012bf27406361315eb5fdd3b22e2064681e90d42",
+      "sizeClass": "half",
+      "alt": "עובד בכובעי מגן אוזניים ומשקפי מגן מחזיק מקדח ליבה יהלום על סטנד בקיר בטון בממ״ד, עם מים, יריעת ניילון ושואב רטוב",
+      "caption": "בקידוח יהלום רטוב המים מקררים את כוס הקידוח ומנקזים את הבוצה, ויריעת ניילון על הרצפה שומרת על החדר נקי בזמן העבודה.",
+      "altEn": "Worker in ear defenders and safety glasses steadies a core drill on a stand at a concrete shelter room wall, with water, sheeting and a hose.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/mamad/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/guides/mamad-drilling/",
+          "slot": "mid",
+          "order": 2
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 15
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-mamad-main.md",
+        "promptSha": "51c264bbedb0fa7617c1d0ef2e1ca39f49e2a3b27762e4409c6b98d1ed8bbb68",
+        "masterSha": "3aa3e3109968e0f7ee16481f931e2faac2fd199b1a94925efaabfe3de6fb770c",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "impossible",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-window-opening-detail",
+      "file": "jobs/corner-hole-and-saw-kerfs-half-cut-window-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 67986,
+      "sha256": "c046774c36c394d15d3ef01729f558e8f610d50014efac145a0dd65fe431cc39",
+      "sizeClass": "half",
+      "alt": "פינת פתח חצוי בקיר טיח: חור קידוח ליבה ושני חריצי ניסור רטובים לאורך סימון עיפרון, מסילה מוברגת מעל ובוצה זולגת על הקיר.",
+      "caption": "קידוח ליבה בפינת הסימון מאפשר לדיסק היהלום לסיים את החיתוך בלי לחרוג מהקו. מי החיתוך מקררים את הדיסק ושואבים את הבוצה ליריעת הניילון.",
+      "altEn": "Corner of a half-cut wall opening with a core hole, two wet saw kerfs along a pencil outline, a bolted rail above and grey slurry running down the plaster.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/window-opening/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-window-opening-detail.md",
+        "promptSha": "06ef8e3709630256d091dd4f6e222a454f51186fbc05f372d5bb2a1d30445d5f",
+        "masterSha": "8048dc134bbfef9e1967f41476660949f2c0b43825e7a35906d539c06981bc98",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "low-quality"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-air-conditioner-detail",
+      "file": "jobs/drip-ring-slurry-bucket-sheeting-close-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 85460,
+      "sha256": "95f98af0d6499ba88151b3bf0f0fc1801cafac8e4ec598a57731eb956b96adfa",
+      "sizeClass": "half",
+      "alt": "מקדח ליבה על מסילה אופקית בקיר טיח, צינור מים מזין את הקידוח, בוצה נאספת בטבעת ניקוז וזורמת בצינור שקוף לדלי על יריעת ניילון",
+      "caption": "בקידוח יהלום רטוב המים מצננים את כוס הקידוח, וטבעת הניקוז עם שואב רטוב אוספת את הבוצה כדי שהיריעה והרצפה יישארו נקיות.",
+      "altEn": "Diamond core drill on a horizontal stand cutting into a plastered wall, with a drip ring, hoses and a white bucket collecting slurry on plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/air-conditioner/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/guides/wet-vs-dry-drilling/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-air-conditioner-detail.md",
+        "promptSha": "a99eb1168047bf7bbd49dc40478d2bffb1e03d67da94e2ccf97d6ec1b33f846e",
+        "masterSha": "e6663664f00ef19922d89aafb7af039b8bcd71208ed40a7543104be2ecd2969e",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-dryer-vent-detail",
+      "file": "jobs/finished-round-hole-laundry-wall-core-on-sheeting-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 53998,
+      "sha256": "ce8824752718feb00e58c020a025396b0a6f797d996ab95b5582b85dc2369301",
+      "sizeClass": "half",
+      "alt": "פתח עגול נקי בקיר מטויח, ליבת בטון וכוס קידוח על יריעת ניילון מודבקת, צינור מים מגולגל, מייבש כביסה מוזז וסטנד קידוח לצד שואב רטוב",
+      "caption": "בקידוח יהלום מכסים את הרצפה ביריעת ניילון, מנקזים את הבוצה בשואב רטוב ומפנים את הציוד, כדי שהליבה והכוס יישארו על משטח נקי.",
+      "altEn": "Clean round hole through a plastered wall, with a concrete core, diamond bit and coiled water hose on taped sheeting beside a drill stand and wet vacuum.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/dryer-vent/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-dryer-vent-detail.md",
+        "promptSha": "7f507886b49cf96acf2cc120331f6ac142d384e84706710d79ee5b868eeeca65",
+        "masterSha": "8273e70bb7e0719f0254598cb0c86b83b640734982ecea7d7354f903c02f6026",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "impossible",
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "missing-ppe"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-range-hood-main",
+      "file": "jobs/kitchen-marking-hole-above-cooker-pencil-cross-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 48262,
+      "sha256": "1a7f0fbd15271858b32955d1ee2fc6a98b471444c6e0edaf4429365bfe5bb9e8",
+      "sizeClass": "half",
+      "alt": "גבר בחולצה כהה מסמן צלב בעיפרון על קיר טיח מעל כיריים, ומחזיק מטר גלילי עד משטח הכיריים; על השיש עומד מקדח ליבה על מעמד.",
+      "caption": "לפני קידוח יהלום מודדים גובה מהכיריים ומסמנים את הנקודה על הקיר. סורק זיון ופלס עוזרים לוודא את המיקום לפני שמניחים את כוס הקידוח.",
+      "altEn": "Man marks a pencil cross high on a plastered kitchen wall while holding a tape to the cooker top; a core drill stand and level sit on the counter.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/range-hood/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 16
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "diagnosis",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-range-hood-main.md",
+        "promptSha": "cb001fc18570934eaa56d1ccfa5b22334014273ee0ea50166f4026a3fedd641c",
+        "masterSha": "feefed4ee2ece54c8ac02fc78aca860fb731d36d974ae61d4f9cea4df46bd13b",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "photoshoot-look"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-dryer-vent-main",
+      "file": "jobs/laundry-nook-dryer-and-marked-wall-ready-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 58976,
+      "sha256": "7b9edc00ba58682dcf51c59303ff7351ea3c5e5767c46d62393f2fbfc8ac3106",
+      "sizeClass": "half",
+      "alt": "מקדח ליבה על מעמד אנכי מוכן על יריעת ניילון מודבקת, לצד שואב רטוב וצינור מים מגולגל, וסימון בעיפרון על קיר טיח ליד מייבש כביסה",
+      "caption": "לפני הקידוח מסמנים את מיקום הפתח על הקיר, סורקים את הזיון ומגנים על הרצפה ביריעת ניילון, כדי שהחיתוך הרטוב והבוצה יישארו נקיים ומבוקרים.",
+      "altEn": "Core drill on a vertical stand on taped plastic sheeting beside a wet vacuum, water hose and rebar scanner, with pencil marks on the wall by a dryer",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/dryer-vent/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 14
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-dryer-vent-main.md",
+        "promptSha": "b08bcf457abe41d6e6d0575d107a242f58e5fef95f08a060ae955650f1e2c720",
+        "masterSha": "585dc858d047d087626e9887f17eb8266e5b2c39357a93e7fcee50140df51a67",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "impossible",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-door-opening-main",
+      "file": "jobs/marking-door-opening-tape-and-level-on-plaster-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 55128,
+      "sha256": "f3e53961b0808731541ca4bb3ba7e292d99cc1bb4632a811ce813ed83b0a2ae1",
+      "sizeClass": "half",
+      "alt": "אדם עם משקפי מגן על המצח מצמיד פלס ארוך לקצה סימון כחול על קיר טיח ומותח מטר לרוחב, ובפינה עומדים מסילה ותמיכות.",
+      "caption": "לפני הניסור בודקים בפלס ובמטר שסימון הפתח אנכי ושהרוחב אחיד, כך שקווי החיתוך ייקבעו על סימון מדויק.",
+      "altEn": "Man with safety glasses on his forehead holds a long level against blue tape marking a door opening on a plaster wall while pulling out a tape measure.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/door-opening/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 13
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "diagnosis",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-door-opening-main.md",
+        "promptSha": "360bb50d4543df55cccd1a5f62d12420a8c9f598f7d7e6890f9e9d7828c04bd6",
+        "masterSha": "9bab6bf99f62158243cc573da3433d24e2f36b4777e1b7a8935a353c75772cca",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-door-opening-detail",
+      "file": "jobs/props-under-timber-beam-above-cut-door-opening-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 66016,
+      "sha256": "32a02f5381a7dd959efb2795174fd9c72860d86982195ba02f7bb491979a4872",
+      "sizeClass": "half",
+      "alt": "פתח חתוך בקיר בטון עם מסילה מוברגת, מסור קיר חבוי מאחורי מגן, תמיכות פלדה מתחת לקורת עץ ויריעת ניילון רטובה על הרצפה",
+      "caption": "בניסור קירות המסילה מעוגנת לקיר, והתמיכות מחזיקות קורה מעל קו המשקוף. חיתוך רטוב עם צינור מים ושואב רטוב שומר על סביבת עבודה נקייה.",
+      "altEn": "Door-size opening cut in a concrete wall, with a rail-mounted wall saw parked beside it, steel props under a timber beam and wet plastic sheeting on the floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/door-opening/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-door-opening-detail.md",
+        "promptSha": "6fd3cb5ac3d125f251d09369c7cb38e3f88d5ffa334e1b6433798c191be3fa9d",
+        "masterSha": "31cb90a81386b9632c8b2e3e3272097ce9c154fa998c60b7673b1b0bc01e6108",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "unsafe-opening",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-range-hood-detail",
+      "file": "jobs/round-hole-kitchen-wall-core-on-counter-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 90180,
+      "sha256": "d0ffd7a173456381483c3b652f280ff5cbb53a8be14446b2d6c8e4e8f7b2e6cb",
+      "sizeClass": "half",
+      "alt": "קידוח עגול בקיר טיח במטבח עם עלים ירוקים נראים דרכו, ועל יריעת ניילון על השיש ליבת בטון, כוס קידוח יהלום ומטר מתקפל",
+      "caption": "אחרי קידוח יהלום הליבה יוצאת שלמה, ואפשר לראות בחתך שלה את האגרגט. סימון קו אופקי מראש עוזר למקם את הקידוח במדויק, ויריעת ניילון שומרת על המשטח נקי.",
+      "altEn": "Round drilled hole through a plastered kitchen wall showing green leaves, with a concrete core, diamond bit and tape measure on plastic sheeting on the counter.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/range-hood/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-range-hood-detail.md",
+        "promptSha": "4f6a61018f5254f65783603cfb7c8623ae731adc7cc643e18d374195006a6c0e",
+        "masterSha": "df2dbe7c1d7c5ff65a13a2a290f2422407a80c82a6f62a1b84284073e2fa10d9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-demolition-wall-removal-detail",
+      "file": "jobs/stacked-cut-blocks-and-builders-bags-hallway-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 73910,
+      "sha256": "a7a0053d53e83712e06f0552e6971ea10885685c7ba4e77cfdb76e0985b9870f",
+      "sizeClass": "half",
+      "alt": "בלוקי בטון חתוכים על משטחי עץ לצד שקי פסולת לאורך קיר במסדרון, רצפה מכוסה בלוחות הגנה, שואב רטוב ודלת פתוחה למדרגות באור שמש חם",
+      "caption": "חיתוך בלוקים מאפשר לפרק אלמנט בטון לחלקים שאפשר להזיז ולפנות. כיסוי הרצפה ושואב רטוב עוזרים לשמור על סביבת העבודה נקייה.",
+      "altEn": "Saw-cut concrete blocks on timber pallets beside rubble bags in a hallway, boarded floor, wet vacuum, open door to a stairwell in warm sun",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/demolition/wall-removal/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "demolition",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-demolition-wall-removal-detail.md",
+        "promptSha": "0087934f37e610a9d445a86683242a3a182286048ae0e6644758e8b0dd9965b3",
+        "masterSha": "5b0a17fc133e92ad33eee0f1a16ce7430bfa5b0129a4c0deaff28bb50a32813c",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-demolition-wall-removal-main",
+      "file": "jobs/technician-steadying-block-on-chain-hoist-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 107268,
+      "sha256": "f8d4cecfef3d8d18a9254039436917a91aff742e73ac154a5b48772c4268cfc2",
+      "sizeClass": "half",
+      "alt": "עובד עם משקפי מגן ואוזניות מייצב בשתי ידיים בלוק בטון מנוסר התלוי על חלון שרשרת, ליד מסור קיר על מסילה ותמיכות פלדה בפתח.",
+      "caption": "בחיתוך בלוקים הקיר מנוסר לגושים שמורידים בעזרת מתקן הרמה, כך שכל חלק נשלט ויורד בצורה מבוקרת. חיתוך רטוב מקטין אבק.",
+      "altEn": "Worker in safety glasses and ear defenders steadies a saw-cut concrete block hanging from a chain hoist beside a wall saw on its rail and steel props.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/demolition/wall-removal/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 17
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "demolition",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-demolition-wall-removal-main.md",
+        "promptSha": "686707c7d867d9c0e6df4c7d51d88f30f19e10333f329c33e607b2239fa3326c",
+        "masterSha": "e449a6cd51f24ca54db19ee0a6be442f8e6a0d5e1fbc2a5d8703f5c8701f12c0",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-window-opening-main",
+      "file": "jobs/wall-saw-cutting-window-opening-interior-view-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 83874,
+      "sha256": "693ba34cb670abf434b154f762c67dd15d8aec3925f9cd9f0b0c6736714e9c4a",
+      "sizeClass": "half",
+      "alt": "מסור קיר על מסילה פלדה בקיר טיח, עם דיסק יהלום, צינור מים, יחידה הידראולית, שואב רטוב ותמיכות מתחת לסימון פתח בסרט כחול",
+      "caption": "בחיתוך רטוב המים מקררים את דיסק היהלום ואוספים את הבוצה, ויריעת ניילון מגינה על הרצפה. התמיכות מחזיקות את הקטע המסומן עד שהוא משתחרר.",
+      "altEn": "Wall saw on a steel rail cutting a window-size opening in a plastered wall, with water hose, power pack, wet vacuum, props and plastic sheeting on the floor.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/window-opening/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/guides/exterior-wall-permit/",
+          "slot": "mid",
+          "order": 2
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 18
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-window-opening-main.md",
+        "promptSha": "1cf61cc38c1bbf8f986b0a00b834f76867c1c4ecbcb188dd861491744bc92738",
+        "masterSha": "d1900993823e4f7f2a1466968be8e7436e129b369c6fac56e40a27a3ead67113",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch",
+            "season-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "pricing-layers",
+      "file": "pricing/cut-face-aggregate-and-rebar-cross-sections-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 165788,
+      "sha256": "be1e495a68554ef994022ddf40bdef2d0324e308bad7ac04cf57bd29df49ff9b",
+      "sizeClass": "half",
+      "alt": "פני חיתוך של קיר בטון מזוין עם אגרגט חתוך וקצוות ברזל זיון חלודים, ועיפרון על יריעת ניילון מוגנת בנייר דבק.",
+      "caption": "בניסור קירות בחיתוך רטוב דיסק היהלום חותך דרך האגרגט והזיון, והמים קושרים את האבק לבוצה שנאספת על יריעת ניילון.",
+      "altEn": "Sawn face of a reinforced concrete wall showing cut aggregate and rusty rebar ends, with a pencil on taped plastic sheeting below.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/pricing/",
+          "slot": "layers",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/pricing-layers.md",
+        "promptSha": "8511f77ad6758565c37ecffa55a291416acbfd14a7bb3335f22de39186f533ed",
+        "masterSha": "dff2ab1d414001bf7f479e50547da97307a22981a24d6062264d833e70234c0f",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "pricing-survey",
+      "file": "pricing/tape-stretched-across-chalked-wall-scanner-on-stool-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 38520,
+      "sha256": "2bb0e2ab93b3bb3754e08651860742f4d8bc38e04738fd3f5196dfad5e55c289",
+      "sizeClass": "half",
+      "alt": "סורק זיון על שרפרא מול קיר טיח חלק, עם סימון גיר מלבני, סרגל מתכת מתוח ופלס ארוך נשען, באור חלון רך.",
+      "caption": "לפני כל ניסור או קידוח מבצעים סימון על הקיר וסריקת זיון, כדי לדעת היכן עובר ברזל הזיון ולתכנן את הפתח בהתאם.",
+      "altEn": "Rebar scanner on a wooden stool before a plastered wall with a chalk rectangle, a taut steel tape and a leaning spirit level in soft window light.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/pricing/",
+          "slot": "survey",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "diagnosis",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/pricing-survey.md",
+        "promptSha": "1c94ba4fe2656966000e75479d8adcfa38fed2818bc1e27c4fac012ce5fb2b41",
+        "masterSha": "cf4b950bd7777cc32fafb2fc478d65314c49bcc91195312bb1e3561208ba693d",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "impossible",
+            "scene-mismatch",
+            "photoshoot-look",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-demolition-work",
+      "file": "services/bagged-debris-and-stacked-blocks-by-door-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 73400,
+      "sha256": "f8516e1bac0413ead7d1e0b6fb38fc611d2b51b215e4f37624f0691540987dbb",
+      "sizeClass": "half",
+      "alt": "שורת שקי פסולת בטון וערימת בלוקים חתוכים על משטחי עץ במבואת דירה, שואב רטוב וכבל ליד דלת פתוחה למדרגות",
+      "caption": "בחיתוך בלוקים הקיר נחתך לגושים שאפשר להרים ולפנות. הגושים והפסולת נאספים בנפרד על לוחות מגן, והשואב הרטוב עוזר לשמור על הרצפה נקייה.",
+      "altEn": "Row of builder's bags with broken concrete and stacked saw-cut blocks on boards in a flat entrance, wet vacuum by the open door to the stairwell",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/demolition/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "demolition",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-demolition-work.md",
+        "promptSha": "8f2ccfa9fbe2f0b1a5ed72c5c2365c2dbab6f50305549dd16fed8407374416f7",
+        "masterSha": "3384fc16ce70772d6238318294df02cdcf31a5385f6d53f45226bd688efbe985",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-detail",
+      "file": "services/blade-guard-water-feed-slurry-on-sheeting-close-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 98440,
+      "sha256": "3b679334f13006e9966bd09bcf3ad61759051709aeb382bf3cd76467d13e55a7",
+      "sizeClass": "half",
+      "alt": "מסור קיר על מסילה מוברגת לקיר בטון, דיסק יהלום חותך בתוך מגן חצי עגול, צינור מים מחובר ובוצה זולגת על יריעת ניילון",
+      "caption": "בחיתוך רטוב צינור המים מקרר את דיסק היהלום ומפחית אבק, והמסילה מכוונת את הדיסק בקו ישר לאורך הסימון. שואב רטוב ויריעת ניילון אוספים את הבוצה.",
+      "altEn": "Rail-mounted wall saw with a diamond blade cutting concrete inside a half guard, water hose attached, slurry running onto plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/guides/engineer-approval/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-detail.md",
+        "promptSha": "42df506112ffd2491f8c4846c883739ec4b42cfe10d8289d8bb31c0be55f337f",
+        "masterSha": "03d2c55f267f143d8809cdc79687ba41b795eb0e6d2c6463d9f2da4a7f80a977",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "impossible"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-demolition-detail",
+      "file": "services/clean-junction-where-wall-stood-cut-stubs-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 66330,
+      "sha256": "ecdaa8b69f973ce3d3bb633c116f0004989b46435f31445597119382ca15c72e",
+      "sizeClass": "half",
+      "alt": "שרידי בטון חתוכים בניסור ישר ברצפה, בתקרה ובקיר הצד, עם אגרגט גלוי, תמיכה פלדה ולוחות הגנה מעץ על הרצפה באור חלון.",
+      "caption": "בהריסת קיר בטון חותכים בניסור ישר לאורך סימון מראש, כך שקצוות הפתח נקיים. לוחות עץ על הרצפה והתמיכה מתחת לפלטה מגנים על המשטחים ועל המבנה.",
+      "altEn": "Straight saw-cut concrete stubs at floor, ceiling and side wall showing aggregate, with a steel prop and plywood floor boards in window light.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/demolition/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/guides/sawing-vs-demolition/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "demolition",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-demolition-detail.md",
+        "promptSha": "dc6c82c30f6d090b139af0a59d40d075159783143b4d40681f46c36cb9c9b24f",
+        "masterSha": "41eb2b16993923d8292beb8b80e627efaae7de8ffce895b8a580dfba8120e426",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-detail",
+      "file": "services/concrete-core-cylinder-beside-bit-and-clean-hole-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 67586,
+      "sha256": "4edaf81f1502c81485a8ed65ca282e6c93c4f485f8c2e8f1f76ee1d9b15dc6d1",
+      "sizeClass": "half",
+      "alt": "ליבת בטון עם אגרגט וקטע ברזל זיון לצד כוס קידוח יהלום ריקה על יריעת ניילון, ומאחוריהן פתח עגול בקיר מטויח ושואב רטוב.",
+      "caption": "בקידוח יהלום רטוב מכסים את הרצפה ביריעת ניילון, והליבה יוצאת שלמה. כך רואים את האגרגט ואת הזיון שהכוס חתכה בדרכה.",
+      "altEn": "Concrete core with aggregate and a cut rebar piece beside an empty diamond bit on plastic sheeting, with a round hole in a plastered wall behind.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/",
+          "slot": "detail",
+          "order": 2
+        },
+        {
+          "route": "/guides/noise-hours/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-detail.md",
+        "promptSha": "57d9a660e5ef6f9345d3378aa3097bb8311a61e61cfec52b31df07293ab19e5a",
+        "masterSha": "998e050725dedc5d1057075be422eb4d890a86fb2def77ba880b75444d4efdd9",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": null
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-floor-ceiling-sawing-detail",
+      "file": "services/cut-slab-section-lifting-anchors-chain-hoist-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 139780,
+      "sha256": "833f5d251ecddcd91fd9587271a5c2c92b0793f9031587102b4ae696254c1eff",
+      "sizeClass": "half",
+      "alt": "קטע פלטת בטון מזוין חתוך על גבי משטחי עץ, עם ברזל זיון חתוך בחריץ, עוגני הרמה ושרשראות מתוחות, ומעקה צינורי לצד הפתח.",
+      "caption": "לפני הרמת קטע חתוך מקבעים אותו בעוגני הרמה ובשרשראות, ומתחתיו משטחי עץ תומכים. כך הקטע נשאר יציב עד שמרימים אותו מהפתח.",
+      "altEn": "Cut reinforced concrete slab section resting on timber blocks, with sheared rebar in the kerf, lifting anchors, taut chains and a steel guard rail.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/floor-ceiling-sawing/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "floor-ceiling-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-floor-ceiling-sawing-detail.md",
+        "promptSha": "d3cbcbf2b52d563091b95031b019fe0e0ddbfdfd371b949e727b641e94d5aee4",
+        "masterSha": "ee2b0a00497c1188edbfb0443e752befcddf4dd63c8ea3669bcd09f97191d64b",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-pair-1",
+      "file": "services/diamond-kit-laid-out-on-sheeting-blade-bits-wire-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 69482,
+      "sha256": "99ffa6ce5fd2e64050d78c9d0da3b6bf22afa8f9ad24add751b34e9a6a5e077b",
+      "sizeClass": "half",
+      "alt": "ציוד קידוח וניסור יהלום מסודר בשורה על יריעת ניילון מודבקת: דיסק יהלום, כוסות קידוח, כבל יהלום, מסילה, צינור מים ומטר.",
+      "caption": null,
+      "altEn": "Diamond blade, core bits, diamond wire with pulley, steel rail, water hose and tape measure laid in a row on taped plastic sheeting over concrete.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/",
+          "slot": "pair-1",
+          "order": 1
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "materials",
+      "service": null,
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-pair-1.md",
+        "promptSha": "8ffe1f6977532551d7c5fc30cb2fe869429711cc466756e539646181592c98fa",
+        "masterSha": "be41a0b8951c8e46355a91d2fc34cdfe3b26a0f898808bc9b219d5535204c867",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wire-saw-detail",
+      "file": "services/diamond-wire-in-kerf-water-streaming-close-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 142554,
+      "sha256": "6a5c938963d50888ef9fcce40cd8ad99355724035e812d680aa101d98be98166",
+      "sizeClass": "half",
+      "alt": "כבל יהלום עם חרוזים מתוחים נכנס לחריץ בקיר בטון אפור, מים זורמים לאורכו ובוצה נוטפת על בלוקי עץ ויריעת ניילון",
+      "caption": "בניסור בכבל יהלום מזרימים מים לאורך הכבל כדי לקרר את החרוזים ולשטוף את הבוצה, וגלגלת מכוונת שומרת על קו החיתוך.",
+      "altEn": "Diamond wire with beads runs taut into a kerf in a grey concrete wall, water streaming along it and slurry dripping onto timber blocks and plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wire-saw/",
+          "slot": "detail",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "in-progress",
+      "service": "wire-saw",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wire-saw-detail.md",
+        "promptSha": "29f3dccaee65aea5190fc2a9f1fca6c664df830adf8abb31d6b1c6d1e2be05a0",
+        "masterSha": "8b3dec70eb31965a8d599638b8df005665597dff2d72ce25677414d2dd0f73ec",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-floor-ceiling-sawing-work",
+      "file": "services/finished-staircase-opening-guard-rail-from-above-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 104184,
+      "sha256": "9650a161e018158a92c4c2a201e947fa38151ccdcd38287ef850fa818753eb17",
+      "sizeClass": "half",
+      "alt": "פתח מלבני חתוך בפלטת בטון מזוין עם ברזל זיון חתוך בשפה, מעקה צינורות מתכת לצידו ומסור רצפה ושואב רטוב ברקע באור שקיעה.",
+      "caption": "בניסור פלטה בחיתוך רטוב מסמנים את קווי הפתח מראש ומתקינים מעקה זמני בשפה. כך הקצוות נשארים ישרים ואפשר לראות את האגרגט והזיון בחתך.",
+      "altEn": "Rectangular opening cut through a reinforced concrete slab with sawn rebar ends, a steel pipe guard rail, a floor saw and wet vacuum nearby in low golden light.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/floor-ceiling-sawing/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "floor-ceiling-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-floor-ceiling-sawing-work.md",
+        "promptSha": "b96ce9de3b45c7ad09d3656a4c61d2757f3547941efc62f24e60a2cfae56005a",
+        "masterSha": "28ea5fd7d0b97b9c482d0d95ac8f0abfb6f3ecb6f1822c8937e93adbf8ab34ba",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-main",
+      "file": "services/man-at-core-rig-bit-entering-wall-01.webp",
+      "legacySrc": null,
+      "width": 1400,
+      "height": 1050,
+      "bytes": 131510,
+      "sha256": "953d610e4df9b6ed3ff024952b6be447abd92fbc7a772817579b91a6078b1591",
+      "sizeClass": "large",
+      "alt": "עובד עם משקפי מגן ואטמי אוזניים מחזיק בידית ההזנה של מקדח ליבה על סטנד בקיר טיח, כשטבעת מים מקיפה את כוס הקידוח.",
+      "caption": "בקידוח יהלום רטוב המים מקררים את כוס הקידוח ומנקזים את הבוצה לשואב, והסטנד המעוגן לקיר שומר שהקידוח יישאר ישר.",
+      "altEn": "Worker in safety glasses and ear defenders steadies the feed handle of a wall-mounted core drill, water ringing the diamond bit in a plastered wall.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 8
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "in-progress",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-main.md",
+        "promptSha": "9bb0037a4590fa36560cb0d8ad60ee1760e88289e5528ce673b5823e936e7aff",
+        "masterSha": "396826959a448bd1afbd9e826a1459612f1cd50c8fc031bfc7937bfc5e830a57",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "navy",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "impossible",
+            "scene-mismatch",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-core-drilling-work",
+      "file": "services/row-of-finished-holes-pipes-passed-through-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 46852,
+      "sha256": "c165c52a1cd641c33e39c409d6bd08563f4d0eb9fd4c03ec9abd41521c4eb072",
+      "sizeClass": "half",
+      "alt": "שורת פתחים עגולים בקיר בטון מטויח, צינורות אפורים בחלקם, ואיש מותח מטר מדידה בין הפתחים ליד מקדח ליבה מונח על יריעה.",
+      "caption": "בדיקת מרווחים בין פתחי מעבר צנרת נעשית בסרגל או במטר מול קו סימון אופקי, כדי שהצינורות ישבו ישר ובמרחק קבוע זה מזה.",
+      "altEn": "Row of round core-drilled holes in a plastered concrete wall, grey pipes in some, a man measuring spacing with a tape near a core drill stand on a sheet.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/core-drilling/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "done",
+      "service": "core-drilling",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-core-drilling-work.md",
+        "promptSha": "502e820e86f71f122c08087c6edf93e66d04af16fb5c8404a64124112e0bd4ac",
+        "masterSha": "42041f96a9808612c360ef859c24c01e5494fd6b40e2f336708587a383437b2b",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "scene-mismatch",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-pair-2",
+      "file": "services/walk-behind-floor-saw-on-chalk-line-bare-slab-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 68474,
+      "sha256": "d1da040789fe14a2bebc8a8c45df067c9e605cbe38b9b8799fdbdaf07ad4971b",
+      "sizeClass": "half",
+      "alt": "עובד עם אוזניות מגן ומשקפי מגן דוחף מסור רצפה עם דיסק יהלום לאורך קו סימון על פלטת בטון חשופה, כשמים זורמים על הלהב",
+      "caption": null,
+      "altEn": "Worker in ear defenders and safety glasses pushes a walk-behind floor saw along a chalk line on a bare concrete slab, water flowing onto the diamond blade.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/",
+          "slot": "pair-2",
+          "order": 2
+        }
+      ],
+      "status": "approved",
+      "people": [
+        "owner"
+      ],
+      "phase": "in-progress",
+      "service": "floor-ceiling-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-pair-2.md",
+        "promptSha": "26e813e1ad63147bb6e122195a1e2c76fe9bdaefb8b8f49cbdd2eef1ef47948c",
+        "masterSha": "e6aaf17330609d630411155af1a08c48d164a89905bc783ee535a3f087001a03",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "near-duplicate-note",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": null
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "services-wire-saw-work",
+      "file": "services/wire-cut-block-on-timbers-flat-faces-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 104952,
+      "sha256": "89e6091df97a5110c3657726580661095c6ac149f5a94a28c46849b118a80054",
+      "sizeClass": "half",
+      "alt": "גוש בטון מזוין חתוך על גבי קורות עץ ליד הקיר, עם שרשרת הרמה מונחת עליו, שואב רטוב, יריעת ניילון ומסור חוט ברקע.",
+      "caption": "בניסור בכבל יהלום מנתקים את הקיר לגושים שאפשר להרים ולפנות. הגוש מונח על קורות עץ והשרשרת מוכנה להרמה, והבוצה נאספת ביריעת ניילון ובשואב רטוב.",
+      "altEn": "Cut block of reinforced concrete on timber beams beside the wall, with a slack lifting chain, wet vacuum, plastic sheeting and a wire saw behind.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wire-saw/",
+          "slot": "work",
+          "order": 3
+        }
+      ],
+      "status": "approved",
+      "people": [],
+      "phase": "done",
+      "service": "wire-saw",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wire-saw-work.md",
+        "promptSha": "ebc4846486b96cb35db99bfff7dc8ea251a9817df1b2dacf48397e8272f58ae7",
+        "masterSha": "59eddae6cba1f4b6db423468faf532e2dc7148e6b1b749f7bd99d4e6591d0895",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": {
+          "decision": "approved",
+          "by": "owner",
+          "at": "2026-10-29",
+          "note": null
+        }
+      },
+      "approved": "2026-10-29 — owner, board 39c290fc",
+      "retired": null
+    },
+    {
+      "id": "guides-opening-and-stability-lead",
+      "file": "guides/man-scanning-wall-for-rebar-chalk-outline-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 900,
+      "bytes": 55930,
+      "sha256": "cd7e9a41b110a571d47c300ca152405bc1a21262895ce5e31f585ccc3f72b762",
+      "sizeClass": "half",
+      "alt": "אדם מחזיק סורק זיון על קיר טיח ומסמן בעפרון רשת קווים, לצד מלבן בגיר, תמיכות פלדה, קורה, מפלס ומסור קיר על מסילה.",
+      "caption": "לפני ניסור סורקים את הקיר ומסמנים כל מעבר בעפרון, כדי לאתר את הזיון ולתכנן את קווי החיתוך של הפתח.",
+      "altEn": "A man slides a rebar scanner over a plastered wall and pencils a grid beside a chalk rectangle, with steel props, a beam, a level and a wall saw nearby.",
+      "thumb": {
+        "file": "guides/man-scanning-wall-for-rebar-chalk-outline-01-thumb.webp",
+        "width": 480,
+        "height": 360,
+        "bytes": 13524,
+        "sha256": "b70092b5ec073e15e38e8e451f166bd756aac591bd1cf71350577fd9736bc37c"
+      },
+      "placements": [
+        {
+          "route": "/guides/opening-and-stability/",
+          "slot": "lead",
+          "order": 1
+        }
+      ],
+      "status": "candidate",
+      "people": [
+        "owner"
+      ],
+      "phase": "diagnosis",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/guides-opening-and-stability-lead.md",
+        "promptSha": "d585671de6becbfb19dfd7c5896032629c9bc8cc63dfe6da5a8a97e3f047a311",
+        "masterSha": "2b4e43463cdf9a23d25288532c48f9c392909a1c6d2e47f3119df71aef0a014a",
+        "refs": [
+          "owner-01",
+          "owner-02",
+          "owner-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "scene-mismatch",
+            "missing-ppe"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": null
+      },
+      "approved": null,
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-work",
+      "file": "services/finished-door-opening-straight-edges-props-in-place-01.webp",
+      "legacySrc": null,
+      "width": 1200,
+      "height": 800,
+      "bytes": 43256,
+      "sha256": "18a6ac4525d496d4b3a8e2e34d4725f60b30ca8d58cc6aa0316b27da8a2403f1",
+      "sizeClass": "half",
+      "alt": "פתח מנוסר בקיר בטון מטויח, שתי תמיכות פלדה מתחת לקורת עץ, גוש בטון חתוך על רצועות עץ ויריעת ניילון על הרצפה, ואור יום מהחדר שמאחור",
+      "caption": "תמיכות מתכווננות מחזיקות את אזור המשקוף בזמן ניסור קיר בטון, וגוש החיתוך מונח על פסי עץ. יריעת ניילון לאורך הקיר מקלה על הניקיון.",
+      "altEn": "Door-size sawn opening in a plastered concrete wall with two steel props under a timber beam, a cut concrete block on battens, and daylight from the next room.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/",
+          "slot": "work",
+          "order": 3
+        },
+        {
+          "route": "/guides/opening-and-stability/",
+          "slot": "mid",
+          "order": 2
+        }
+      ],
+      "status": "candidate",
+      "people": [],
+      "phase": "done",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-nano-banana-2.1",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-work.md",
+        "promptSha": "46827bb749e69d61a0fd2bd554704bccb4677c2c6d40490eb00702e6c7bca5e9",
+        "masterSha": "aae756ef5141199e6bc9b8d11ccc471ba834ea1492c8e3a8af2202dd96ad4388",
+        "refs": []
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "near-duplicate-note",
+            "busy-corner",
+            "scene-mismatch"
+          ],
+          "judges": {
+            "claude": "pass-with-note",
+            "gemini": null
+          },
+          "judgesDisagreed": false,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": null
+      },
+      "approved": null,
+      "retired": null
+    },
+    {
+      "id": "services-wall-sawing-main",
+      "file": "services/rail-saw-mid-cut-door-opening-props-under-lintel-01.webp",
+      "legacySrc": null,
+      "width": 1400,
+      "height": 1050,
+      "bytes": 113684,
+      "sha256": "4521e0e89495b74a662bd1c56c75536aec5ba3b1a4496c136bb71dc529411d7e",
+      "sizeClass": "large",
+      "alt": "עובד עם מסור קיר ודיסק יהלום על מסילת פלדה חותך פתח בקיר בטון מטויח, עם תמיכות מתחת למשקוף ויריעת ניילון על הרצפה.",
+      "caption": "בניסור קירות מרכיבים מסילה קבועה ומבצעים חיתוך רטוב: המים מקררים את הדיסק ומפחיתים אבק, והתמיכות מחזיקות את האזור שמעל הפתח.",
+      "altEn": "Worker guides a rail-mounted wall saw with a diamond blade cutting a door opening in a plastered concrete wall, with steel props and plastic sheeting.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/wall-sawing/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/faq/",
+          "slot": "strip-1",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 7
+        }
+      ],
+      "status": "candidate",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "wall-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-wall-sawing-main.md",
+        "promptSha": "21882b51f8a903b1c3d1c9891bb4e45e22ecdf8e298979f664bf610d083eeda7",
+        "masterSha": "f11e9e48d6e4c6e013619785f3ebf30854853845e433b202c3477eddff02351c",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "impossible",
+            "impossible",
+            "scene-mismatch",
+            "badge-missing",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": null
+      },
+      "approved": null,
+      "retired": null
+    },
+    {
+      "id": "services-floor-ceiling-sawing-main",
+      "file": "services/staircase-opening-floor-saw-along-chalk-line-01.webp",
+      "legacySrc": null,
+      "width": 1400,
+      "height": 1050,
+      "bytes": 155902,
+      "sha256": "0c778dc38a25d6c10445f66acb4e9789e705ee3e9cdb342bd0420c15f0f4be96",
+      "sizeClass": "large",
+      "alt": "עובד עם אוזניות מגן ומשקפי מגן מוביל מסור רצפה לאורך קו גיר על פלטת בטון חשופה, כשמים ובוצה נשפכים מאחורי הדיסק",
+      "caption": "ניסור פתח במסור רצפה נעשה לאורך סימון מוקדם, בחיתוך רטוב שמקרר את דיסק היהלום ומפחית אבק. תמיכות מתחת לפלטה מייצבות את הקטע המוסר.",
+      "altEn": "Worker in ear defenders and safety glasses guides a walk-behind floor saw along a chalk line on a bare concrete slab, with slurry trailing behind.",
+      "thumb": null,
+      "placements": [
+        {
+          "route": "/services/floor-ceiling-sawing/",
+          "slot": "main",
+          "order": 1
+        },
+        {
+          "route": "/gallery/",
+          "slot": "generated",
+          "order": 9
+        }
+      ],
+      "status": "candidate",
+      "people": [
+        "aviad"
+      ],
+      "phase": "in-progress",
+      "service": "floor-ceiling-sawing",
+      "city": null,
+      "provenance": {
+        "kind": "ai-generated",
+        "tool": "google-gemini",
+        "model": "gemini-3-pro-image",
+        "created": "2026-10-29",
+        "prompt": "prompts/betonplus/services-floor-ceiling-sawing-main.md",
+        "promptSha": "ef21d5def64b3e53408a0ce70ce300b16a4dad90281eab366fdc8a1718660ec1",
+        "masterSha": "e7cd1aabd3acdba438f0b7882149a0efd18cd7731ff3afa09051212f63c34715",
+        "refs": [
+          "aviad-01",
+          "aviad-02",
+          "aviad-03",
+          "badge"
+        ]
+      },
+      "watermark": {
+        "logo": "white",
+        "corner": "bottom-right",
+        "widthPct": 20
+      },
+      "review": {
+        "automated": {
+          "verdict": "pass-with-note",
+          "codes": [
+            "stray-mark",
+            "unsafe-edge",
+            "scene-mismatch",
+            "badge-missing",
+            "busy-corner"
+          ],
+          "judges": {
+            "claude": "reject",
+            "gemini": "pass-with-note"
+          },
+          "judgesDisagreed": true,
+          "checkedAt": "2026-10-29"
+        },
+        "owner": null
+      },
+      "approved": null,
+      "retired": null
+    }
+  ]
+}

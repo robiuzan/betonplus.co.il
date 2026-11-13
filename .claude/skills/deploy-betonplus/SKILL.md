@@ -89,19 +89,37 @@ curl -o /dev/null -w '%{http_code}\n' "https://www.googletagmanager.com/gtm.js?i
 
 Check: the page is the new build; the title carries the brand exactly once; `robots.txt` matches the
 intended AI-crawler stance (**Cloudflare prepends a managed block** — see `/aeo-answer-content`); the
-sitemap lists 19 URLs since the wave-0 deploy (2026-10-25) and **29** once this branch ships with
-all seven job pages and seven guides (23 with only the four S1 job pages; 14 before the guides
-hub); GTM returns 200; and any new `public/_headers` entries actually appear in the response
+sitemap lists **29** URLs since 2026-10-27 — seven job pages and seven guides (19 after the wave-0
+deploy of 2026-10-25; 14 before the guides hub) — and **30** once `/gallery/` ships; GTM returns 200; and any new `public/_headers` entries actually appear in the response
 (`/web-security-headers`). After the deploy that carries the old-WordPress 301s, curl one redirect
 per target and `/reviews/` (`/qa-build-gate` §13), check each new job URL answers 200, and request
 indexing in Search Console.
 
-**Deploy order for the 2026-10 SEO work** (each step needs the user's OK): wave 0 first, alone, after
-a Search Console export (page × query + indexing) — since 2026-10-25 wave 0 also carries the
-false-claim removals and the removal/pricing fixes, **without the job pages**; the job pages a few
-days later. The owner approved the four S1 job pages on 2026-10-25 (`ownerApproved`, business-facts §J); any
-job page or guide added after that ships signed only once its own approval is logged — otherwise
-unsigned, as the six S2 pages (three jobs, three guides, built 2026-10-26) are today.
+**After the page-images deploy** (CLAUDE.md §15), also check against the live site: every sitemap URL
+carries ≥ 2 content images with `width`, `height` and a Hebrew `alt` (the gate proved it on `out/`;
+this proves the upload); the footer note is on every page and links to `/gallery/`; `/about/` and
+`/gallery/` carry their notes; `og:image` is still `/opengraph-image`; one `/images/…webp` answers
+`200 image/webp` with `cache-control: public, max-age=2592000`; `/images/_candidates/` answers 404;
+no `/images/` path in any `application/ld+json` block; PageSpeed mobile on `/`, one pillar and one job
+(LCP ≤ 2.5 s, CLS 0); Rich Results Test on one pillar and one guide (no image in the schema);
+Search Console URL Inspection after a week. A draft `out/` (`.live-draft` or `.images-draft`) is
+refused by the script — never work around that.
+
+**The 2026-10 SEO work shipped in two deploys:** wave 0 alone on 2026-10-25 (`42b1aa49`, from
+`deploy/wave-0` — claim removals and the removal/pricing fixes, no job pages), then S1 + S2 on
+2026-10-27 (`ab365e48`, from `seo-job-pages-wave-1` at `f468fdc`): seven job pages and three new
+guides, all signed (S1 approved 2026-10-25, S2 2026-10-27, business-facts §J). Any job page or guide
+added after that ships signed only once its own approval is logged — otherwise unsigned.
+
+**Out of memory during the build (2026-10-27).** Two `-Confirm` runs died in `next build` with
+`FATAL ERROR … JavaScript heap out of memory` / worker exit 134 — not the site: Windows had committed
+125.8 of its 127.4 GB limit, and Next starts one worker per CPU. Nothing uploads when the build fails.
+Two traps to know: (1) **every `-Confirm` run rotates `out/` into `out.prev/` before it builds**, so
+failed retries overwrite the rollback copy — after the first failure, check what `out.prev/` holds
+before retrying, and rely on the Cloudflare deployment history for rollback; (2) the way out that
+worked: a verified build of the same commit (all four gates green, no `.live-draft` marker, kit not
+refreshed) copied to `out/` and shipped with `-DeployOnly -Confirm`, which still runs the output gate.
+Freeing memory (closing apps, or a restart) is the cleaner fix before the next deploy.
 
 ## Rollback
 
@@ -116,5 +134,7 @@ faster — offer both and let the user choose.
   have gone somewhere nobody can see.
 - Never edit `site.config.json` as part of a deploy — it syncs from the roster.
 - Never deploy with `/qa-build-gate` stop-ship items outstanding.
+- Never deploy an `out/` that carries `.live-draft` or `.images-draft`, and never delete a deployed
+  `public/images/*` file to "roll back" — redeploy `out.prev/` or revert the manifest commit.
 - Zone settings (AI crawler policy, cache rules, Scrape Shield) are the owner's to change; a deploy
   does not touch them.

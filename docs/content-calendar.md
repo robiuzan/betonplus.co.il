@@ -64,7 +64,8 @@ Commit `039f28e` (prices off everywhere, search-language titles, honest CTA copy
 `llms.txt`, the duplicate FAQ removed) and the redirects commit `e3c6235` (exact 301s for the old
 WordPress URLs). Old titles are recorded for rollback in keyword-map §3.1. **Scope widened
 2026-10-25 (the user):** wave 0 also carries the false-claim removals (`e51716f` — insurance, +1,000, 2005) and the second-round fixes of the same day (removal of the cut concrete "set in the quote", not
-included; drilling per hole, no minimum) — **without the job pages**, which deploy later.
+included; drilling per hole, no minimum) — **without the job pages**, which followed on 2026-10-27
+(S1 + S2, `ab365e48`).
 
 **Deploys first and alone**, on the user's OK, **after a Search Console export** (page × query, and
 indexing) that becomes the baseline for the watchlist in competitors.md §7. After the deploy:
@@ -72,14 +73,25 @@ indexing) that becomes the baseline for the watchlist in competitors.md §7. Aft
 
 ---
 
-## S1 — the first four job pages — 🏗️ built in the repo 2026-10-24, not deployed · ✅ owner-approved 2026-10-25
+## S1 — the first four job pages — ✅ live 2026-10-27 · ✅ owner-approved 2026-10-25
+
+**Deployed 2026-10-27 together with S2** from branch `seo-job-pages-wave-1` (commit `f468fdc`, not
+merged into `main`), Pages deployment `ab365e48`. Two `-Confirm` builds failed on a machine-wide
+out-of-memory error; the verified 11:23 build of the same commit was shipped with
+`deploy-site.ps1 -DeployOnly -Confirm`, which still runs the output gate. Live-verified: every new URL
+200 with the brand once in the title, the byline and `Person`, no price figure; sitemap 29;
+`FAQPage` 20, `BreadcrumbList` 28, `Person` 20; `llms.txt` lists 7 jobs + 7 guides; the ממ״ד pages
+calm; GTM 200; HSTS/XFO/Permissions-Policy/CSP-RO intact; the old WordPress 301s (upper-case hex) and
+`/reviews/` 301; `robots.txt` still allows every AI crawler. The 2026-10-26 re-read edits on older
+pages (business-facts §J) went live with it. Still to do (the user): request indexing in Search
+Console for the 10 new URLs and resubmit the sitemap (29 URLs).
 
 Highest demand, the owner's most frequent jobs, and no unanswered owner fact in their scope. Job pages
 show their dates and **no byline until אור שוורץ approves each page** (`ownerApproved` in the job's
 data, set only after he has read that page, logged in business-facts §J); unsigned is the fallback,
 never a byline he has not seen. **Q9 answered yes on 2026-10-25, and the same day he reviewed these
 four pages** — each now carries `ownerApproved: "2026-10-25"` — together with the four guides and the
-five service pages. They deploy **after** wave 0, not with it. The second-round fixes are in them too:
+five service pages. They deployed **after** wave 0, not with it (2026-10-27). The second-round fixes are in them too:
 removal of the cut concrete "לפי הסיכום בהצעת המחיר" in every "included" line, and "מחיר לכל קידוח,
 ללא מינימום הזמנה" as the AC page's first price factor.
 
@@ -87,18 +99,18 @@ The ממ״ד lines on these four pages follow the **2026-10-24 rule as shipped**
 sentence pointing to Home Front Command, linked to oref.org.il (and reg 19(4) on the AC page). Q1's
 answer does not widen them; the full ממ״ד treatment belongs to the S2 pages.
 
-| Page                                                                                                              | Owned query            | Gate                                                                                                                                                                                                                                                                                                               | Status |
-| ----------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| `/services/wall-sawing/door-opening/`                                                                             | פתיחת דלת בקיר בטון    | approved 2026-10-25 · a **block-wall section is now allowed** (Q5 ✅ 2026-10-25) — planned, not written; it needs his approval as a change · durations only after Q6 · exterior-wall legal lines re-checked at source before deploy                                                                                | 🏗️     |
-| `/services/wall-sawing/window-opening/`                                                                           | פתיחת חלון בקיר בטון   | approved 2026-10-25 · **ממ״ד: one neutral HFC pointer only** (the 2026-10-24 rule, as shipped) · Land Law s.52, model bylaws s.2 + s.64 and Planning & Building Law s.145(a)(2) checked at source                                                                                                                  | 🏗️     |
-| `/services/core-drilling/air-conditioner/`                                                                        | קידוח בטון למזגן       | approved 2026-10-25 · "no minimum — even a single hole" (Q2 ✅) is its first price factor · not targeting `…בממ״ד` — those queries belong to the S2 `core-drilling/mamad` page; here one neutral HFC pointer + reg 19(4), no claim about our ממ״ד work · exempt-works reg 19 with its conditions (regs 2 and 4(a)) | 🏗️     |
-| `/services/demolition/wall-removal/`                                                                              | הורדת קיר בטון בדירה   | approved 2026-10-25 · the hydraulic method stays out until Q4 · a **block-wall section is now allowed** (Q5 ✅) — planned; until it is written the answer block keeps saying block walls are not on this page                                                                                                      | 🏗️     |
-| `/guides/opening-and-stability/` — new H2                                                                         | איך יודעים אם קיר תומך | frozen sentence 7 untouched; the guide keeps its single answer block · the 4 guides were reviewed by אור on 2026-10-25 (§J)                                                                                                                                                                                        | 🏗️     |
-| Linking: pillar "עבודות נפוצות" cards, `/services/` lists, the home row, footer, sitemap, guides' "עבודות קשורות" | —                      | `scripts/check-links.mjs` in `postbuild` (no internal link to an unbuilt page)                                                                                                                                                                                                                                     | 🏗️     |
+| Page                                                                                                              | Owned query            | Gate                                                                                                                                                                                                                                                                                                               | Status             |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| `/services/wall-sawing/door-opening/`                                                                             | פתיחת דלת בקיר בטון    | approved 2026-10-25 · a **block-wall section is now allowed** (Q5 ✅ 2026-10-25) — planned, not written; it needs his approval as a change · durations only after Q6 · exterior-wall legal lines re-checked at source before deploy                                                                                | ✅ live 2026-10-27 |
+| `/services/wall-sawing/window-opening/`                                                                           | פתיחת חלון בקיר בטון   | approved 2026-10-25 · **ממ״ד: one neutral HFC pointer only** (the 2026-10-24 rule, as shipped) · Land Law s.52, model bylaws s.2 + s.64 and Planning & Building Law s.145(a)(2) checked at source                                                                                                                  | ✅ live 2026-10-27 |
+| `/services/core-drilling/air-conditioner/`                                                                        | קידוח בטון למזגן       | approved 2026-10-25 · "no minimum — even a single hole" (Q2 ✅) is its first price factor · not targeting `…בממ״ד` — those queries belong to the S2 `core-drilling/mamad` page; here one neutral HFC pointer + reg 19(4), no claim about our ממ״ד work · exempt-works reg 19 with its conditions (regs 2 and 4(a)) | ✅ live 2026-10-27 |
+| `/services/demolition/wall-removal/`                                                                              | הורדת קיר בטון בדירה   | approved 2026-10-25 · the hydraulic method stays out until Q4 · a **block-wall section is now allowed** (Q5 ✅) — planned; until it is written the answer block keeps saying block walls are not on this page                                                                                                      | ✅ live 2026-10-27 |
+| `/guides/opening-and-stability/` — new H2                                                                         | איך יודעים אם קיר תומך | frozen sentence 7 untouched; the guide keeps its single answer block · the 4 guides were reviewed by אור on 2026-10-25 (§J)                                                                                                                                                                                        | ✅ live 2026-10-27 |
+| Linking: pillar "עבודות נפוצות" cards, `/services/` lists, the home row, footer, sitemap, guides' "עבודות קשורות" | —                      | `scripts/check-links.mjs` in `postbuild` (no internal link to an unbuilt page)                                                                                                                                                                                                                                     | ✅ live 2026-10-27 |
 
-### Before the S1 deploy
+### Before the S1 deploy — ✅ done 2026-10-27
 
-1. Wave 0 is live, alone, for a few days first.
+1. Wave 0 is live, alone, for a few days first (it had two: 2026-10-25 → 2026-10-27).
 2. `npm run lint && npm run typecheck && npm run format:check && npm run build` — green, with the
    live-kit gates, `check-titles` and `check-links`. Never `LIVE_DRAFT=1` for a deployable `out/`.
 3. `npm run check:depth` — every job page ≥600 unique-to-page words; the swap test against its
@@ -113,18 +125,22 @@ answer does not widen them; the full ממ״ד treatment belongs to the S2 pages.
 6. Bylines: shown only for pages אור has approved (a dated `ownerApproved` per page, logged in
    business-facts §J) — all four S1 pages carry `ownerApproved: "2026-10-25"`.
 7. The user's OK → `deploy-site.ps1 -DryRun`, then `-Confirm`; then the new URLs return 200 and
-   indexing is requested in Search Console.
+   indexing is requested in Search Console. Done 2026-10-27 with S2 (`-DeployOnly -Confirm`, see
+   above); every new URL 200; the indexing request is still open.
 
 ---
 
-## S2 — guides and the small drilling jobs — 🏗️ built 2026-10-26, not deployed · ✍️ unsigned
+## S2 — guides and the small drilling jobs — ✅ live 2026-10-27 · ✅ owner-approved 2026-10-27
+
+**Live 2026-10-27** with S1 (Pages `ab365e48`, commit `f468fdc` — see S1 above). `core-drilling/4-inch`
+still waits for **Q3**.
 
 **Built 2026-10-26** on `seo-job-pages-wave-1`: 3 guides and 3 job pages, each from the S2 research
 (laws, HFC pages and makers' manuals read at source that day), written by `hebrew-copywriter`, fact-checked,
 fixed, re-checked, then checked once more by independent per-page, cross-site and SEO/AEO reviewers.
 Job pages 1,770–1,904 unique words (`check:depth`); answer blocks 49–60 words; every legal line with its
-condition, its decider and the official link. **All six ship unsigned** (no `ownerApproved`) until אור
-reads them (business-facts §J). The ממ״ד pages say a passage hole is drilled only on a structural
+condition, its decider and the official link. **All six were built unsigned** (no `ownerApproved`)
+until אור read them; he approved them on 2026-10-27 (`ownerApproved: "2026-10-27"`, business-facts §J). The ממ״ד pages say a passage hole is drilled only on a structural
 engineer's written instruction — the site's existing ממ״ד rule — pending **Q13**; whether we supply or
 install the passage is **Q14**. The S1 pages link to the new pages since the same day. The same day, lines on older approved pages that contradicted the new ones were
 corrected — listed in business-facts §J for his re-read.
@@ -135,23 +151,24 @@ chiselling ממ״ד walls; pipes only through an HFC-approved standard passage; 
 inner wall per ת״י 994 part 5; no change to the ממ״ד window or blast door without HFC approval — and
 name HFC as the decider. Neither names a passage system, product or approval route: the owner
 confirmed on 2026-10-25 that he uses an HFC-approved passage system but did not name it. Neither
-interprets the bio's "כולל ממ״דים". Q10 (calm page) is decided before they ship. Each S2 page needs
+interprets the bio's "כולל ממ״דים". Q10 (calm page) was decided before they shipped — yes, 2026-10-27;
+both are calm live. Each S2 page needs
 its own `ownerApproved` / §J row before it is signed.
 
 **"No minimum" is a selling point here (Q2 ✅ 2026-10-25).** The dryer-vent, range-hood and AC pages
 are single-hole jobs: "מחיר לכל קידוח, ללא מינימום הזמנה — גם לקידוח בודד" may be stated (no figure)
 as their first price factor, as the AC page already does.
 
-| Page                                                                            | Owned query                 | Gate                                                                                                                                                                                                                                                                                                | Status                                |
-| ------------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
-| Guide "פתיחת חלון או דלת בקיר חיצוני — צריך היתר?"                              | פתיחת חלון בקיר חיצוני היתר | legal policy; the sources read at source; `engineer-approval` keeps the engineer queries and its title (frozen sentence 2)                                                                                                                                                                          | 🏗️ `/guides/exterior-wall-permit/` ✍️ |
-| Guide "האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף"                              | האם מותר לקדוח בקיר ממ״ד    | **Q1 ✅ 2026-10-25** · the HFC rules above, read at source and quoted with the official link, never paraphrased into a looser rule · HFC named as the decider · no passage system named · Q10 (calm page) before it ships                                                                           | 🏗️ `/guides/mamad-drilling/` ✍️       |
-| `/services/core-drilling/mamad/` "קידוח בקיר ממ״ד — למזגן ולמעבר צנרת"          | קידוח בממ״ד                 | existing-ממ״ד work confirmed 2026-10-25 (Q1) · the same HFC rules and link as the guide, HFC as the decider · names no passage system or product (he uses an HFC-approved one, unnamed) · Q10 before it ships                                                                                       | 🏗️ ✍️                                 |
-| Guide "עד איזו שעה מותר לקדוח ולנסר בטון?"                                      | עד איזה שעה מותר לקדוח      | the six demand cities' noise by-laws read first · reg 4 (20:00) and reg 5 with the 1979 schedule (19:00 for machines) side by side · 14:00–16:00 explained as covering music and sound devices nationally · "local by-laws or house rules can differ" · TA / RG items labelled as permit conditions | 🏗️ `/guides/noise-hours/` ✍️          |
-| `/services/core-drilling/dryer-vent/`                                           | קידוח חור למייבש כביסה      | includes "האם בכלל צריך חור?" · duct size written qualitatively ("the size is in your dryer's manual — we drill to it") unless Q3 answers · "no minimum — even a single hole" (Q2 ✅)                                                                                                               | 🏗️ ✍️                                 |
-| `/services/core-drilling/range-hood/`                                           | קידוח חור לקולט אדים        | ונטה as an H2 · "האם בכלל צריך חור?" · sizes as for the dryer page · "no minimum — even a single hole" (Q2 ✅)                                                                                                                                                                                      | 🏗️ ✍️                                 |
-| `/services/core-drilling/4-inch/` "קידוח בטון 4 צול — וכל הקטרים מ-2 עד 10 צול" | קידוח בטון 4 צול            | **Q3** (the bits he carries, the maximum depth) · the exact conversion, 25.4 mm per inch                                                                                                                                                                                                            | 🔶                                    |
-| Links from the S1 pages to these                                                | —                           | added only once each target exists                                                                                                                                                                                                                                                                  | 🏗️ 2026-10-26                         |
+| Page                                                                            | Owned query                 | Gate                                                                                                                                                                                                                                                                                                | Status                                             |
+| ------------------------------------------------------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Guide "פתיחת חלון או דלת בקיר חיצוני — צריך היתר?"                              | פתיחת חלון בקיר חיצוני היתר | legal policy; the sources read at source; `engineer-approval` keeps the engineer queries and its title (frozen sentence 2)                                                                                                                                                                          | ✅ live 2026-10-27 `/guides/exterior-wall-permit/` |
+| Guide "האם מותר לקדוח בקיר ממ״ד? כללי פיקוד העורף"                              | האם מותר לקדוח בקיר ממ״ד    | **Q1 ✅ 2026-10-25** · the HFC rules above, read at source and quoted with the official link, never paraphrased into a looser rule · HFC named as the decider · no passage system named · Q10 (calm page) before it ships                                                                           | ✅ live 2026-10-27 `/guides/mamad-drilling/`       |
+| `/services/core-drilling/mamad/` "קידוח בקיר ממ״ד — למזגן ולמעבר צנרת"          | קידוח בממ״ד                 | existing-ממ״ד work confirmed 2026-10-25 (Q1) · the same HFC rules and link as the guide, HFC as the decider · names no passage system or product (he uses an HFC-approved one, unnamed) · Q10 before it ships                                                                                       | ✅ live 2026-10-27                                 |
+| Guide "עד איזו שעה מותר לקדוח ולנסר בטון?"                                      | עד איזה שעה מותר לקדוח      | the six demand cities' noise by-laws read first · reg 4 (20:00) and reg 5 with the 1979 schedule (19:00 for machines) side by side · 14:00–16:00 explained as covering music and sound devices nationally · "local by-laws or house rules can differ" · TA / RG items labelled as permit conditions | ✅ live 2026-10-27 `/guides/noise-hours/`          |
+| `/services/core-drilling/dryer-vent/`                                           | קידוח חור למייבש כביסה      | includes "האם בכלל צריך חור?" · duct size written qualitatively ("the size is in your dryer's manual — we drill to it") unless Q3 answers · "no minimum — even a single hole" (Q2 ✅)                                                                                                               | ✅ live 2026-10-27                                 |
+| `/services/core-drilling/range-hood/`                                           | קידוח חור לקולט אדים        | ונטה as an H2 · "האם בכלל צריך חור?" · sizes as for the dryer page · "no minimum — even a single hole" (Q2 ✅)                                                                                                                                                                                      | ✅ live 2026-10-27                                 |
+| `/services/core-drilling/4-inch/` "קידוח בטון 4 צול — וכל הקטרים מ-2 עד 10 צול" | קידוח בטון 4 צול            | **Q3** (the bits he carries, the maximum depth) · the exact conversion, 25.4 mm per inch                                                                                                                                                                                                            | 🔶                                                 |
+| Links from the S1 pages to these                                                | —                           | added only once each target exists                                                                                                                                                                                                                                                                  | ✅ live 2026-10-27 (built 2026-10-26)              |
 
 ---
 
@@ -254,6 +271,7 @@ longer visible on its page. Keep them verbatim; add new blocks _beside_ them; ne
 - **Never reintroduce** "ביטוח צד ג׳", "+1,000 פרויקטים" or "משנת 2005" / "מעל 20 שנה" — the owner
   said none is true (Q7, 2026-10-25).
 - **Deploys:** each one needs the user's OK; Wave 0 first and alone (since 2026-10-25 including the
-  false-claim removals and the removal/pricing fixes, without the job pages); S1 a few days later.
+  false-claim removals and the removal/pricing fixes, without the job pages); S1 two days later,
+  together with S2 (2026-10-27, `ab365e48`).
 - **At 30/60/90 days after each deploy:** the Search Console rules in keyword-map §8 — two URLs for one
   query → merge; impressions without clicks → a new title; a job page with no leads by day 90 → review.

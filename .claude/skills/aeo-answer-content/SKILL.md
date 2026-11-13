@@ -107,7 +107,8 @@ sourced answer. What this site offers an assistant today, and what is still wort
   ממ״ד answer that states the rule **with its conditions**, says **who decides** and links the
   official text is the citable answer. The ממ״ד guide and job page were unblocked on 2026-10-25
   (the owner confirmed drilling into and cutting existing ממ״ד walls) and built in S2 on 2026-10-26,
-  together with the permit and noise-hours guides (all four cite sources; unsigned, not deployed).
+  together with the permit and noise-hours guides (all four cite sources; signed 2026-10-27, not
+  deployed).
   The ממ״ד pages carry Home Front Command's rules with the oref.org.il link, HFC as the decider, no passage system named (he uses an HFC-approved
   one but did not name it), and no reading of the bio's "כולל ממ״דים".
 - **דיסק מול כבל יהלום** — the thickness threshold where a disc saw stops being an option.
@@ -144,8 +145,8 @@ an absent one — and this repo shipped three fabricated customers once (removed
 and **no name** until he has read and approved each one (`ownerApproved` in `lib/jobs/<slug>.ts` or
 `lib/articles/<slug>.ts`, logged in business-facts §J); only then do the byline, `author` and
 `Person` appear together. He reviewed the 4 S1 job pages (`ownerApproved: "2026-10-25"`), the first
-4 guides and the 5 service pages on 2026-10-25 — 13 signed pages; the 6 S2 pages (3 jobs, 3 guides,
-2026-10-26) ship unsigned until he reads them. **Every new page still needs its own approval date**. An honest unsigned page beats a name he never
+4 guides and the 5 service pages on 2026-10-25, and the 6 S2 pages (3 jobs, 3 guides, built unsigned
+2026-10-26) on 2026-10-27 — all 19 bylined pages are signed. **Every new page still needs its own approval date**. An honest unsigned page beats a name he never
 saw.
 
 ## Entity consistency

@@ -9,7 +9,8 @@ The guides hub **exists since 2026-09-06** (backlog §6.7): `app/guides/page.tsx
 `app/guides/[slug]/page.tsx`, the typed block model in `lib/articles/types.ts`, the registry and
 helpers in `lib/articles/index.ts`, one file per article (`lib/articles/<name>.ts`), the renderer
 `components/ArticleBody.tsx`, and `articleJsonLd()` in `lib/seo.ts`. Seven articles are built (four
-deployed and signed; three from S2, 2026-10-26, unsigned and not deployed yet); the remaining
+deployed and signed; three from S2, built unsigned 2026-10-26, signed 2026-10-27, not deployed
+yet); the remaining
 Tier-3 questions in `docs/keyword-map.md` §2 are the next ones. Adding an article = one new file +
 one line in the registry; the route, sitemap, schema, hub card and service-page cross-links follow.
 
@@ -49,7 +50,8 @@ export type Block =
   | { kind: "table"; caption: string; head: string[]; rows: string[][] } // → CompareTable
   | { kind: "answer"; q: string; a: string } // → the AEO block, exactly one, first
   | { kind: "faq"; items: { q: string; a: string }[] } // → FAQPage, exactly one
-  | { kind: "image"; src: string; alt: string; width: number; height: number; caption?: string }
+  | { kind: "image"; src: string; alt: string; width: number; height: number; caption?: string } // legacy, unused
+  | { kind: "figure"; slot: "detail" | "mid" | "end" } // a manifest-placed illustration (CLAUDE.md §15)
   | { kind: "callout"; tone: "note" | "warn"; text: string }
   | { kind: "cta"; text: string };
 
@@ -149,11 +151,11 @@ fictional person.
 **A page carries his name only after he has read and approved it** (owner policy 2026-10-24, logged in
 the byline sign-off log in `docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page
 under his name, and the same day he **reviewed the 4 guides that existed then** (`ownerApproved:
-"2026-10-25"`, logged in §J), so their bylines are covered. **Every new guide still needs its own
+"2026-10-25"`, logged in §J), so their bylines are covered; on 2026-10-27 he approved the three S2
+guides (built unsigned 2026-10-26), so all seven are signed. **Every new guide still needs its own
 dated approval.** Since S2 (2026-10-26) the guide route has the same switch the job pages use:
 `ownerApproved` on the `Article` turns on `<Byline showAuthor />`, `author` and `personJsonLd()`
-together; without it the guide ships with its dates and no name. The three S2 guides ship unsigned
-until he reads them.
+together; without it the guide ships with its dates and no name.
 
 **Pricing and removal in an article:** no price figure, ever. Drilling is priced **per hole** with
 **no minimum charge** (owner, 2026-10-25) and may be stated; the sawing unit is still unconfirmed, so
@@ -168,7 +170,7 @@ the owner said on 2026-10-25 that none is true, and they were removed from the s
 Start from `docs/keyword-map.md` — the Tier-3 questions people actually type and the ownership table.
 Published (2026-09-06): ניסור בטון או הריסה · מתי צריך אישור קונסטרוקטור · האם פתיחת פתח פוגעת
 ביציבות המבנה (it also owns "איך יודעים אם קיר תומך (נושא)?" since 2026-10-24) · קידוח יבש או רטוב.
-Built in S2 (2026-10-26, unsigned, not deployed), each owning its own queries:
+Built in S2 (2026-10-26, signed 2026-10-27, not deployed), each owning its own queries:
 
 - פתיחת חלון או דלת בקיר חיצוני — צריך היתר? (`exterior-wall-permit`; exterior-wall permit queries;
   `engineer-approval` keeps the engineer queries and its title)
@@ -179,8 +181,9 @@ Built in S2 (2026-10-26, unsigned, not deployed), each owning its own queries:
   oref.org.il link — no chiselling ממ״ד walls; pipes only through an HFC-approved standard passage; an
   AC only on the ממ״ד's inner wall per ת״י 994 part 5; no change to the window or blast door without
   HFC approval — names HFC as the decider, names no passage system (he uses an HFC-approved one but
-  did not name it), never interprets the bio's "כולל ממ״דים", and is a calm page (`live.config.mjs`,
-  default set 2026-10-26 pending Q10). It owns "האם מותר לקדוח
+  did not name it), never interprets the bio's "כולל ממ״דים", states our own practice — a structural
+  engineer's written instruction always before the passage hole (owner 2026-10-27, Q13) — and is a
+  calm page (`live.config.mjs`, set 2026-10-26, confirmed by the owner 2026-10-27, Q10). It owns "האם מותר לקדוח
   בקיר ממ״ד" and "מזגן בממ״ד פיקוד העורף"; the drilling queries belong to the `core-drilling/mamad`
   job page.
 
@@ -204,7 +207,13 @@ the service page and the matching job pages for the commercial action.
    route already — check they emit.
 6. Related service pages link back automatically (`relatedServices`); jobs that list the guide in
    `relatedGuides` show on it as "עבודות קשורות". Add the URL to `public/llms.txt` by hand.
-7. `npm run lint && npm run typecheck && npm run format:check && npm run build`; verify the route and
+7. **Images (CLAUDE.md §15):** a new guide needs its two slots in `content/images/plan.json` — a
+   `lead` (rendered under the `answer` block by `ArticleBody leadSlot="lead"`, which also feeds the
+   `/guides/` card thumbnail) and a `mid` reuse placed by a `{ kind: "figure", slot: "mid" }` block at
+   the end of the section it illustrates. Hand the plan entry to `image-art-director`, run the
+   `page-images-pipeline`, never hand-write an `<img>` or an `image` block. Until its images are
+   approved the guide renders correctly without them.
+8. `npm run lint && npm run typecheck && npm run format:check && npm run build`; verify the route and
    the sitemap entry, and that the frozen sentences still pass (`/qa-build-gate` §7b).
 
 ## Checklist
@@ -219,3 +228,4 @@ the service page and the matching job pages for the commercial action.
 - [ ] `Article` + `BreadcrumbList` + `FAQPage` emitted, FAQ derived from the blocks.
 - [ ] 3+ contextual internal links with descriptive anchors; inbound links added from related pages.
 - [ ] Present in `out/` and `out/sitemap.xml`.
+- [ ] Two image slots planned (`lead`, `mid`); `{ kind: "figure", slot: "mid" }` placed; no hand-written `<img>`.

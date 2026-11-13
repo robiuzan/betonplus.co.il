@@ -23,6 +23,15 @@
 # Local backups of the roster-synced manifest.
 *.bak
 
+# Page images (Media Studio/page-images). Candidates are staged here for review with
+# IMAGES_DRAFT=1 and never enter git — only an installed, approved file under public/images/ does
+# (scripts/images/check-images-out.mjs prunes the folder from a production export). The masters
+# and review copies in assets/images/ stay on the workstation: the repo is public and they show
+# two named people. History and rules: assets/images/README.md.
+/public/images/_candidates/
+/assets/images/*
+!/assets/images/README.md
+
 # production
 /build
 

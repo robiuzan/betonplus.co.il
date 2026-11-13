@@ -101,6 +101,7 @@ export const airConditioner: Job = {
         ".",
       ],
     },
+    { kind: "figure", slot: "detail" },
     { kind: "heading", level: 2, text: "מה כלול בקידוח למזגן, ומה לא?" },
     {
       kind: "list",

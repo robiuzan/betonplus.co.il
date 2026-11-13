@@ -32,7 +32,7 @@ Two consequences:
 
 | Letter                      | What it means here                                                 | State                                                                                                                                                                                                                                                   |
 | --------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Experience** (first-hand) | Photos of our openings, our core holes, our sites; job specifics   | 🔴 **Zero.** `public/` holds brand assets only. No photograph of concrete being cut exists.                                                                                                                                                             |
+| **Experience** (first-hand) | Photos of our openings, our core holes, our sites; job specifics   | 🔴 **Zero first-hand evidence.** No photograph of concrete being cut exists. The page images (2026-10-29) are AI illustrations under a site-wide note and **count for nothing here** — grade Experience as if they were absent.                         |
 | **Expertise**               | Method judgement, structural limits, substrate knowledge           | 🟢 **The one strong letter.** `serviceDepth` + `/faq/`'s comparison tables carry genuine trade substance.                                                                                                                                               |
 | **Authoritativeness**       | Off-site corroboration — GBP, directories, associations, citations | 🔴 `sameAs` is `[]`. Nothing anywhere confirms this business exists.                                                                                                                                                                                    |
 | **Trustworthiness**         | Named humans, verifiable claims, real reviews, honest legal pages  | 🟠 Legal pages and NAP are clean; the owner **is** named (`/about/` bio + `Person` node since 2026-08-30, service-page bylines since 2026-09-06); the three unverified headline claims (insurance, +1,000, 2005) were not true and came off 2026-10-25. |
@@ -44,16 +44,16 @@ Authoritativeness are literally zero. Effort belongs where the zeros are.
 
 ## 3. Trust assets, ranked by (value ÷ effort)
 
-| #   | Asset                                | Owner-blocked? | Why it ranks here                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| --- | ------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1   | **Google עסק שלי profile**           | ✅ Yes         | The one asset that creates Authoritativeness, local ranking and a review surface at once                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| 2   | **Photos of real completed work**    | ✅ Yes         | The only source of Experience. Competitors all have it                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| 3   | **A named human** (owner/foreman)    | ✅ Shipped     | אור שוורץ, בעלים — bio on `/about/`, `Person` `#owner`, bylines on the 5 service pages, the 4 signed guides and the 4 S1 job pages (not deployed yet); he agreed 2026-10-25 to approve each page under his name and reviewed all 13 signed pages that day (business-facts §J). The 6 S2 pages (3 guides, 3 jobs, built 2026-10-26) are unsigned until he reads them. Still 🔶: his years-in-trade sentence — only the fragment "למעלה מעשור בענף הבנייה" is on record; he said "yes" but sent no text (§A) |
-| 4   | **Real reviews on the GBP**          | ✅ Yes         | Legitimises `Review`/`AggregateRating` schema — which stays **absent** until they exist                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 5   | **`sameAs` populated**               | Partly         | Ten minutes of repo work once #1 exists                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| 6   | **Case studies / project write-ups** | Partly         | Buildable from a single real job + permission; strongest B2B proof after photos                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| 7   | **Licence / certification evidence** | ✅ Yes         | None claimed. The insurance claim was **not true** and came off 2026-10-25 — never claim insurance unless the owner supplies a real policy first                                                                                                                                                                                                                                                                                                                                                           |
-| 8   | **Visible dates + author on pages**  | ✅ Shipped     | `dateModified` + `עודכן:` (2026-08-31) and `components/Byline.tsx` + `author` on `WebPage` nodes (2026-09-06); articles inherit both                                                                                                                                                                                                                                                                                                                                                                       |
+| #   | Asset                                | Owner-blocked? | Why it ranks here                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --- | ------------------------------------ | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Google עסק שלי profile**           | ✅ Yes         | The one asset that creates Authoritativeness, local ranking and a review surface at once                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 2   | **Photos of real completed work**    | ✅ Yes         | The only source of Experience. Competitors all have it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| 3   | **A named human** (owner/foreman)    | ✅ Shipped     | אור שוורץ, בעלים — bio on `/about/`, `Person` `#owner`, bylines on the 5 service pages, all 7 guides and all 7 job pages (the job pages and the 3 S2 guides live since 2026-10-27); he agreed 2026-10-25 to approve each page under his name and reviewed the 13 pages that existed that day, then the 6 S2 pages (3 guides, 3 jobs, built unsigned 2026-10-26) on 2026-10-27 — all 19 bylined pages signed (business-facts §J). Still 🔶: his years-in-trade sentence — only the fragment "למעלה מעשור בענף הבנייה" is on record; he said "yes" but sent no text (§A) |
+| 4   | **Real reviews on the GBP**          | ✅ Yes         | Legitimises `Review`/`AggregateRating` schema — which stays **absent** until they exist                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 5   | **`sameAs` populated**               | Partly         | Ten minutes of repo work once #1 exists                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| 6   | **Case studies / project write-ups** | Partly         | Buildable from a single real job + permission; strongest B2B proof after photos                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 7   | **Licence / certification evidence** | ✅ Yes         | None claimed. The insurance claim was **not true** and came off 2026-10-25 — never claim insurance unless the owner supplies a real policy first                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| 8   | **Visible dates + author on pages**  | ✅ Shipped     | `dateModified` + `עודכן:` (2026-08-31) and `components/Byline.tsx` + `author` on `WebPage` nodes (2026-09-06); articles inherit both                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 Items 1, 2, 4 and 7 need the owner. **Nothing in the repo can manufacture them, and no agent may try.**
 Item 3 is done; item 8 is done; 5 and 6 wait on 1 and 2 respectively.
@@ -76,7 +76,7 @@ lib/site.ts
     role: string;          // e.g. "מנהל עבודה" / "בעלים"
     yearsInTrade?: number; // 🔶 until the owner confirms
     bio: string;           // 60-120 words: what they actually do, on what kind of jobs
-    photo?: string;        // a real photo, or none at all - never stock, never generated
+    photo?: string;        // a real photo he supplied, or none - never stock, never a rendering as his portrait
   }
 ```
 
@@ -122,24 +122,47 @@ The highest-value content this business can produce, and buildable from one real
 
 ---
 
-## 6. Before/after galleries
+## 6. Work imagery — real photographs and the AI illustrations
 
-The single strongest Experience signal for this trade.
+Two different things share the site's image slots, and the audit must never confuse them.
 
-**Content rules**
+**A. Real photographs of this business's own work** — the single strongest Experience signal for this
+trade, and still **zero** on the site (an owner-supply item; shot lists in
+[photo-briefs/](photo-briefs/README.md)).
 
-- Only genuine photographs of this business's own work. **Never stock, never generated, never a
-  competitor's image.** This is the same class of error as the fake reviews.
+- Only genuine photographs of this business's own work. **Never stock, never a competitor's image.**
+  This is the same class of error as the fake reviews.
 - Hebrew `alt` describing the actual work: `פתח לדלת שנוסר בקיר בטון בעובי 20 ס״מ` — not `תמונה 1`.
-- A one-line technical caption (element, thickness, method) turns a photo into evidence.
+- A one-line technical caption (element, thickness, method) turns a **real** photo into evidence. It is
+  true only on a real photograph of a real job.
 - Faces, licence plates, apartment numbers and client documents get cropped or blurred.
+- A real photograph enters the page-image manifest as an `owner-supplied` entry and replaces a
+  rendering one for one.
+
+**B. AI illustrations (owner decision 2026-10-29, CLAUDE.md §15).** Every content page carries two or
+more Gemini-made illustrations of how the work is done. They are **not evidence** and carry **zero
+Experience weight**; the safeguard moved from the pixels to the words:
+
+- One site-wide Hebrew note says what they are — a footer line on every page, a line on `/about/`, the
+  `/gallery/` intro — word for word `content/images/notice.json`; there is no per-image label, and an
+  auditor must not re-file one as a finding.
+- Alt text and captions describe only what is visible. They never state a job, a city, a date, a
+  customer, a count, a size with a unit, a rating, a price, a warranty or a duration, and never say
+  "הדמיה" or "AI" (the note does). A caption may not turn an illustration into a record.
+- The only people shown are the two who consented — אור שוורץ and אביעד (first name only, only in
+  `/about/` notes); never a customer, a certificate, a rating, a before/after, a brand or readable text.
+- Never in `og:image`, JSON-LD (`image`, `ImageObject`) or a Google Business Profile; never as a
+  portrait of the owner on `/about/` (his avatar stays an initial).
+- The audit reads the words, the disclosure markers and the schema — see the `eeat-trust-auditor`
+  agent and the postbuild gate `scripts/images/check-images-out.mjs`.
 
 **Technical rules — read before the first photo ships**
 
-`next.config.ts` sets `images: { unoptimized: true }`, so **Next will not generate a `srcset`** and the
-export currently contains none. A gallery dropped in as-is means full-resolution JPEGs on mobile and a
-destroyed LCP. See [performance-guidelines.md](performance-guidelines.md) §4 for the pipeline that must
-exist **before** the photos land, not after.
+`next.config.ts` sets `images: { unoptimized: true }`, so **Next will not generate a `srcset`**. The page
+images are therefore prepared once by the Media Studio toolkit — one WebP per slot at a fixed long edge
+and byte budget, true `width`/`height`, one priority image per page (CLAUDE.md §15,
+[performance-guidelines.md](performance-guidelines.md) §1 and §4). A real photograph must go through the
+same pipeline; a full-resolution JPEG dropped in as-is means a destroyed LCP.
 
 ---
 
@@ -204,7 +227,9 @@ any future trust line: built from a ✅ row or his own words, never from a plaus
 2. **If unsourced:** do not state it. Write around it, mark `// 🔶 confirm` at the code site, and add or
    update the row in [business-facts.md](business-facts.md).
 3. **Never fill a 🔶 with an industry-typical number** because it sounds right.
-4. **Never introduce a person, quote, photo or badge** that did not come from the owner.
+4. **Never introduce a person, quote, photo or badge** that did not come from the owner. (The page
+   illustrations of §6 B are the one exception, by the owner's own decision of 2026-10-29: they show only
+   the two consented people, come only from the toolkit, and are never presented as evidence.)
 5. When the owner supplies a value: update the business-facts row → update the **roster manifest** if it
    is identity/NAP/schema → sync → remove the marker → re-run `/qa-build-gate`.
 

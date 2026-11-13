@@ -147,6 +147,7 @@ export const doorOpening: Job = {
         ". ושימו לב: ״משקוף״ הוא גם החיזוק שמעל הפתח וגם מסגרת הדלת, שאינה נושאת דבר.",
       ],
     },
+    { kind: "figure", slot: "detail" },
     { kind: "heading", level: 2, text: "מה כלול בפתיחת דלת, ומה לא?" },
     {
       kind: "list",

@@ -149,6 +149,7 @@ export const mamadDrilling: Article = {
         ".",
       ],
     },
+    { kind: "figure", slot: "mid" },
     { kind: "heading", level: 2, text: "מזגן בממ״ד — מה קובע פיקוד העורף?" },
     {
       kind: "paragraphLinks",

@@ -37,10 +37,14 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    contact NAP byte for byte. Note the address is deliberately region-only
    (`addressRegion: מרכז`, `addressCountry: IL`) with no `streetAddress` — report it as a gap to
    confirm (`docs/business-facts.md` §A), not as an error.
-3. **BreadcrumbList.** Every nested route emits one matching its visible trail. **Target: 28** — all
-   29 content routes except `/` (the root); `/thank-you/` is noindex and intentionally bare, and
-   `/404/` and `/_not-found/` carry none. (It was 18 before the four S1 job pages of 2026-10-24, and
-   22 before S2's three job pages and three guides of 2026-10-26.) Since 2026-08-31 `breadcrumbJsonLd()` prepends `בית` itself, so `PageHero`
+3. **BreadcrumbList.** Every nested route emits one matching its visible trail. **Target: 29** — all
+   30 content routes except `/` (the root); `/thank-you/` is noindex and intentionally bare, and
+   `/404/` and `/_not-found/` carry none. (It was 18 before the four S1 job pages of 2026-10-24, 22
+   before S2's three job pages and three guides of 2026-10-26, and 28 before `/gallery/` of 2026-10-29.)
+   **No image in the graph:** `/gallery/` is a `CollectionPage` with a `BreadcrumbList` and no
+   `ImageObject`, and no page-image path (`/images/`) may appear in any JSON-LD block or in `og:image` —
+   renderings are illustrations, never evidence (CLAUDE.md §15; the images gate fails the build).
+   Since 2026-08-31 `breadcrumbJsonLd()` prepends `בית` itself, so `PageHero`
    and the graph draw from one place — flag any new page that builds crumbs separately, because that
    is how markup and graph drift.
 4. **Service pages.** Each `/services/{slug}/` carries `Service` (tied to the provider `@id`), a
@@ -54,10 +58,10 @@ into `out/**/index.html` against schema.org and against the page's own visible c
    - `author: {@id #owner}` on that `WebPage` **and** the `Person` node **only when `ownerApproved` is
      set** — then the byline shows too. `ownerApproved` is set only after the owner has read and
      approved that page (each approval is logged in business-facts §J). The 4 S1 job pages were
-     approved 2026-10-25 (`ownerApproved: "2026-10-25"`), so each must carry `author` + `Person` +
-     the visible name; the 3 S2 job pages (`core-drilling/mamad`, `core-drilling/dryer-vent`,
-     `core-drilling/range-hood`, built 2026-10-26) are not approved yet, so — like any new,
-     unapproved job page — each carries no `author`, no `Person`, no name;
+     approved 2026-10-25 and the 3 S2 job pages (`core-drilling/mamad`, `core-drilling/dryer-vent`,
+     `core-drilling/range-hood`, built unsigned 2026-10-26) on 2026-10-27, so all 7 must carry
+     `author` + `Person` + the visible name; a new, unapproved job page carries no `author`, no
+     `Person`, no name;
    - `BreadcrumbList` with **4 items** — בית › שירותים › the pillar › the job — matching the visible
      trail;
    - `FAQPage` from the job's single `faq` block, every question visible on the page.
@@ -67,9 +71,10 @@ into `out/**/index.html` against schema.org and against the page's own visible c
 5. **Person and `author` — markup must match the visible surface.** `personJsonLd()` emits `#owner`
    (name, `jobTitle`, `worksFor` → `#business`, deliberately **not** `founder` — nobody has said he
    founded the business, and no founding year exists). It ships on `/about/`, the 5 service pages, and a guide or
-   job page only once that page is owner-approved — 14 pages today (`/about/` + 5 pillars + the 4
-   signed guides + the 4 signed job pages). The 3 S2 guides (`exterior-wall-permit`,
-   `mamad-drilling`, `noise-hours`) are unsigned: `Article` without `author`, no `Person`. **Rule:**
+   job page only once that page is owner-approved — 20 pages today (`/about/`, the 5 pillars, the 7
+   guides and the 7 job pages; every bylined page is signed since the 3 S2 guides and 3 S2 jobs,
+   built unsigned 2026-10-26, were approved 2026-10-27). A new, unapproved guide emits `Article`
+   without `author` and no `Person`. **Rule:**
    any page node carrying `author` must render a visible byline naming the same person
    (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) **and** emit the `Person`
    node on that same page so the `@id` resolves without a cross-page lookup. `author` without a

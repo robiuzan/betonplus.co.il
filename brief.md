@@ -197,6 +197,11 @@ Hero (כותרת + טלפון + וואטסאפ) → רצועת אמון (מעל 
 
 ### F1. Logo & favicon
 
+> **2026-10-29 — superseded.** The owner supplied his own logo and favicon (a diamond-blade disc with a
+> copper plus on a dark plate, wordmark + tagline ״דיוק של יהלום״). The starter SVGs described below were
+> deleted; the live files are `public/brand/betonplus-logo.png`, `betonplus-logo-header.webp`,
+> `betonplus-mark.png` and the icons in `app/`.
+
 - **Have a logo?** ✅: **Created** (per request) — files in `public/brand/`:
   - `betonplus-logo.svg` — horizontal lockup (icon + "בטון פלוס" wordmark + tagline "דיוק של יהלום · ביצוע פלוס").
   - `betonplus-mark.svg` — icon only (favicon/app-icon ready).

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
+import FieldStrip from "@/components/FieldStrip";
+import TeamTeaser from "@/components/TeamTeaser";
 import TrustBar from "@/components/TrustBar";
 import ServicesGrid from "@/components/ServicesGrid";
 import ProcessSteps from "@/components/ProcessSteps";
@@ -9,6 +11,7 @@ import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
 import { LiveUpdates } from "@/components/live/Live";
+import { stripFor } from "@/lib/images";
 import { pageMetadata, webSiteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -27,6 +30,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function HomePage() {
+  // Illustrations (CLAUDE.md §15). The strip renders only with two or more tiles; when it does,
+  // its first tile is the page's eager (LCP) image and the team figure below stays lazy.
+  const stripShown = stripFor("/").length >= 2;
+
   return (
     <>
       {/*
@@ -37,6 +44,7 @@ export default function HomePage() {
       */}
       <JsonLd data={[webSiteJsonLd()]} />
       <Hero />
+      <FieldStrip route="/" band />
       <TrustBar />
       {/* The updates strip (fleet live-kit, CLAUDE.md §14): after the hero and its trust bar,
           never between them. Hides itself 45 days after the newest item. */}
@@ -44,6 +52,7 @@ export default function HomePage() {
       <ServicesGrid />
       <ProcessSteps />
       <WhyUs />
+      <TeamTeaser priority={!stripShown} />
       <ServiceAreasSection />
       <Faq />
       <ContactSection tint="mist" />

@@ -1,7 +1,9 @@
 import Link from "next/link";
 import CompareTable from "@/components/CompareTable";
 import Icon from "@/components/Icon";
+import Figure from "@/components/Figure";
 import { Button } from "@/components/ui";
+import { imageFor, type SlotId } from "@/lib/images";
 import { site, telHref, whatsappHref as defaultWhatsappHref } from "@/lib/site";
 import type { Block } from "@/lib/articles/types";
 
@@ -15,16 +17,32 @@ import type { Block } from "@/lib/articles/types";
  *
  * Job pages reuse it with their own `ctaPrefix` (`job-call` / `job-whatsapp`, distinct from the
  * sidebar card) and a prefilled `whatsappHref`; guides keep the `article-*` ids.
+ *
+ * Images (CLAUDE.md §15): with `route`, the page's lead rendering (`leadSlot` — `main` on job
+ * pages, `lead` on guides) sits right under the `answer` block, and `figure` blocks render the
+ * manifest's image for their slot. Both render nothing while no approved image is placed there.
+ * The page's single `priority` (LCP) image is the lead, or — when the lead was rejected — the
+ * first `figure` block that renders, so a page never ends up with two eager images or none.
  */
 export default function ArticleBody({
   blocks,
   ctaPrefix = "article",
   whatsappHref = defaultWhatsappHref,
+  route,
+  leadSlot,
 }: {
   blocks: Block[];
   ctaPrefix?: string;
   whatsappHref?: string;
+  route?: string;
+  leadSlot?: SlotId;
 }) {
+  const lead = route && leadSlot ? imageFor(route, leadSlot) : undefined;
+  const firstFigure =
+    route && !lead
+      ? blocks.findIndex((b) => b.kind === "figure" && imageFor(route, b.slot) !== undefined)
+      : -1;
+
   return (
     <div className="max-w-3xl">
       {blocks.map((b, i) => {
@@ -36,6 +54,7 @@ export default function ArticleBody({
                 {/* Answer block — question-form h2, the complete answer first (AEO). */}
                 <h2 className="text-2xl">{b.q}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink/90">{b.a}</p>
+                {lead && <Figure image={lead} priority className="mt-6" />}
               </div>
             );
           case "heading":
@@ -114,10 +133,16 @@ export default function ArticleBody({
                 {b.text}
               </div>
             );
+          case "figure": {
+            const img = route ? imageFor(route, b.slot) : undefined;
+            if (!img) return null;
+            return <Figure key={key} image={img} priority={i === firstFigure} className="mt-8" />;
+          }
           case "image":
-            // Owner-supplied photographs only (eeat-and-trust §6). width/height reserve the box.
-            // Plain <img>: images.unoptimized + output:"export" means next/image would add no
-            // optimisation here; the variant pipeline is roadmap 6.1 (SiteImage), not next/image.
+            // Legacy path-based photograph (see the Block type) — unused since the page-images
+            // kit; content images are manifest entries rendered through `figure`. width/height
+            // reserve the box. Plain <img>: images.unoptimized + output:"export" means next/image
+            // would add no optimisation here.
             return (
               <figure key={key} className="mt-8">
                 {/* eslint-disable-next-line @next/next/no-img-element -- see the comment above */}

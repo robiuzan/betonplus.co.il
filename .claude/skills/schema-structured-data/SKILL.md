@@ -43,8 +43,9 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
   same page, matching the visible `<Byline>`) + `BreadcrumbList` + their own `FAQPage`.
 - Every article emits `Article` (publisher, dates from the article's own fields) + `BreadcrumbList` +
   `FAQPage` derived from its `faq` block (`lib/articles`); `author` on the `Article` and the `Person`
-  node only when `ownerApproved` is set (since 2026-10-26) — the 4 approved guides carry both, the 3
-  S2 guides (`exterior-wall-permit`, `mamad-drilling`, `noise-hours`) neither.
+  node only when `ownerApproved` is set (since 2026-10-26) — all 7 guides carry both: the first 4
+  approved 2026-10-25, the 3 S2 guides (`exterior-wall-permit`, `mamad-drilling`, `noise-hours`,
+  built unsigned 2026-10-26) on 2026-10-27.
 - Every **job page** (`/services/<pillar>/<job>/`, `lib/jobs`, since 2026-10-24) emits:
   - `Service` via `jobServiceJsonLd(job, path)` — the kit's `serviceJsonLd` with an explicit
     absolute `url` (the canonical), `provider` → the business `@id`;
@@ -53,13 +54,14 @@ The site-wide `GeneralContractor` node is emitted once in `app/layout.tsx` — n
     and the sitemap `<lastmod>`;
   - `personJsonLd()` **only when `ownerApproved` is set** — the same condition that shows the byline
     and adds `author`. It is set only after the owner has read and approved that page
-    (business-facts §J). The 4 S1 job pages were approved 2026-10-25 (`ownerApproved:
-"2026-10-25"`), so each emits `author` + `Person`; the 3 S2 job pages (`core-drilling/mamad`,
-    `dryer-vent`, `range-hood`, 2026-10-26) are not approved yet and, like any new unapproved job
-    page, carry dates and no author;
+    (business-facts §J). The 4 S1 job pages were approved 2026-10-25 and the 3 S2 job pages
+    (`core-drilling/mamad`, `dryer-vent`, `range-hood`, built unsigned 2026-10-26) on 2026-10-27,
+    so all 7 emit `author` + `Person`; a new, unapproved job page carries dates and no author;
   - `BreadcrumbList` with 4 items (בית › שירותים › pillar › job), from the same array `PageHero` renders;
   - `FAQPage` from `jobFaq(job)` — the job's single `faq` block, rendered visibly by `<Faq>`.
-- `BreadcrumbList` on every nested route (28 of 29 content routes; the homepage correctly does not).
+- `BreadcrumbList` on every nested route (29 of 30 content routes; the homepage correctly does not).
+  `/gallery/` is a `CollectionPage` + `BreadcrumbList` with **no image node**: renderings never enter
+  JSON-LD (no `image`, `ImageObject` or `thumbnailUrl`), and `og:image` stays the build-time share card.
   `breadcrumbJsonLd()` prepends בית itself, because `PageHero` renders that crumb outside the
   `crumbs` prop — the two surfaces cannot drift.
 - `FAQPage` on exactly the routes that own a distinct Q&A set — **20**: `/faq/` (15 questions since

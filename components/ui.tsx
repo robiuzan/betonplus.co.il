@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import { site } from "@/lib/site";
 
 /** Centered max-width container. */
 export function Container({
@@ -96,62 +97,27 @@ export function Button({
   );
 }
 
-/** The brand mark (disc + plus + diamond). Size via className (h-/w-). */
-export function BrandMark({ className = "h-10 w-10" }: { className?: string }) {
+/**
+ * The brand lockup — the owner's own logo (2026-10-29): wordmark, tagline and the diamond-blade
+ * disc on one dark plate, so a single file reads on the white header and the dark footer alike.
+ * Plain <img>: images.unoptimized + output:"export" means next/image would add nothing here (the
+ * same reasoning as the article images in ArticleBody). The file is 362×168 — three device pixels
+ * per CSS pixel at the rendered h-14 — and 11 KB, so one variant serves every screen; width/height
+ * reserve the box, so the header never shifts while it loads.
+ */
+export function Logo({ lazy = false }: { lazy?: boolean }) {
   return (
-    <svg viewBox="0 0 120 120" className={className} aria-hidden="true" focusable="false">
-      <circle cx="60" cy="60" r="54" fill="#1F2A37" />
-      <circle
-        cx="60"
-        cy="60"
-        r="54"
-        fill="none"
-        stroke="#2563EB"
-        strokeWidth="5"
-        strokeDasharray="5 7"
+    <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.name} — דף הבית`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- see the comment above */}
+      <img
+        src="/brand/betonplus-logo-header.webp"
+        alt={`${site.name} — דיוק של יהלום`}
+        width={362}
+        height={168}
+        loading={lazy ? "lazy" : undefined}
+        decoding="async"
+        className="h-14 w-auto"
       />
-      <circle cx="60" cy="60" r="44" fill="#28333F" stroke="#3B4654" strokeWidth="1.5" />
-      <rect x="53" y="24" width="14" height="72" rx="4" fill="#F59E0B" />
-      <rect x="24" y="53" width="72" height="14" rx="4" fill="#F59E0B" />
-      <rect
-        x="49.5"
-        y="49.5"
-        width="21"
-        height="21"
-        rx="2"
-        transform="rotate(45 60 60)"
-        fill="#2563EB"
-      />
-      <rect
-        x="54"
-        y="54"
-        width="12"
-        height="12"
-        rx="1"
-        transform="rotate(45 60 60)"
-        fill="#EAF1FF"
-      />
-    </svg>
-  );
-}
-
-/** Logo lockup: mark + wordmark + tagline. Used in header/footer. */
-export function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="בטון פלוס — דף הבית">
-      <BrandMark className="h-11 w-11 shrink-0" />
-      <span className="leading-tight">
-        <span
-          className={`block font-heading text-xl font-extrabold ${light ? "text-white" : "text-brand"}`}
-        >
-          בטון פלוס
-        </span>
-        <span
-          className={`block text-[11px] font-semibold ${light ? "text-white/70" : "text-steel"}`}
-        >
-          דיוק של יהלום · ביצוע פלוס
-        </span>
-      </span>
     </Link>
   );
 }

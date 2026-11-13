@@ -32,14 +32,19 @@ Line numbers below were correct on 2026-09-06 — confirm each with `grep -n` be
    durable fix is self-hosting the font binaries in the repo, which is the only recommendation that
    survives. The `<link>` approach itself is deliberate (documented in the layout) — don't recommend
    `next/font` as if it were an oversight.
-2. **Images — dormant, not absent.** `next.config.ts` sets `images: { unoptimized: true }`, so any
-   `next/image` renders a bare `<img>` with **no srcset** (`grep -c srcset out/index.html` → 0). The
-   site currently ships almost no imagery, so this costs nothing **today** — say so plainly, and say
-   that it becomes the top item the moment the photos in `docs/business-facts.md` §D land. Note that
-   `@ishub/site-kit`'s `SiteImage`/`srcsetFor`/`preloadPropsFor` pipeline is available and unused.
+2. **Images — prepared WebPs, no resizer.** `next.config.ts` sets `images: { unoptimized: true }`
+   under `output: "export"`, so there is no `srcset` by design (`grep -c srcset out/index.html` → 0).
+   The page images (CLAUDE.md §15) are one WebP per slot, rendered by `components/Figure.tsx` through
+   the kit's `SiteImage` with true `width`/`height`. Audit: per page ≤ 600 KB of content images
+   (`/gallery/` ≤ 2 MB), `out/images/` ≤ 12 MB, exactly one `fetchpriority="high"` — the first content
+   image in DOM order — and `loading="lazy"` on the rest, no `sizes` prop. Run
+   `node scripts/images/check-images-out.mjs out` and read its coverage table. Before the first batch
+   ships the site has no content image, and that is the correct state.
 3. **LCP.** Identify what the LCP element actually is per route type before recommending anything. The
-   hero is `.hero-grad`, a pure CSS gradient — no image download, no decode — and the measured LCP
-   element is body text in Assistant, so the font stylesheet is the critical path, not an image.
+   hero is `.hero-grad`, a pure CSS gradient — no image download, no decode — and the LCP element
+   measured on 2026-09-01 (before any page image) is body text in Assistant, so the font stylesheet
+   was the critical path. **With the images shipped, re-measure `/`, a pillar, a job and `/contact/`:**
+   a priority image that sits below the first screen can steal bandwidth from the font stylesheet.
 4. **Output weight and caching.** `out/` is ~3.9 MB with **no `.js` over 1 MB** — none of the fleet's
    dev-chunk pollution. Verify it stayed that way; if multi-MB `main.js`/`fallback/*` chunks appear,
    the root cause is a polluted `.next/` surviving into the export, **not** something to fix by
@@ -78,8 +83,12 @@ Line numbers below were correct on 2026-09-06 — confirm each with `grep -n` be
    isolated everywhere it renders; `components/Hours.tsx` isolates each hour range and
    `components/Byline.tsx` its `<time>`. Flag any new Latin/numeric snippet inside Hebrew that skips
    it.
-6. **Images.** Little to audit today — establish the bar (meaningful Hebrew `alt`, `alt=""` only for
-   decorative, accessible captions for any before/after pair) **before** the photos arrive.
+6. **Images.** Every content image has a Hebrew `alt` of 40–160 characters that describes only what is
+   visible; the only `alt=""` images are decorative and carry `aria-hidden`; the disclosure note is
+   real text (footer line, `/about/`, `/gallery/`) and the footer link is a plain link with a ≥ 44px
+   target; the accessibility statement's image sentence follows the manifest (it says there are no
+   photos until a rendering is approved, and that the images are illustrations with Hebrew alt
+   afterwards — `app/accessibility/page.tsx`). No before/after pairs exist.
 7. **Tap targets and reflow.** 44×44px minimum. **Resolved:** `.btn` (`app/globals.css` ~:75-92)
    carries `min-height: 2.75rem`, so a text-only button and a per-page `py-*` override both clear
    44px. Verify it has not been removed; flag any new interactive element outside `.btn` that

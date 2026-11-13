@@ -105,7 +105,13 @@ What actually creates depth in this trade (and what competitors' pages usually l
    `postbuild` title guard fails the build if you do.
 7. Confirm `Service` + `WebPage` (with `author`) + `Person` + `BreadcrumbList` + the new `FAQPage`
    are emitted, and date the route in `routeUpdated`.
-8. `npm run lint && npm run typecheck && npm run format:check && npm run build`, then verify the route
+8. **Images (CLAUDE.md §15):** a new pillar needs three slots in `content/images/plan.json` —
+   `main` (4:3 large, under the answer, the page's priority image), `detail` (3:2, after the method
+   paragraph) and `work` (3:2, after the process list) — and the page template already renders them
+   (`imageFor`, `leadSlotOf`). Brief them with `image-art-director`, run `page-images-pipeline`, and
+   add a `TRADE:<slug>` block to `Media Studio\sites\betonplus\style.md` (the toolkit's `doctor`
+   fails without one). The page reads correctly without images until they are approved.
+9. `npm run lint && npm run typecheck && npm run format:check && npm run build`, then verify the route
    in `out/` **and** in `out/sitemap.xml`.
 
 ## What follows automatically
@@ -126,6 +132,7 @@ What actually creates depth in this trade (and what competitors' pages usually l
 - [ ] Passes the service-name substitution test.
 - [ ] `Service` + `BreadcrumbList` + `FAQPage` emitted.
 - [ ] Present in `out/` and `out/sitemap.xml`.
+- [ ] `main` / `detail` / `work` planned and a `TRADE:<slug>` style block written.
 
 ## Gotchas
 
@@ -144,9 +151,9 @@ What actually creates depth in this trade (and what competitors' pages usually l
 ## Job pages (sub-services)
 
 A job page is one real job under its pillar: `/services/<pillar>/<job>/` — seven are built: four
-since 2026-10-24 (S1, signed: `wall-sawing/door-opening`, `wall-sawing/window-opening`,
-`core-drilling/air-conditioner`, `demolition/wall-removal`) and three since 2026-10-26 (S2, unsigned:
-`core-drilling/mamad`, `core-drilling/dryer-vent`, `core-drilling/range-hood`); none deployed yet. The demand behind them is Google autocomplete (he/IL) — research
+since 2026-10-24 (S1, signed 2026-10-25: `wall-sawing/door-opening`, `wall-sawing/window-opening`,
+`core-drilling/air-conditioner`, `demolition/wall-removal`) and three since 2026-10-26 (S2, built
+unsigned, signed 2026-10-27: `core-drilling/mamad`, `core-drilling/dryer-vent`, `core-drilling/range-hood`); none deployed yet. The demand behind them is Google autocomplete (he/IL) — research
 2026-10-22/24 with the WebSearch tool and Google autocomplete, not a Google.co.il SERP, so no
 volumes and no rankings are claimed. The page H1 is the searched phrase; the page **owns** that query
 in the `docs/keyword-map.md` ownership table.
@@ -188,15 +195,20 @@ in the `docs/keyword-map.md` ownership table.
 5. Nothing else to wire: the pillar's "עבודות נפוצות" cards, the `/services/` hub list, the home
    "עבודות נפוצות" row, the footer, the guides' "עבודות קשורות" and the sitemap all derive from
    `jobs[]`. Add the URL to `public/llms.txt` by hand (it lists pages explicitly).
-6. `npm run lint && npm run typecheck && npm run format:check && npm run build` (the registry and
-   `check-links` run inside it), then **`npm run check:depth`** — ≥600 unique-to-page words — and the
+6. **Images:** plan a `main` (4:3 half, rendered under the answer by `ArticleBody leadSlot="main"`)
+   and a `detail` (3:2 half) for the job in `content/images/plan.json`, and place the detail with a
+   `{ kind: "figure", slot: "detail" }` block at the end of the section it illustrates (CLAUDE.md
+   §15). The `detail` caption is generated; it never states a diameter, a duration or a result.
+7. `npm run lint && npm run typecheck && npm run format:check && npm run build` (the registry and
+   `check-links` run inside it), then **`npm run check:depth`** — ≥600 unique-to-page words (figures
+   and captions are stripped from the count) — and the
    swap test against each sibling job by reading.
-7. Ship it **unsigned** (dates, no byline) unless the owner has read and approved the page; then set
+8. Ship it **unsigned** (dates, no byline) unless the owner has read and approved the page; then set
    `ownerApproved` to that approval's date and log it in the byline sign-off log
    (`docs/business-facts.md` §J). He agreed on 2026-10-25 to approve each page under his name and
-   approved the first four job pages that day (`ownerApproved: "2026-10-25"`) — but only a dated
-   approval of _this_ page sets the field on a new one. The three S2 job pages (2026-10-26) ship
-   unsigned until he reads them.
+   approved the first four job pages that day (`ownerApproved: "2026-10-25"`) and the three S2 job
+   pages (built unsigned 2026-10-26) on 2026-10-27 — but only a dated approval of _this_ page sets
+   the field on a new one.
 
 **The route only exists with ≥1 job.** Next's static export fails on a dynamic route with zero
 paths, so never empty `jobs[]` while `app/services/[slug]/[job]/` exists — remove the route in the
@@ -215,14 +227,16 @@ same commit, or keep one job.
   keyword-map §8.3) and block-wall sections on the door and wall-removal pages may now be planned.
 - **Existing ממ״ד walls — confirmed 2026-10-25, with conditions.** The S2 page
   `core-drilling/mamad` ("קידוח בקיר ממ״ד — למזגן ולמעבר צנרת") was built on 2026-10-26 under these
-  rules (unsigned, not deployed); any edit keeps them. It must state Home
+  rules (signed 2026-10-27, not deployed); any edit keeps them. It must state Home
   Front Command's rules with the official oref.org.il link — no chiselling ממ״ד walls; pipes only
   through an HFC-approved standard passage; an AC only on the ממ״ד's inner wall per ת״י 994 part 5;
   no change to the ממ״ד window or blast door without HFC approval — name HFC as the decider, name no
   passage system or product (he uses an HFC-approved one, unnamed — business-facts §A), never
   interpret the bio's "כולל
-  ממ״דים". It is a calm page (`live.config.mjs`, default set 2026-10-26 pending Q10). The four S1
-  pages keep their one neutral HFC sentence.
+  ממ״דים". Our own practice, confirmed 2026-10-27: a structural engineer's written instruction always
+  before the passage hole (Q13); we drill the hole only — the passage, its installation and sealing
+  are not included (Q14). It is a calm page (`live.config.mjs`, set 2026-10-26, confirmed by the
+  owner 2026-10-27, Q10). The four S1 pages keep their one neutral HFC sentence.
 - **Another URL already owns the query** in the keyword-map ownership table — improve that page.
 - **It would only exist for a city name** — that is the doorway pattern (`/new-city`).
 - **It needs a fact nobody has sourced** — a figure, a duration, a legal rule without its official

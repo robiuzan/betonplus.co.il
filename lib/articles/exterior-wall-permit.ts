@@ -127,6 +127,7 @@ export const exteriorWallPermit: Article = {
         ],
       ],
     },
+    { kind: "figure", slot: "mid" },
     {
       kind: "heading",
       level: 2,

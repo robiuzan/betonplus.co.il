@@ -36,6 +36,13 @@ const config = {
    */
   noDialog: ["/contact/"],
 
+  /**
+   * Sources a register line may never cite (files, or folders ending in "/"): the image manifest's
+   * alt texts and captions describe AI renderings — illustrations, never a record of a job — so no
+   * tip may rest on one (CLAUDE.md §15).
+   */
+  forbiddenSources: ["content/images/"],
+
   /** The homepage strip sits in the site's own container (app/globals.css `.container-x`). */
   updatesContainerClass: "container-x",
 

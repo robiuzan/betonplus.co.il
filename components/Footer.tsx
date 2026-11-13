@@ -1,19 +1,28 @@
 import Link from "next/link";
-import { navItems, services, site, telHref, whatsappHref } from "@/lib/site";
+import { imagesNote, navItems, services, site, telHref, whatsappHref } from "@/lib/site";
 import { Logo } from "@/components/ui";
 import { jobs, jobPath } from "@/lib/jobs";
+import { hasApprovedRenderings } from "@/lib/images";
 import Icon from "@/components/Icon";
 import Hours from "@/components/Hours";
 
 export default function Footer() {
   const year = 2026; // static export — avoid runtime Date for stable output
 
+  // The site-wide image disclosure (CLAUDE.md §15): on every page, exactly when a rendering is
+  // approved, so the site reads as it did until the first batch ships. The link label sits inside
+  // the sentence; notice.json is checked verbatim against the built HTML by the images gate.
+  const note = imagesNote.footer;
+  const linkAt = note.indexOf(imagesNote.footerLinkLabel);
+  if (linkAt < 0)
+    throw new Error("content/images/notice.json: `footer` must contain `footerLinkLabel`");
+
   return (
     <footer className="border-t border-line bg-brand text-white/85">
       <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         {/* Brand + pitch */}
         <div>
-          <Logo light />
+          <Logo lazy />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">{site.shortPitch}</p>
         </div>
 
@@ -104,11 +113,29 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
+        {hasApprovedRenderings() && (
+          <p
+            data-images-notice="footer"
+            className="container-x pt-5 text-center text-xs text-white/60"
+          >
+            {note.slice(0, linkAt)}
+            <Link
+              href="/gallery/"
+              className="-my-2 inline-block py-2 font-semibold underline hover:text-white"
+            >
+              {imagesNote.footerLinkLabel}
+            </Link>
+            {note.slice(linkAt + imagesNote.footerLinkLabel.length)}
+          </p>
+        )}
         <div className="container-x flex flex-col items-center justify-between gap-3 py-5 text-xs text-white/60 sm:flex-row">
           <p>
             © {year} {site.name} · כל הזכויות שמורות
           </p>
           <div className="flex gap-4">
+            <Link href="/gallery/" className="hover:text-white">
+              גלריה
+            </Link>
             <Link href="/privacy/" className="hover:text-white">
               מדיניות פרטיות
             </Link>

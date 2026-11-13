@@ -33,17 +33,21 @@ const jobs = dirs(SERVICES).flatMap((s) =>
 function runs(file) {
   const html = readFileSync(file, "utf8");
   const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
-  return main
-    .replace(/<script[\s\S]*?<\/script>/g, " ")
-    .replace(/<style[\s\S]*?<\/style>/g, " ")
-    .split(/<[^>]+>/)
-    .map((t) =>
-      t
-        .replace(/&nbsp;|&#x27;|&quot;|&amp;/g, " ")
-        .replace(/\s+/g, " ")
-        .trim(),
-    )
-    .filter(Boolean);
+  return (
+    main
+      .replace(/<script[\s\S]*?<\/script>/g, " ")
+      .replace(/<style[\s\S]*?<\/style>/g, " ")
+      // An illustration's caption is generic by design (CLAUDE.md §15) and must never pad the floor.
+      .replace(/<figure[\s\S]*?<\/figure>/g, " ")
+      .split(/<[^>]+>/)
+      .map((t) =>
+        t
+          .replace(/&nbsp;|&#x27;|&quot;|&amp;/g, " ")
+          .replace(/\s+/g, " ")
+          .trim(),
+      )
+      .filter(Boolean)
+  );
 }
 
 const words = (t) => t.split(/\s+/).filter((w) => /[֐-׿A-Za-z0-9]/.test(w)).length;

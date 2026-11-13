@@ -144,6 +144,7 @@ export const openingAndStability: Article = {
       tone: "warn",
       text: "ניסור מדויק אינו תחליף לתוכנית. הוא מבטיח שמה שהוצאתם הוא בדיוק מה שהותר, ושמה שנשאר לא נפגע. את השאלה מה מותר להוציא, ומה מחזיק את הפתח אחר כך, עונה רק מהנדס — ובממ״ד גם הדרישות למיגון.",
     },
+    { kind: "figure", slot: "mid" },
     { kind: "heading", level: 2, text: "ומה עם קידוח? גם חור עגול משפיע?" },
     {
       kind: "paragraphLinks",

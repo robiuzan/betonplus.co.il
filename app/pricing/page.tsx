@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import Faq from "@/components/Faq";
 import CtaBanner from "@/components/CtaBanner";
+import Figure from "@/components/Figure";
 import { Section, SectionHeading, Button } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
@@ -17,6 +18,7 @@ import {
   telHref,
   whatsappHref,
 } from "@/lib/site";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -31,6 +33,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function PricingPage() {
+  // Illustrations (CLAUDE.md §15); each renders only once approved, the first present is eager.
+  const survey = imageFor("/pricing/", "survey");
+  const layers = imageFor("/pricing/", "layers");
+  const eager = leadSlotOf("/pricing/", ["survey", "layers"]);
+
   return (
     <>
       {/*
@@ -50,6 +57,7 @@ export default function PricingPage() {
           {/* Answer block — question-form h2, complete answer in the first sentence (AEO). */}
           <h2 className="text-2xl">{pricingAnswer.q}</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/90">{pricingAnswer.a}</p>
+          {survey && <Figure image={survey} priority={eager === "survey"} className="mt-6" />}
         </div>
 
         {/* overflow-x-auto: the table scrolls inside its own container on narrow screens,
@@ -102,6 +110,9 @@ export default function PricingPage() {
             title="ששת הגורמים שקובעים את העלות"
             lead="לפי סדר ההשפעה, מהמשמעותי ביותר."
           />
+          {layers && (
+            <Figure image={layers} priority={eager === "layers"} className="mt-6 max-w-2xl" />
+          )}
           <div className="mt-8 grid gap-6 sm:grid-cols-2">
             {pricingFactors.map((f) => (
               <div key={f.title} className="flex gap-4">

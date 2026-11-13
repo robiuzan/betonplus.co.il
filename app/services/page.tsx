@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
+import FieldStrip from "@/components/FieldStrip";
 import ProcessSteps from "@/components/ProcessSteps";
 import CtaBanner from "@/components/CtaBanner";
 import { Section, SectionHeading } from "@/components/ui";
@@ -48,6 +49,8 @@ export default function ServicesIndexPage() {
             בשחיקה מבוקרת, בלי הלימות ובלי רעידות. מה שמשתנה הוא הכלי, וההתאמה שלו לצורת הפתח ולעובי
             האלמנט.
           </p>
+          {/* Two field snapshots (CLAUDE.md §15) — renders nothing below two approved images. */}
+          <FieldStrip route="/services/" cols={2} className="mt-6" />
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl">

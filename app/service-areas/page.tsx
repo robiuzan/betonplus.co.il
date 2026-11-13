@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import CtaBanner from "@/components/CtaBanner";
+import FieldStrip from "@/components/FieldStrip";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
@@ -65,6 +66,8 @@ export default function ServiceAreasPage() {
             </p>
           </div>
         </div>
+        {/* Three building-stock archetypes, never a city (CLAUDE.md §15) — nothing below two. */}
+        <FieldStrip route="/service-areas/" className="mt-10" />
       </Section>
 
       <Section tint="mist">

@@ -1,11 +1,22 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { site } from "@/lib/site";
 
-// Build-time-generated 1200×630 social share image (PNG). Uses Latin/brand visuals only
-// (no Hebrew → no external font fetch), so it works with `output: export` offline.
+// Build-time-generated 1200×630 social share image (PNG). The owner's logo carries its Hebrew
+// as pixels, so the card needs no font fetch and works with `output: export` offline; the two
+// lines under it stay Latin for the same reason.
 export const dynamic = "force-static";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt = "בטון פלוס — ניסור בטון וקידוח יהלום";
+
+// The same file the JSON-LD `image` points at (lib/seo.ts), read at build time, so the card and
+// the schema can never show two different logos. Satori takes a data URL and explicit dimensions.
+const LOGO_PNG = readFileSync(join(process.cwd(), "public", "brand", "betonplus-logo.png"));
+const LOGO_SRC = `data:image/png;base64,${LOGO_PNG.toString("base64")}`;
+const LOGO_W = 760;
+const LOGO_H = Math.round((LOGO_W * 557) / 1200); // the file is 1200×557
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -22,45 +33,13 @@ export default function OpengraphImage() {
         fontFamily: "sans-serif",
       }}
     >
-      {/* brand mark: blade disc + amber plus */}
-      <div
-        style={{
-          position: "relative",
-          width: 160,
-          height: 160,
-          borderRadius: 9999,
-          border: "8px dashed #2563EB",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          marginBottom: 40,
-        }}
-      >
-        <div
-          style={{
-            position: "absolute",
-            width: 26,
-            height: 110,
-            borderRadius: 8,
-            background: "#F59E0B",
-          }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            width: 110,
-            height: 26,
-            borderRadius: 8,
-            background: "#F59E0B",
-          }}
-        />
-      </div>
-      <div style={{ fontSize: 92, fontWeight: 800, letterSpacing: -2 }}>BETON PLUS</div>
-      <div style={{ fontSize: 36, color: "#F59E0B", marginTop: 8 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- satori renders a plain <img> only */}
+      <img src={LOGO_SRC} width={LOGO_W} height={LOGO_H} alt="" />
+      <div style={{ fontSize: 36, color: "rgba(255,255,255,0.92)", marginTop: 36 }}>
         Precision Concrete Cutting &amp; Diamond Drilling
       </div>
-      <div style={{ fontSize: 30, color: "rgba(255,255,255,0.75)", marginTop: 28 }}>
-        Gush Dan &amp; Center · 055-6601006
+      <div style={{ fontSize: 30, color: "rgba(255,255,255,0.7)", marginTop: 18 }}>
+        {`Gush Dan & Center · ${site.phoneDisplay}`}
       </div>
     </div>,
     size,

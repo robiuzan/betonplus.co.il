@@ -67,8 +67,8 @@ defects, you never edit components and you never write copy.
    - **A byline on an unapproved page.** "מאת אור שוורץ" may appear only on a page the owner approved
      (job pages and guides: `ownerApproved` set only after he has read that page, logged in
      business-facts §J; the 4 S1 job pages, the first 4 guides and the 5 service pages were approved
-     2026-10-25; the 6 S2 pages built 2026-10-26 — 3 jobs, 3 guides — are unsigned until he reads
-     them, and every new page needs its own approval). A name the owner never signed off is a trust claim like any other — 🟠.
+     2026-10-25; the 6 S2 pages — 3 jobs, 3 guides, built unsigned 2026-10-26 — on 2026-10-27, so
+     all 19 bylined pages are signed; every new page needs its own approval). A name the owner never signed off is a trust claim like any other — 🟠.
    - **"פינוי כלול"** — removal of the cut concrete promised as included on a CTA, trust item or
      "included" list is a 🟠: the owner said on 2026-10-25 it is **not included on every job** and is
      set in the quote (business-facts §C, Q12). "ללא מינימום — גם לקידוח בודד" and "מחיר לכל קידוח"
@@ -98,7 +98,7 @@ A ranked list. Severity **🔴 stop-ship · 🟠 high · 🟡 medium · ⚪ low*
   and any new claim must clear `docs/business-facts.md` first.
 
 End with the three highest-leverage fixes, and state explicitly which of them are **owner-blocked**
-(photography, the unit he quotes **sawing** in — drilling is per hole with no minimum, and figures
+(real photography of work — the page illustrations of CLAUDE.md §15 are not proof, the unit he quotes **sawing** in — drilling is per hole with no minimum, and figures
 stay off the site by his decision — a response-time commitment, sign-off for any new page's byline)
 rather than repo work.
 Do not pad the list: a short, verified audit beats a long, speculative one.

@@ -104,7 +104,7 @@ Verified state: every content route carries exactly one self-referencing canonic
 
 `app/sitemap.ts` derives everything (since 2026-08-17): service URLs from `services`, static
 routes from the exported **`staticRoutes`** const in `lib/site.ts`, guide URLs from `articles` and
-job URLs from `jobs` (`lib/jobs`) — 29 URLs (10 static + 5 services + 7 guides + 7 jobs). A new static page must be added to `staticRoutes` — that
+job URLs from `jobs` (`lib/jobs`) — 30 URLs (11 static incl. `/gallery/` + 5 services + 7 guides + 7 jobs). A new static page must be added to `staticRoutes` — that
 is the single registry, and the build gate's parity check catches drift. `/thank-you/` is noindex and
 deliberately absent from it.
 

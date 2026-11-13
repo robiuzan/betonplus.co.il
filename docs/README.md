@@ -48,26 +48,27 @@ them, not the other way round. When a doc and the code disagree, fix the code. W
 
 ## Which agent or skill enforces which doc
 
-| Domain                  | Read-only auditor        | Skill (mechanics)                                           |
-| ----------------------- | ------------------------ | ----------------------------------------------------------- |
-| Technical / on-page SEO | `seo-auditor`            | `/seo-metadata`, `/betonplus-architecture`                  |
-| Structured data         | `schema-auditor`         | `/schema-structured-data`                                   |
-| Local SEO               | `local-seo-strategist`   | `/local-seo-il`, `/new-city`                                |
-| AEO / GEO               | `aeo-geo-strategist`     | `/aeo-answer-content`, `/new-article`                       |
-| E-E-A-T & trust         | `eeat-trust-auditor`     | —                                                           |
-| Conversion              | `cro-conversion-auditor` | `/conversion-cro`, `/internal-linking`                      |
-| Performance & a11y      | `perf-a11y-auditor`      | `/performance-web-vitals`, `/responsive-accessibility`      |
-| Security                | `security-auditor`       | `/web-security-headers`                                     |
-| Code correctness        | `ts-react-reviewer`      | `/react-components`, `/nextjs-app-router`, `/web-design-ui` |
-| Hebrew / RTL copy       | —                        | `/rtl-hebrew`, `hebrew-copywriter` (writes)                 |
-| Imagery                 | —                        | `/page-imagery`, `image-art-director` (writes briefs)       |
-| Multilingual            | —                        | `/i18n-multilingual`                                        |
-| Tracking                | —                        | `/tracking-analytics`                                       |
-| Release                 | —                        | `/qa-build-gate`, `/deploy-betonplus`                       |
+| Domain                  | Read-only auditor        | Skill (mechanics)                                                                |
+| ----------------------- | ------------------------ | -------------------------------------------------------------------------------- |
+| Technical / on-page SEO | `seo-auditor`            | `/seo-metadata`, `/betonplus-architecture`                                       |
+| Structured data         | `schema-auditor`         | `/schema-structured-data`                                                        |
+| Local SEO               | `local-seo-strategist`   | `/local-seo-il`, `/new-city`                                                     |
+| AEO / GEO               | `aeo-geo-strategist`     | `/aeo-answer-content`, `/new-article`                                            |
+| E-E-A-T & trust         | `eeat-trust-auditor`     | —                                                                                |
+| Conversion              | `cro-conversion-auditor` | `/conversion-cro`, `/internal-linking`                                           |
+| Performance & a11y      | `perf-a11y-auditor`      | `/performance-web-vitals`, `/responsive-accessibility`                           |
+| Security                | `security-auditor`       | `/web-security-headers`                                                          |
+| Code correctness        | `ts-react-reviewer`      | `/react-components`, `/nextjs-app-router`, `/web-design-ui`                      |
+| Hebrew / RTL copy       | —                        | `/rtl-hebrew`, `hebrew-copywriter` (writes)                                      |
+| Imagery                 | `image-qa-reviewer`      | `/page-imagery`, `/page-images-pipeline`, `image-art-director` (writes the plan) |
+| Multilingual            | —                        | `/i18n-multilingual`                                                             |
+| Tracking                | —                        | `/tracking-analytics`                                                            |
+| Release                 | —                        | `/qa-build-gate`, `/deploy-betonplus`                                            |
 
-Building UI is `rtl-frontend-engineer`; writing Hebrew copy is `hebrew-copywriter`; briefing
-photography is `image-art-director`, which writes into [photo-briefs/](photo-briefs/) and never into
-the site. Every other agent
+Building UI is `rtl-frontend-engineer`; writing Hebrew copy is `hebrew-copywriter`; planning the page
+images is `image-art-director`, which writes `content/images/plan.json` (and, for real photographs,
+the shot lists in [photo-briefs/](photo-briefs/)) and never the manifest or the site. The images
+themselves come from the Media Studio `page-images` toolkit (CLAUDE.md §15). Every other agent
 listed above is **read-only by design** — an auditor that edits its own findings cannot be trusted to
 report them.
 

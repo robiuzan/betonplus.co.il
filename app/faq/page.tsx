@@ -4,6 +4,7 @@ import PageHero from "@/components/PageHero";
 import Faq from "@/components/Faq";
 import CtaBanner from "@/components/CtaBanner";
 import CompareTable from "@/components/CompareTable";
+import FieldStrip from "@/components/FieldStrip";
 import JsonLd from "@/components/JsonLd";
 import { Section, SectionHeading } from "@/components/ui";
 import { faqs, faqGroups, sawingVsBreaking, methodSelection } from "@/lib/site";
@@ -43,6 +44,8 @@ export default function FaqPage() {
             קצוות חלקים. שבירה בפטישון מפוררת את הבטון בהלימות שמתפשטות במבנה, יוצרת קצוות משוננים
             ואבק רב, ועלולה לסדוק את הקיר סביב. לכן פתח מוגדר בקיר קיים כמעט תמיד מנוסר.
           </p>
+          {/* Two field snapshots (CLAUDE.md §15) — reuse of two service renderings; nothing below two. */}
+          <FieldStrip route="/faq/" cols={2} className="mt-6" />
 
           <div className="mt-10">
             <SectionHeading

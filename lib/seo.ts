@@ -82,8 +82,8 @@ export function webSiteJsonLd(): JsonLd {
 /** Site-wide LocalBusiness schema (rendered in the root layout). */
 export function localBusinessJsonLd(): JsonLd {
   return kit.localBusinessJsonLd(manifest, {
-    image: "/brand/betonplus-logo.svg",
-    logo: "/brand/betonplus-mark.svg",
+    image: "/brand/betonplus-logo.png",
+    logo: "/brand/betonplus-mark.png",
   });
 }
 

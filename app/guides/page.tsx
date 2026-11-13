@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteImage } from "@ishub/site-kit/components";
 import PageHero from "@/components/PageHero";
 import CtaBanner from "@/components/CtaBanner";
 import JsonLd from "@/components/JsonLd";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
-import { services, formatDateIL } from "@/lib/site";
+import { services, formatDateIL, manifest } from "@/lib/site";
 import { articles, articlePath, HUB_PATH, HUB_TITLE } from "@/lib/articles";
+import { imageFor } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -22,6 +24,12 @@ export const metadata: Metadata = pageMetadata({
 const sorted = [...articles].sort((a, b) => (a.datePublished < b.datePublished ? 1 : -1));
 
 export default function GuidesHubPage() {
+  // Each card shows the 480-px thumbnail derived from the guide's own `lead` illustration
+  // (CLAUDE.md §15) — a plain image, not a <figure>: the guide page owns the captioned figure.
+  // The first card that has one is the page's single eager (LCP) image.
+  const cards = sorted.map((a) => ({ a, lead: imageFor(articlePath(a), "lead") }));
+  const firstThumb = cards.findIndex((c) => c.lead?.thumb);
+
   return (
     <>
       <JsonLd
@@ -73,10 +81,25 @@ export default function GuidesHubPage() {
       <Section tint="mist">
         <SectionHeading eyebrow="המדריכים" title="כל המדריכים" lead="לפי סדר הפרסום, החדש ראשון." />
         <div className="mt-8 grid gap-6 md:grid-cols-2">
-          {sorted.map((a) => (
+          {cards.map(({ a, lead }, i) => (
             <Link key={a.slug} href={articlePath(a)} className="card card-hover flex flex-col p-6">
-              <h3 className="text-lg">{a.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{a.description}</p>
+              <div className="flex flex-1 items-start gap-4">
+                {lead?.thumb && (
+                  <SiteImage
+                    images={manifest.images}
+                    src={lead.thumb.src}
+                    alt={lead.alt}
+                    width={lead.thumb.width}
+                    height={lead.thumb.height}
+                    priority={i === firstThumb}
+                    className="aspect-[4/3] w-28 shrink-0 rounded-lg border border-line bg-mist object-cover sm:w-36"
+                  />
+                )}
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg">{a.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{a.description}</p>
+                </div>
+              </div>
               <p className="mt-3 text-xs text-muted">
                 עודכן:{" "}
                 <time className="ltr" dateTime={a.dateModified}>

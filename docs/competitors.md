@@ -58,9 +58,9 @@ Structural facts, observed across the sweeps:
 | No photos or video of real work        | the trade sells on proof, and every deep-read contractor shows it     |
 | Google Business Profile status unknown | absent from the local pack; no review path                            |
 | Zero reviews                           | real, attributed reviews only — never a widget we cannot source       |
-| 7 job pages (built, not deployed)      | competitors run 12–36 each                                            |
+| 7 job pages (live 2026-10-27)          | competitors run 12–36 each                                            |
 | No prices                              | price queries are an expected loss (keyword-map §8.4)                 |
-| 7 guides (3 built, not deployed)       | competitors run 25–60 articles each (concrete-pro, aloni, sela-nisur) |
+| 7 guides (3 of them live 2026-10-27)   | competitors run 25–60 articles each (concrete-pro, aloni, sela-nisur) |
 | Brand collision                        | concrete-plus.co.il (§6)                                              |
 
 ---
@@ -313,9 +313,9 @@ copilot.microsoft.com).
 
 One row per engine per question per month. "Cited" lists domains in the order the answer cites them.
 
-| Date | Engine | Q#  | Cited (domains) | betonplus cited? (URL) | Note                                                |
-| ---- | ------ | --- | --------------- | ---------------------- | --------------------------------------------------- |
-| —    | —      | —   | —               | —                      | first run due in the first week after the S1 deploy |
+| Date | Engine | Q#  | Cited (domains) | betonplus cited? (URL) | Note                                                             |
+| ---- | ------ | --- | --------------- | ---------------------- | ---------------------------------------------------------------- |
+| —    | —      | —   | —               | —                      | first run due in the first week after the S1 deploy (2026-10-27) |
 
 ---
 

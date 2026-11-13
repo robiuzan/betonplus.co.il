@@ -109,6 +109,7 @@ export const engineerApproval: Article = {
         ", שבו הגוש שמוציאים נמצא מעל ראשו של מישהו, ואת הפתח מחזקים לפי פרט שהמהנדס נתן.",
       ],
     },
+    { kind: "figure", slot: "mid" },
     { kind: "heading", level: 2, text: "ומה עם השכנים וועד הבית?" },
     {
       kind: "paragraph",

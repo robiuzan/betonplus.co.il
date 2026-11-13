@@ -52,8 +52,8 @@ owner.
    the byline and `author` follow approval. **Job pages and guides carry their dates and no byline
    until the owner approves each one** (`ownerApproved`, set only after he has read that page and
    logged in business-facts §J). He approved the 4 S1 job pages, the first 4 guides and the 5
-   service pages on 2026-10-25, so those 13 are signed; the 6 S2 pages (3 jobs, 3 guides, built
-   2026-10-26) ship unsigned until he reads them. A **new** unsigned page is correct, not a gap; a
+   service pages on 2026-10-25 and the 6 S2 pages (3 jobs, 3 guides, built unsigned 2026-10-26) on
+   2026-10-27, so all 19 bylined pages are signed. A **new** unsigned page is correct, not a gap; a
    name on a page he never approved is the finding. Flag a date that moved
    without a content change, or an `author` without a matching byline.
 6. **`llms.txt`.** Live at `/llms.txt` since 2026-08-31 (backlog §6.4): what the business does, the 5
@@ -77,11 +77,11 @@ owner.
    noise hours, ממ״ד rules): each rule with its conditions, who decides, the official link and the "נכון
    ל-" date (`components/SourcesList.tsx`). The ממ״ד guide and the existing-ממ״ד job page were
    unblocked on 2026-10-25 (the owner confirmed drilling into and cutting existing ממ״ד walls) and
-   built in S2 on 2026-10-26 (`/guides/mamad-drilling/`, `/services/core-drilling/mamad/` — unsigned,
-   not deployed): both state Home Front Command's rules with the oref.org.il link and HFC as the
+   built in S2 on 2026-10-26 (`/guides/mamad-drilling/`, `/services/core-drilling/mamad/` — signed
+   2026-10-27, not deployed): both state Home Front Command's rules with the oref.org.il link and HFC as the
    decider, name no passage system (he uses an HFC-approved one but did not name it), and never
    interpret the bio's "כולל ממ״דים". The noise-hours and exterior-wall-permit guides were built the
-   same day (unsigned, not deployed). Still missing: the disc-vs-wire threshold as a number from a
+   same day (signed 2026-10-27, not deployed). Still missing: the disc-vs-wire threshold as a number from a
    primary source.
 8. **Structured data as machine context.** `Service`, `FAQPage`, `WebPage`/`Person` and `Article` are
    what let an assistant resolve facts without parsing prose. `FAQPage` ships on exactly 20 routes

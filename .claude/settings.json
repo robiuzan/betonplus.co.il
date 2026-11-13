@@ -7,6 +7,9 @@
       "Bash(npm run dev)",
       "Bash(npm run format)",
       "Bash(npm run format:check)",
+      "Bash(npm run images:check)",
+      "Bash(npm run images:status)",
+      "Bash(npm run dev:images)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
@@ -37,7 +40,8 @@
       "Skill(web-design-ui)",
       "Skill(legacy-wordpress-layer)",
       "Skill(i18n-multilingual)",
-      "Skill(page-imagery)"
+      "Skill(page-imagery)",
+      "Skill(page-images-pipeline)"
     ]
   },
   "hooks": {

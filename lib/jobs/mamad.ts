@@ -141,6 +141,7 @@ export const mamad: Job = {
         ".",
       ],
     },
+    { kind: "figure", slot: "detail" },
     { kind: "heading", level: 2, text: "מעבר צנרת בממ״ד — מה נקבע לפי המוצר שנבחר?" },
     {
       kind: "paragraphLinks",

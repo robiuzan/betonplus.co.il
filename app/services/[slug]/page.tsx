@@ -5,6 +5,7 @@ import PageHero from "@/components/PageHero";
 import CtaBanner from "@/components/CtaBanner";
 import Faq from "@/components/Faq";
 import Byline from "@/components/Byline";
+import Figure from "@/components/Figure";
 import ServiceCtaCard from "@/components/ServiceCtaCard";
 import { Section } from "@/components/ui";
 import Icon from "@/components/Icon";
@@ -12,6 +13,7 @@ import JsonLd from "@/components/JsonLd";
 import { services, getService, getServiceDepth, relatedServices, updatedFor } from "@/lib/site";
 import { articlesForService, articlePath } from "@/lib/articles";
 import { jobsForService, jobPath } from "@/lib/jobs";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import {
   pageMetadata,
   serviceJsonLd,
@@ -52,6 +54,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const updated = updatedFor(`/services/${svc.slug}/`);
   const guides = articlesForService(svc.slug);
   const jobs = jobsForService(svc.slug);
+
+  // Illustrations (CLAUDE.md §15) — each renders only once its image is approved. The first one
+  // that exists, in page order, is the single eager (LCP) image.
+  const route = `/services/${svc.slug}/`;
+  const mainImg = imageFor(route, "main");
+  const detailImg = imageFor(route, "detail");
+  const workImg = imageFor(route, "work");
+  const eager = leadSlotOf(route, ["main", "detail", "work"]);
 
   // Relevance-based related services (adjacency map), falling back to array order.
   const relatedSlugs = relatedServices[svc.slug] ?? [];
@@ -101,6 +111,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 {/* Answer block — question-form h2, self-contained answer first (AEO). */}
                 <h2 className="text-2xl">{depth.answer.q}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink/90">{depth.answer.a}</p>
+                {mainImg && <Figure image={mainImg} priority={eager === "main"} className="mt-6" />}
 
                 <div className="mt-6 space-y-4 leading-relaxed text-muted">
                   {depth.intro.map((para) => (
@@ -160,6 +171,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <>
                 <h2 className="mt-10 text-2xl">ציוד ושיטת העבודה</h2>
                 <p className="mt-4 leading-relaxed text-muted">{depth.method}</p>
+                {detailImg && (
+                  <Figure image={detailImg} priority={eager === "detail"} className="mt-6" />
+                )}
 
                 <h2 className="mt-10 text-2xl">רעש, אבק, מים — מה קורה באתר</h2>
                 <p className="mt-4 leading-relaxed text-muted">{depth.siteImpact}</p>
@@ -182,6 +196,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ol>
+            {workImg && <Figure image={workImg} priority={eager === "work"} className="mt-8" />}
 
             <div className="mt-8 rounded-xl border border-line bg-mist p-5">
               <p className="text-sm text-muted">

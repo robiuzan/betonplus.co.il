@@ -38,13 +38,24 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
 2. **Social proof beyond the fakes.** There is no rating, no case study, no client logo, no GBP link.
    `schema.sameAs` is `[]`, so **nothing off-site corroborates any claim on this site**. Owner-blocked
    (a Google Business Profile) — not a repo task.
-3. **Work photography.** `public/` contains brand assets only. A concrete-cutting site with **zero
-   photographs of concrete being cut** — no openings, no core holes, no equipment. For this trade that
-   is the primary proof, and its absence is a bigger conversion problem than any copy issue.
-   **Never propose stock or generated imagery as a substitute** — that is the same class of error as
-   the fake reviews.
+3. **Work photography — still zero real photographs; the page images are illustrations.** `public/`
+   holds the brand assets and, from the first page-images batch on (owner decision 2026-10-29,
+   CLAUDE.md §15), **AI-made illustrations** of cutting and drilling under one site-wide note. They
+   carry **zero Experience weight**: grade first-hand Experience exactly as before, and never count an
+   illustration as proof of a job, a place or a result. The real photographs of openings and core
+   holes remain the primary proof for this trade (owner shot lists in `docs/photo-briefs/`; they
+   would enter the manifest as `owner-supplied` and replace renderings one for one). **What you
+   audit is the words and the disclosure, not the pixels:** (a) the note is present and word for
+   word `content/images/notice.json` — footer on every page, `/about/`, `/gallery/`; (b) no alt,
+   caption or surrounding copy turns an illustration into a record (a job, a city, a date, a
+   customer, a measurement with a unit, a rating, a price, a duration, "our work", "before/after");
+   (c) no rendering in `og:image`, JSON-LD, a GBP or a testimonial slot; (d) the only people shown are
+   the two consented ones, the technician's first name only on `/about/`; (e) the gallery page says
+   what it is. **Never re-file a per-image "AI" label as a finding** — the owner chose one
+   site-wide note. Never propose stock imagery as a substitute for the photographs.
 4. **The named human — exists; guard it.** אור שוורץ, בעלים, is named on `/about/` in his own words
-   (owner-supplied 2026-08-30, name and photo consent given), with a `Person` node `#owner`
+   (owner-supplied 2026-08-30, name and photo consent given; consent to a synthetic likeness in
+   illustrations relayed 2026-10-29, signed copy open — business-facts §K), with a `Person` node `#owner`
    (`worksFor` the business — deliberately **not** `founder`). Service pages and approved guides render a
    visible byline (`components/Byline.tsx`: מאת אור שוורץ, בעלים · עודכן: dd/mm/yyyy) and their page
    node carries `author: {@id #owner}`. **Job pages (`/services/<pillar>/<job>/`) and guides carry no
@@ -55,10 +66,11 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    approved it**, logged in the byline sign-off log in `docs/business-facts.md` §J. On 2026-10-25 he
    agreed to approve each page under his name (Q9) and the same day **reviewed every page that
    carried it** — the 4 S1 job pages (`ownerApproved: "2026-10-25"`), the first 4 guides and the 5
-   service pages, all logged in §J: 13 signed pages. The 6 S2 pages built 2026-10-26 (3 jobs:
-   `core-drilling/mamad`, `dryer-vent`, `range-hood`; 3 guides: `exterior-wall-permit`,
-   `mamad-drilling`, `noise-hours`) ship **unsigned** — no byline, no `author`, no `Person` — until he
-   reads them. **Every new page still needs its own dated row in §J**, and a new page's
+   service pages, all logged in §J. The 6 S2 pages (3 jobs: `core-drilling/mamad`, `dryer-vent`,
+   `range-hood`; 3 guides: `exterior-wall-permit`, `mamad-drilling`, `noise-hours`) were built
+   unsigned 2026-10-26 and approved 2026-10-27 (`ownerApproved: "2026-10-27"`), when he also re-read
+   the lines changed 2026-10-26 on already-signed pages — so all 19 bylined pages are signed and no
+   unsigned page remains. **Every new page still needs its own dated row in §J**, and a new page's
    `ownerApproved` is set only after he has read it. A byline — or an `ownerApproved` date — on
    a page with no logged approval is a **High** finding. What you guard: (a) the four
    biographical paragraphs in `owner`
@@ -69,8 +81,8 @@ Line numbers below were correct on 2026-09-06 — refresh each with `grep -n` be
    record: it may appear only in the exact sentence he supplies, logged in business-facts §A (asked
    again 2026-10-25, he said "yes" but sent no text — still open). A paraphrase of it, or a number
    of years derived from it, is a finding. (c) Every byline must match
-   the schema `author` on the same page. (d) The only photograph of him would be a real one he
-   supplied.
+   the schema `author` on the same page. (d) His avatar on `/about/` stays an initial: a rendering is
+   never presented as his portrait, and only a real photograph he supplied could be.
 5. **The three removed claims — not true, must stay gone.** On 2026-10-25 the owner said
    "ביטוח צד ג׳", "+1,000 פרויקטים" and "משנת 2005" / "מעל 20 שנה" are **not true**. All three came
    off every surface: the hero chips and stat tile (`components/Hero.tsx`), `trustStats` and

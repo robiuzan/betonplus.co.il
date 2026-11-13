@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
 import ContactSection from "@/components/ContactSection";
+import Figure from "@/components/Figure";
 import JsonLd from "@/components/JsonLd";
 import { Section } from "@/components/ui";
+import { imageFor } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd, contactPageJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -16,6 +18,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ContactPage() {
+  // Illustrations (CLAUDE.md §15), below the form on purpose — this is a conversion endpoint.
+  // Both are 3:2 and render nothing until approved; the first one present is the eager image.
+  const main = imageFor("/contact/", "main");
+  const team = imageFor("/contact/", "team");
+
   return (
     <>
       <JsonLd
@@ -58,6 +65,12 @@ export default function ContactPage() {
             </Link>{" "}
             לפני שמתקשרים.
           </p>
+          {(main || team) && (
+            <div className="mt-8 grid gap-4 text-start sm:grid-cols-2">
+              {main && <Figure image={main} priority caption={false} />}
+              {team && <Figure image={team} priority={!main} caption={false} />}
+            </div>
+          )}
         </div>
       </Section>
     </>

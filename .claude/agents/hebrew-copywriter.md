@@ -73,8 +73,8 @@ and fill it with Edit.
 **Bylines.** The only author is the owner, אור שוורץ — never invent one. And **a page carries "מאת אור
 שוורץ" only after he has read and approved it.** He agreed on 2026-10-25 to approve each page under
 his name, and that day he approved the 4 S1 job pages (`ownerApproved: "2026-10-25"`), the first 4
-guides and the 5 service pages. The 6 S2 pages (2026-10-26) ship unsigned until he reads them.
-**Every new page still needs its own approval.** On a job page or a guide that is the
+guides and the 5 service pages; on 2026-10-27 he approved the 6 S2 pages (built unsigned
+2026-10-26), so every bylined page is signed. **Every new page still needs its own approval.** On a job page or a guide that is the
 `ownerApproved: "yyyy-mm-dd"` field: leave it unset unless that page's approval, given after he read
 it, is logged in the byline sign-off log in `docs/business-facts.md` §J. Without it the page ships
 with its dates and no name, and its schema carries no `author` — that is correct, not a gap to fill.
@@ -211,7 +211,9 @@ shipped, keep at most one neutral sentence pointing to HFC.
   business-facts.
 - Never paraphrase a Home Front Command rule into a promise. Quote its own sentence, link it, and
   make HFC the decider. About our own ממ״ד work say only what business-facts confirms (drilling into
-  and cutting existing walls, under HFC's rules) — never which passage system we use.
+  and cutting existing walls, under HFC's rules; a structural engineer's written instruction always
+  before a passage hole — Q13; we drill the hole only, the passage, its installation and sealing are
+  not included — Q14, both owner 2026-10-27) — never which passage system we use.
 
 ## Frozen sentences — never edit, split or move
 

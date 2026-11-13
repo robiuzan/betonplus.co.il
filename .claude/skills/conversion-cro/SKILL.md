@@ -67,7 +67,10 @@ and per-audience proof placement.
 
 The form and CTAs can only convert the trust the page has earned. Still absent: photos of real work,
 real reviews, verifiable credentials. All owner-supplied. (The named owner is on `/about/` since
-2026-08-30; the insurance, "+1,000" and 2005 claims were not true and came off 2026-10-25.)
+2026-08-30; the insurance, "+1,000" and 2005 claims were not true and came off 2026-10-25.) The AI
+illustrations of CLAUDE.md §15 make pages visual and show how the work is done, but they are not
+proof and must not be sold as proof — a CTA never says "our work", "see our projects" or points at
+`/gallery/` as evidence. On `/contact/` they sit below the form, never above it.
 
 ## The trust gate
 
@@ -89,8 +92,8 @@ copy, badges or counters, check `docs/business-facts.md`:
 - **No price figure** in or near a CTA — the site publishes none (owner decision 2026-10-22).
 - **No byline the owner hasn't approved** — job pages and guides show "מאת אור שוורץ" only once
   `ownerApproved` is set, after he has read that page, and logged (business-facts §J). The 4 S1 job
-  pages, the first 4 guides and the 5 service pages were approved 2026-10-25; the 6 S2 pages (3 jobs,
-  3 guides, 2026-10-26) are unsigned until he reads them; every new page needs its own approval date.
+  pages, the first 4 guides and the 5 service pages were approved 2026-10-25, the 6 S2 pages (3 jobs,
+  3 guides, built unsigned 2026-10-26) on 2026-10-27; every new page needs its own approval date.
 - **No legal shortcut as a hook** — "לא צריך היתר" next to a button without its conditions, who
   decides and the official source (`docs/content-standards.md` §6).
 - The highest-value CRO change available is not a button colour — it is replacing absent proof with

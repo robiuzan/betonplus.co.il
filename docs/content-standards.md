@@ -10,15 +10,15 @@ agent writes to and the bar the `seo-auditor` and `eeat-trust-auditor` measure a
 Unique **body** words, excluding the ~110 words of site chrome (header nav, footer, sticky CTA,
 CTA banner).
 
-| Page type                               | Floor | Current state                                                                                                           |
-| --------------------------------------- | ----- | ----------------------------------------------------------------------------------------------------------------------- |
-| Service page (pillar)                   | 450   | ✅ 456–574 unique-to-page words since 2026-08-17 (`serviceDepth` in `lib/site.ts`)                                      |
-| Job page (`/services/<pillar>/<job>/`)  | 600   | 🟡 7 built (4 on 2026-10-24, 3 on 2026-10-26) on branch `seo-job-pages-wave-1`, not deployed (`lib/jobs/`)              |
-| Location page                           | 350   | — the silo does not exist yet (Sprint 9 wave 3, gated — roadmap)                                                        |
-| Index (`/services/`, `/service-areas/`) | 250   | ✅ 377 / 434 unique words (waves 3–4)                                                                                   |
-| `/pricing/` `/about/` `/faq/`           | 300   | ✅ 602 / 525 / 850 unique words (waves 3–4); `/pricing/` rewritten 2026-10-24                                           |
-| Article (`/guides/`)                    | 900   | ✅ hub + 4 articles shipped 2026-09-06, each over the floor (`lib/articles/`); 🟡 3 more built 2026-10-26, not deployed |
-| Legal pages                             | none  | ✅ `/privacy/`, `/accessibility/` are fine as they are                                                                  |
+| Page type                               | Floor | Current state                                                                                                                      |
+| --------------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Service page (pillar)                   | 450   | ✅ 456–574 unique-to-page words since 2026-08-17 (`serviceDepth` in `lib/site.ts`)                                                 |
+| Job page (`/services/<pillar>/<job>/`)  | 600   | ✅ 7 live since 2026-10-27 (`lib/jobs/`) — 4 built 2026-10-24 (`check:depth` 1,051–1,086), 3 on 2026-10-26 (1,770–1,904)           |
+| Location page                           | 350   | — the silo does not exist yet (Sprint 9 wave 3, gated — roadmap)                                                                   |
+| Index (`/services/`, `/service-areas/`) | 250   | ✅ 377 / 434 unique words (waves 3–4)                                                                                              |
+| `/pricing/` `/about/` `/faq/`           | 300   | ✅ 602 / 525 / 850 unique words (waves 3–4); `/pricing/` rewritten 2026-10-24                                                      |
+| Article (`/guides/`)                    | 900   | ✅ hub + 4 articles shipped 2026-09-06, each over the floor (`lib/articles/`); 3 more (S2, built 2026-10-26) live since 2026-10-27 |
+| Legal pages                             | none  | ✅ `/privacy/`, `/accessibility/` are fine as they are                                                                             |
 
 `/pricing/` lost its price table on 2026-10-24 (§6) and became "ממה מורכב המחיר" — re-measure it
 against its 300 floor before the next deploy.
@@ -294,8 +294,9 @@ after he has read and approved that page**, logged in business-facts §J. Until 
 `lib/jobs/<name>.ts` or `lib/articles/<name>.ts`, set only after he has read that page. On 2026-10-25
 he agreed to approve each page under his name (Q9), and the same day he **reviewed the pages that
 existed then**: the four S1 job pages and the four guides (`ownerApproved: "2026-10-25"`) and the five
-service pages — logged in §J. The six S2 pages (three jobs, three guides, built 2026-10-26) ship
-unsigned until he reads them. **Every new page still needs its own dated approval** before it is
+service pages — logged in §J. The six S2 pages (three jobs, three guides), built unsigned
+2026-10-26, he approved on 2026-10-27 (`ownerApproved: "2026-10-27"`), so every bylined page is
+signed. **Every new page still needs its own dated approval** before it is
 signed.
 
 ### Gated claims and hard nos
@@ -315,11 +316,24 @@ signed.
 
 - Write a testimonial. The three invented ones this site once shipped were removed 2026-08-17, and
   the build gate greps for their names — any reappearance is a stop-ship.
-- Present a stock or generated image as this business's own work.
+- Present a stock image as this business's own work — or **any** image, rendered or photographed, as
+  evidence of a specific job, place, date, customer or measurement unless it is a real photograph of
+  that job. The page images are AI illustrations of how the work is done (owner decision 2026-10-29,
+  CLAUDE.md §15), shown under one site-wide Hebrew note; their alt text and captions describe only what
+  is visible and never state a job, a city, a date, a customer, a size with a unit, a rating, a price,
+  a warranty or a duration. A caption is not evidence, and the only people ever shown are the two who
+  consented (אור שוורץ, and אביעד by first name only on `/about/`).
 - Fill a 🔶 with an industry-typical number because it "sounds right".
 - Put the owner's name on a page he has not approved.
 - Reintroduce "ביטוח צד ג׳", "+1,000 פרויקטים" or "משנת 2005" / "מעל 20 שנה" — the owner said none
   is true (2026-10-25).
+
+### Page images and the content bar
+
+An illustration adds no words to a page: a caption never counts toward the depth floors (`check-depth`
+strips `<figure>`), and no page may lean on its picture to clear the doorway-page test — the swap test
+is run on the copy with the figures removed. A page without its images still meets every bar here;
+the images are an addition, never a substitute (CLAUDE.md §15).
 
 ---
 

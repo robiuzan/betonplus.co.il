@@ -8,17 +8,17 @@ Mechanics and the current measured state live in the `/performance-web-vitals` s
 
 ## 1. Budgets — a build that exceeds one of these does not ship
 
-| Metric                     | Budget                      | Notes                                                                                                                                                      |
-| -------------------------- | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LCP** (mobile, 4G)       | < 2.0 s (hard fail 2.5 s)   | Measured 2026-09-01: the LCP element is a **paragraph set in Assistant**, not the `<h1>` — still a **font** problem, not an image problem                  |
-| **INP**                    | < 150 ms (hard fail 200 ms) | Only two interactive surfaces exist                                                                                                                        |
-| **CLS**                    | < 0.05 (hard fail 0.1)      | Every dynamic box must reserve its space                                                                                                                   |
-| **TTFB**                   | < 200 ms                    | Static asset from Cloudflare's edge; anything higher is a cache-config problem                                                                             |
-| First-party JS, gzipped    | < 90 KB per route           | Today the client bundle is the two `"use client"` components                                                                                               |
-| Third-party JS             | GTM only                    | Every addition needs a named owner and a budget review                                                                                                     |
-| Web font files             | ≤ 2 (Hebrew subset)         | Google Fonts serves 6–8 files per route today (2 families × several weights); cutting weights or self-hosting two Hebrew-subset files is the open decision |
-| Image weight per page      | < 400 KB                    | Currently ~0; becomes the binding constraint the day photos land                                                                                           |
-| Total page weight (mobile) | < 700 KB                    |                                                                                                                                                            |
+| Metric                     | Budget                                                                                                            | Notes                                                                                                                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **LCP** (mobile, 4G)       | < 2.0 s (hard fail 2.5 s)                                                                                         | Measured 2026-09-01: the LCP element is a **paragraph set in Assistant**, not the `<h1>` — still a **font** problem, not an image problem                                                     |
+| **INP**                    | < 150 ms (hard fail 200 ms)                                                                                       | Only two interactive surfaces exist                                                                                                                                                           |
+| **CLS**                    | < 0.05 (hard fail 0.1)                                                                                            | Every dynamic box must reserve its space                                                                                                                                                      |
+| **TTFB**                   | < 200 ms                                                                                                          | Static asset from Cloudflare's edge; anything higher is a cache-config problem                                                                                                                |
+| First-party JS, gzipped    | < 90 KB per route                                                                                                 | Today the client bundle is the two `"use client"` components                                                                                                                                  |
+| Third-party JS             | GTM only                                                                                                          | Every addition needs a named owner and a budget review                                                                                                                                        |
+| Web font files             | ≤ 2 (Hebrew subset)                                                                                               | Google Fonts serves 6–8 files per route today (2 families × several weights); cutting weights or self-hosting two Hebrew-subset files is the open decision                                    |
+| Image weight per page      | ≤ 600 KB (`/gallery/` ≤ 2 MB)                                                                                     | Raised from < 400 KB on 2026-10-29: two or three phone-snapshot WebPs of grainy concrete cost 70–200 KB each at q80. Enforced by `scripts/images/check-images-out.mjs`; `out/images/` ≤ 12 MB |
+| Total page weight (mobile) | < 700 KB text + assets; the page images (≤ 600 KB) load lazily below the first screen and are budgeted separately |                                                                                                                                                                                               |
 
 Measure on a **throttled mobile profile**, not on the dev machine. Field data (CrUX / GA4) beats lab
 data whenever the two disagree. GA4 receives page views (property routed in the container since
@@ -87,14 +87,21 @@ Current client components:
 
 ---
 
-## 4. Images — the pipeline that must exist before the first photo
+## 4. Images — one prepared WebP per slot (the page-images kit, CLAUDE.md §15)
 
-**Today:** `images: { unoptimized: true }` and **zero `srcset` in the export**. Harmless while the site
-ships only two brand SVGs and a CSS gradient. It becomes the site's worst performance problem the day
-[eeat-and-trust.md](eeat-and-trust.md) §6 photography arrives.
+**Today:** `images: { unoptimized: true }` and **zero `srcset` in the export** — by design. The Media Studio
+`page-images` toolkit writes **one WebP per slot** at a fixed long edge and byte budget (large 1400 px ≤
+200 KB, half 1200 ≤ 170 KB, tile 960 ≤ 120 KB, thumb 480 ≤ 45 KB), the slot is chosen so nothing crops, and
+`components/Figure.tsx` renders it as a plain `<img>` with its true `width`/`height`. There is exactly one
+`fetchpriority="high"` per image-bearing page — the first content image in DOM order — and every other
+image is `loading="lazy"` + `decoding="async"`. The postbuild gate fails the build on a missing
+dimension, a second priority image, a page over its byte budget or an unreferenced file.
+
+The list below is the **original checklist for a photograph** (still the rule for a real photo the
+owner supplies, which must go through the toolkit's `finish` step so it meets the same budgets):
 
 `output: "export"` means **Next's image optimiser does not run**. Nothing generates responsive variants
-for you. Therefore, before any photo ships:
+for you. Therefore, for any photo that does not come from the toolkit:
 
 1. **Generate variants at build time or ahead of it** — 400 / 800 / 1200 / 1600 px wide, AVIF with a
    WebP fallback, plus a JPEG of last resort.
@@ -110,7 +117,12 @@ Alternative worth considering when the volume justifies it: serve photos through
 Image Resizing** at the edge and keep the repo free of binary variants. That is an infrastructure
 decision for the owner, not a repo change.
 
-**Brand SVGs:** keep them optimised and inline-able; never ship a raster logo.
+**Brand assets:** the logo is the owner's raster artwork (supplied 2026-10-29), not an SVG. The
+header and footer ship one 362×168 WebP (11 KB — three device pixels per CSS pixel of the rendered
+121×56 box, with `width`/`height` set so the box is reserved before it loads); the JSON-LD and the
+build-time share card read the 1200-wide PNG; the favicons are a 16/32/48 `.ico` plus 96 px and
+180 px PNGs. Keep it that way: no second header variant without a measured reason, and never the
+owner's original export (2.2 MB) in `public/`.
 
 ---
 
@@ -154,8 +166,8 @@ The layout is text and CSS today, so CLS is near-zero. It regresses through exac
   deploy script busts: npm caches `file:` tarballs, and Next caches under `.next/`. A "perf fix that
   didn't take effect" is usually one of those.
 - Keep `out/` clean: no `out.prev/` inside it, nothing in `public/` that a page does not use
-  (`public/` holds `_headers`, `_redirects`, `llms.txt` and `brand/` — the starter SVGs and the
-  snapshot layer were deleted 2026-08-31).
+  (`public/` holds `_headers`, `_redirects`, `llms.txt` and `brand/` — the owner's logo files since
+  2026-10-29; the snapshot layer was deleted 2026-08-31).
 
 ---
 
@@ -170,7 +182,7 @@ Then, on `out/`:
 - [ ] No route's first-party JS exceeds the §1 budget.
 - [ ] No new render-blocking resource in `<head>`.
 - [ ] Zero `<link rel="preload">` for gstatic fonts in `out/index.html` (see §2 — do not reinstate).
-- [ ] Every `<img>` has `width`/`height` and a `srcset` when it is a photograph.
+- [ ] Every `<img>` has `width`/`height`; content images come from `components/Figure.tsx` (no `srcset`, no `sizes` — there is no resizer); `npm run images:check` passes.
 - [ ] Lighthouse mobile ≥ 90 Performance on `/`, one service page, and `/contact/`.
 - [ ] No third-party script was added without a CSP entry
       ([ux-cro-security.md](ux-cro-security.md) §6).

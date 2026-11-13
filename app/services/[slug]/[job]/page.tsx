@@ -115,7 +115,13 @@ export default async function JobPage({
                 {pillar.title}
               </Link>
             </p>
-            <ArticleBody blocks={j.blocks} ctaPrefix="job" whatsappHref={wa} />
+            <ArticleBody
+              blocks={j.blocks}
+              ctaPrefix="job"
+              whatsappHref={wa}
+              route={path}
+              leadSlot="main"
+            />
             <JobQuoteChecklist
               jobTitle={j.title}
               checklist={j.quoteChecklist}

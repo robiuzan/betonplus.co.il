@@ -12,11 +12,21 @@
  */
 
 import siteManifest from "@/site.config.json";
+import imagesNotice from "@/content/images/notice.json";
 import {
   telHref as kitTelHref,
   whatsappHref as kitWhatsappHref,
   type SiteManifest,
 } from "@ishub/site-kit";
+
+/**
+ * The site-wide disclosure about the page images (owner decision 2026-10-29, CLAUDE.md §15):
+ * `footer` on every page once a rendering is approved, `about` under the team figure on /about/,
+ * `gallery` as the intro of /gallery/. The texts live in content/images/notice.json — the file
+ * scripts/images/check-images-out.mjs compares the built HTML against, verbatim — and the owner
+ * approved them in chat with the prompt digest, so a wording change needs a new approval.
+ */
+export const imagesNote = imagesNotice;
 
 /**
  * Normalized, cross-site identity/NAP manifest (see `site.config.json`). This is the single
@@ -911,6 +921,8 @@ export const staticRoutes: string[] = [
   "/accessibility/",
   // The knowledge hub index; article URLs come from `articles` in lib/articles (sitemap.ts).
   "/guides/",
+  // The renderings' gallery and the home of the image disclosure note (CLAUDE.md §15).
+  "/gallery/",
 ];
 
 /**
@@ -934,6 +946,7 @@ export const routeUpdated: Record<string, string> = {
   "/privacy/": "2026-06-15",
   "/accessibility/": "2026-06-15",
   "/guides/": "2026-10-26",
+  "/gallery/": "2026-10-29",
   // All five service pages were rewritten to depth in wave 2.
   "/services/wall-sawing/": "2026-10-26",
   "/services/core-drilling/": "2026-10-26",

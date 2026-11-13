@@ -103,7 +103,9 @@ export function generateStaticParams(): { slug: string; job: string }[] {
 - **`app/opengraph-image.tsx`** generates the 1200×630 share card at build time via `ImageResponse`.
   It is a real emitted route (`/opengraph-image`) — `lib/seo.ts` points every page's OG/Twitter at it.
 - **Images are unoptimized.** `next/image` emits a bare `<img>` with no `srcset`, so a `sizes` prop is
-  inert and misleading. See `/performance-web-vitals` before adding photography.
+  inert and misleading. Content images go through `components/Figure.tsx` (the kit's `SiteImage`) and
+  `lib/images.ts`, never a hand-written `<img>` — CLAUDE.md §15 and `/page-imagery`;
+  `/performance-web-vitals` has the budgets.
 - **Adding a static route** means creating `app/<name>/page.tsx` _and_ registering the path in
   `staticRoutes` in `lib/site.ts`. The build won't warn you. (`/thank-you/` is deliberately absent
   from that list — it is noindex.)
@@ -113,7 +115,9 @@ export function generateStaticParams(): { slug: string; job: string }[] {
 29 sitemap routes: `/`, `/services/` + 5 service pages + 7 job pages under them, `/pricing/`,
 `/service-areas/`, `/about/`, `/faq/`, `/contact/`, `/privacy/`, `/accessibility/`, `/guides/` + 7
 guides. Plus `/thank-you/` (noindex, not in the sitemap), `/404/` + `/_not-found/` (from
-`app/not-found.tsx`, Hebrew), `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, `/icon.svg`.
+`app/not-found.tsx`, Hebrew), `/sitemap.xml`, `/robots.txt`, `/opengraph-image`, and the icon files
+`/favicon.ico`, `/icon.png`, `/apple-icon.png` (the owner's mark, 2026-10-29 — the file conventions in
+`app/`, which emit the `<link rel="icon">` / `apple-touch-icon` tags with a content-hash query).
 `/reviews/` was removed 2026-08-17 and 301s via `public/_redirects`, as do six old WordPress URLs
 (2026-10-24).
 

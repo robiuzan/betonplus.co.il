@@ -76,7 +76,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               updated={a.dateModified}
               showAuthor={Boolean(a.ownerApproved)}
             />
-            <ArticleBody blocks={a.blocks} />
+            <ArticleBody blocks={a.blocks} route={path} leadSlot="lead" />
           </div>
 
           {/* Related services — the commercial action the guide leads to. */}

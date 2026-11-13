@@ -53,7 +53,10 @@ white on amber would be 2.15:1, which is why `--live-call-ink` is dark), WhatsAp
 - **Every interactive element is a real element** — `<button>` for actions, `<a href>` for navigation.
   No `<div onClick>`, ever.
 - **Every image has a purposeful Hebrew `alt`**; decorative images get `alt=""` (and decorative inline
-  SVG gets `aria-hidden="true"`, as `Icon` already does at the form).
+  SVG gets `aria-hidden="true"`, as `Icon` already does at the form). Content images are the AI
+  illustrations of CLAUDE.md §15: a 40–160-character alt that describes only what is visible, written
+  by the toolkit and re-checked by the postbuild gate; the site-wide note is real text (footer, `/about/`,
+  `/gallery/`) and the accessibility statement's image sentence follows the manifest.
 - **Icon-only controls need an accessible name** — `aria-label`, as the mobile toggle, the sticky bar
   and the WhatsApp bubble already do.
 - **44 × 44 px minimum** for anything tappable. WCAG 2.1 SC 2.5.5 is AAA at 44 px; we hold it as a

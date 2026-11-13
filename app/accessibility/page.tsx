@@ -3,12 +3,13 @@ import PageHero from "@/components/PageHero";
 import { Section } from "@/components/ui";
 import JsonLd from "@/components/JsonLd";
 import { site, formatDateIL } from "@/lib/site";
+import { hasApprovedRenderings } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 /** Date the claims on this page were last checked against the shipped site. */
-const ACCESSIBILITY_UPDATED = "2026-08-31";
+const ACCESSIBILITY_UPDATED = "2026-10-29";
 
 export const metadata: Metadata = pageMetadata({
   title: "הצהרת נגישות",
@@ -21,6 +22,10 @@ const prose =
   "max-w-3xl mx-auto [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:mb-2 [&_p]:text-muted [&_p]:leading-relaxed [&_p]:mb-3 [&_ul]:list-disc [&_ul]:ps-6 [&_ul]:text-muted [&_li]:mb-1";
 
 export default function AccessibilityPage() {
+  // The image sentence must be true of the shipped site: it follows the manifest, so the page
+  // says "no photos yet" until a rendering is approved and the illustrations line afterwards.
+  const hasImages = hasApprovedRenderings();
+
   return (
     <>
       <JsonLd data={breadcrumbJsonLd([{ name: "הצהרת נגישות", path: "/accessibility/" }])} />
@@ -50,6 +55,7 @@ export default function AccessibilityPage() {
             </li>
             <li>ניגודיות צבעים בהתאם לרמה AA בטקסט הגוף, בכותרות ובכפתורי הפעולה.</li>
             <li>טקסט חלופי לסמלים ולנכסי המותג, ותיאור מילולי לקישורים ולכפתורים.</li>
+            {hasImages && <li>התמונות באתר הן הדמיות להמחשה, ולכל אחת מהן טקסט חלופי בעברית.</li>}
           </ul>
 
           <h2>הסתייגויות — מה עדיין לא נגיש</h2>
@@ -63,7 +69,9 @@ export default function AccessibilityPage() {
               בגלישה בנייד, סרגל הפעולה הקבוע בתחתית המסך עלול להסתיר רכיב שקיבל מיקוד בעת ניווט
               במקלדת.
             </li>
-            <li>באתר אין כרגע צילומים של עבודות. כשיתווספו, כל תמונה תקבל טקסט חלופי בעברית.</li>
+            {!hasImages && (
+              <li>באתר אין כרגע צילומים של עבודות. כשיתווספו, כל תמונה תקבל טקסט חלופי בעברית.</li>
+            )}
           </ul>
           <p>אנחנו ממשיכים לשפר את הנגישות באופן שוטף, ונשמח לקבל פנייה על כל תקלה שנתקלתם בה.</p>
 

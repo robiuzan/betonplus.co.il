@@ -33,16 +33,17 @@ link to an unbuilt route — each throws); `postbuild` runs `check-titles.mjs`, 
 ## 2. Route count
 
 ```bash
-find out -name index.html | wc -l          # expect 32: 29 content routes + /thank-you/ + /404/ + /_not-found/
-find out -name '*.html' | wc -l            # expect 33: the 32 above + out/404.html
+find out -name index.html | wc -l          # expect 33: 30 content routes (incl. /gallery/) + /thank-you/ + /404/ + /_not-found/
+find out -name '*.html' | wc -l            # expect 34: the 33 above + out/404.html
 ls out/services/*/*/index.html | wc -l     # expect 7 job pages
-grep -c '<url>' out/sitemap.xml            # expect 29: 10 static (incl. /guides/) + 5 services + 7 guides + 7 jobs
+grep -c '<url>' out/sitemap.xml            # expect 30: 11 static (incl. /guides/ and /gallery/) + 5 services + 7 guides + 7 jobs
 test -f out/robots.txt && echo ok
 test -f out/_headers && test -f out/_redirects && echo ok   # edge files ship with the export
 ```
 
-Before the job pages (wave 0 alone) the numbers were 22 / 23 / 0 / 19, and with only the four S1 job
-pages (before S2's three guides and three jobs, 2026-10-26) 26 / 27 / 4 / 23. If the counts move, something
+Before the job pages (wave 0 alone) the numbers were 22 / 23 / 0 / 19, with only the four S1 job
+pages (before S2's three guides and three jobs, 2026-10-26) 26 / 27 / 4 / 23, and before `/gallery/`
+(2026-10-29) 32 / 33 / 7 / 29. If the counts move, something
 was added or dropped. Reconcile before shipping. The sitemap derives from `staticRoutes` in
 `lib/site.ts`, `services`, `articles` (`lib/articles`) and `jobs` (`lib/jobs`) — a new static page must
 be added to `staticRoutes` or it silently misses the sitemap; this parity check is what catches that.
@@ -59,7 +60,7 @@ The second command must return **nothing** — the historical `/about/` doubled-
 `<title>` or a description.
 
 Note the homepage title legitimately appears three times: `/`, `/404/` and `/_not-found/` inherit the
-layout default — so the 32 `index.html` files carry 30 unique titles (what `check-titles` reports).
+layout default — so the 33 `index.html` files carry 31 unique titles (what `check-titles` reports).
 
 **The search-language titles of 2026-10-24 must hold.** The retired titles are kept in
 `docs/keyword-map.md` for a deliberate rollback only; none may reappear by accident:
@@ -98,7 +99,7 @@ Expect no output.
 
 ```bash
 grep -rL 'application/ld+json' out --include=index.html   # expect empty
-grep -rl 'BreadcrumbList' out --include=index.html | wc -l  # expect 28 (all 29 content routes but /)
+grep -rl 'BreadcrumbList' out --include=index.html | wc -l  # expect 29 (all 30 content routes but /)
 grep -o '"@type":"ListItem"' out/services/wall-sawing/door-opening/index.html | wc -l  # expect 4 (בית › שירותים › pillar › job)
 grep -rl 'aggregateRating\|"@type": *"Review"' out --include=index.html  # expect NONE
 grep -rl 'FAQPage' out --include=index.html | wc -l       # expect 20 (/faq/ + 5 services + 7 guides + 7 jobs)
@@ -122,11 +123,12 @@ diff <(grep -rlF 'href="/about/">אור שוורץ</a>' out --include=index.html
 grep -n 'ownerApproved' lib/jobs/*.ts lib/articles/*.ts   # each hit needs a matching row in the sign-off log
 ```
 
-Today 13 pages carry the byline, all approved 2026-10-25 (business-facts §J): the 5 pillars, the
-first 4 guides and the 4 S1 job pages (guides and jobs via `ownerApproved: "2026-10-25"`). The 6 S2
-pages (3 jobs, 3 guides, 2026-10-26) are unsigned — no byline, no `author`, no `Person`. Each side of
-the diff should find 13 pages (9 on a wave-0 build without the job pages), the diff prints nothing,
-and `Person` (`#owner`) ships on 14 pages — those 13 plus `/about/`. A new page with a byline and no §J row is a stop-ship.
+Today 19 pages carry the byline — every bylined page is signed (business-facts §J): the 5 pillars,
+the first 4 guides and the 4 S1 job pages approved 2026-10-25 (guides and jobs via `ownerApproved:
+"2026-10-25"`), and the 6 S2 pages (3 jobs, 3 guides, built unsigned 2026-10-26) approved
+2026-10-27 (`ownerApproved: "2026-10-27"`). Each side of the diff should find 19 pages (13 on the
+unsigned-S2 build of 2026-10-26, 9 on a wave-0 build without the job pages), the diff prints
+nothing, and `Person` (`#owner`) ships on 20 pages — those 19 plus `/about/`. A new page with a byline and no §J row is a stop-ship.
 
 ## 7. The fabricated-review check — betonplus-specific
 
@@ -227,8 +229,35 @@ way, run it by hand: `node scripts/check-links.mjs` (expect `every target exists
 
 ```bash
 find out -name '*.js' -size +1M -exec ls -lh {} \;    # expect nothing
-du -sh out                                            # ~3.9 MB baseline
+du -sh out                                            # ~3.9 MB baseline before page images; +≈7–9 MB with them
+du -sh out/images                                     # ≤ 12 MB (gates.maxTotalBytes)
 ```
+
+## 10b. Page images (CLAUDE.md §15)
+
+`check-images-out.mjs` is the last `postbuild` step and does the real work; this section is what to
+read in its output and what to spot-check by hand after the images are installed.
+
+```bash
+npm run images:check                                  # the gate on the current out/ — must end "all checks passed"
+npm run images:status                                 # plan vs manifest: 0 missing once installed
+test -f out/.images-draft && echo "DRAFT BUILD — never ship"     # expect nothing; also check out/.live-draft
+ls out/images/_candidates 2>/dev/null                 # expect nothing — candidates never ship
+grep -c 'fetchpriority="high"' out/services/wall-sawing/index.html   # expect exactly 1 on any image-bearing page
+grep -o '<img[^>]*/images/[^>]*>' out/services/core-drilling/mamad/index.html | wc -l    # expect 2 (main + detail)
+grep -rl 'data-images-notice="footer"' out --include=index.html | wc -l  # expect every page (33) once an image is approved
+grep -c 'data-images-notice="about"' out/about/index.html             # expect 1 while the team figure renders
+grep -c 'data-images-notice="gallery"' out/gallery/index.html         # expect 1, always
+grep -rl '/images/' out --include=index.html | xargs grep -l 'application/ld+json' \
+  | xargs grep -cE '"image"|ImageObject'              # expect no image in any JSON-LD block
+grep -o 'og:image[^>]*' out/index.html                # still the build-time share card, never /images/
+git status --short | grep -E 'assets/|_candidates/'   # expect nothing
+```
+
+After install: every content route carries ≥ 2 `<img src="/images/…">` with numeric `width`/`height`
+and a Hebrew `alt`; the gate's per-route table shows a priority image on each (`ok`); `/gallery/`
+shows 18 and stays under its 2 MB budget; the footer note links to `/gallery/`; `npm run check:depth`
+still passes (a caption never pads a job page's 600 unique words — figures are stripped).
 
 ## 11. Content floors
 
@@ -319,6 +348,13 @@ For a substantive change, run the relevant agents against the fresh `out/`:
 - **A byline or `author` on a page the owner has not approved**, or the two lists disagreeing (§6).
 - A job page under 600 unique words (`npm run check:depth`) or failing the swap test.
 - A retired title back in a `<title>` or `<h1>` (§3).
+- **Any `/images/_candidates/` reference, `.images-draft` or `.live-draft` marker in an export that is
+  about to ship**; an `/images/` path inside JSON-LD or `og:image`; a page with two (or no)
+  `fetchpriority="high"` images; an `<img>` without `width`/`height`/alt; an alt or caption with a
+  banned stem (a city, a size with a unit, a customer, a rating, a price, the technician's first name
+  outside `/about/`); a disclosure marker that is missing, doubled or not word for word
+  `content/images/notice.json`; any file under `public/images/` the manifest does not vouch for; a
+  deployed image file deleted (§15).
 
 ## Then
 

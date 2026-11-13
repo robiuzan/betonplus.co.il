@@ -44,6 +44,7 @@ export const wetVsDryDrilling: Article = {
         "כל מקום שבו אפשר לספק מים ולאסוף אותם — חצר, אתר בנייה, דירה בשיפוץ עם רצפה מוגנת.",
       ],
     },
+    { kind: "figure", slot: "mid" },
     { kind: "heading", level: 2, text: "קידוח יבש — איך זה עובד ומתי הוא הבחירה הנכונה?" },
     {
       kind: "paragraph",

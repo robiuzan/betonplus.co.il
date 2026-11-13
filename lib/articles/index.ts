@@ -87,6 +87,10 @@ export function articleWordCount(a: Article): number {
       case "image":
         text.push(b.caption ?? "");
         break;
+      case "figure":
+        // An illustration (manifest-placed): its alt and caption are not body copy and never
+        // count toward the word floors.
+        break;
     }
   }
   return text

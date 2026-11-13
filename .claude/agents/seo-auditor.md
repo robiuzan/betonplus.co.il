@@ -23,11 +23,11 @@ metadata or rebuild the export.
 - `lib/site.ts` (`services` ×5, `staticRoutes` ×10 incl. `/guides/`, `routeUpdated`, `serviceAreas`
   ×14 typed `ServiceArea[]`, `relatedServices`, `serviceDepth`), `lib/articles/` (7 guides),
   `lib/jobs/` (7 job pages under `/services/<pillar>/<job>/`) and `app/sitemap.ts` → the set of
-  routes that must exist. The sitemap is **derived**: 10 static + 5 services + 7 guides + 7 jobs =
-  **29 URLs** (19 before the job pages, 23 before S2 added three guides and three jobs on
-  2026-10-26); `/thank-you/` is noindex and deliberately absent. The export holds **32
-  `index.html`** files (29 content routes + `/thank-you/` + `/404/` + `/_not-found/`) — **33 `.html`
-  files** counting `out/404.html`.
+  routes that must exist. The sitemap is **derived**: 11 static (incl. `/guides/` and `/gallery/`) +
+  5 services + 7 guides + 7 jobs = **30 URLs** (29 before `/gallery/` of 2026-10-29, 19 before the
+  job pages, 23 before S2 added three guides and three jobs on 2026-10-26); `/thank-you/` is noindex
+  and deliberately absent. The export holds **33 `index.html`** files (30 content routes +
+  `/thank-you/` + `/404/` + `/_not-found/`) — **34 `.html` files** counting `out/404.html`.
 - The build gates: `postbuild` runs `scripts/check-titles.mjs` (fails on a doubled brand, a missing
   `<title>` or an unexpected duplicate), `scripts/check-links.mjs` (fails on any internal link to a
   page that is not in the export) and the live-kit `check-live-out`. `npm run check:depth` (manual,
@@ -65,8 +65,8 @@ metadata or rebuild the export.
    indexable content route carries a 150–160-character description that includes the phone, job
    pages included; `/privacy/` and `/accessibility/` are shorter legal pages by design and
    `/thank-you/` is noindex. Report drift from that state.
-3. **One H1 per page**, matched to intent, heading order unbroken. Expected correct on all 30 H1
-   routes (29 indexable + the noindex `/thank-you/`) — report any regression as High. On a job page
+3. **One H1 per page**, matched to intent, heading order unbroken. Expected correct on all 31 H1
+   routes (30 indexable + the noindex `/thank-you/`) — report any regression as High. On a job page
    the H1 is the searched phrase the page owns (keyword-map ownership table).
 4. **Canonicals.** One self-referencing `<link rel="canonical">` per content route, trailing slash.
    Only `/404/` and `/_not-found/` may lack one.

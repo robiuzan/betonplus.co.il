@@ -90,7 +90,8 @@ app/         layout.tsx (explicit <head> for GTM, LocalBusiness JSON-LD, lang/di
              services/page.tsx · services/[slug]/page.tsx · services/[slug]/[job]/page.tsx
              guides/page.tsx · guides/[slug]/page.tsx · pricing/ service-areas/ about/ faq/
              contact/ privacy/ accessibility/ · thank-you/ (noindex) · not-found.tsx (Hebrew 404)
-             sitemap.ts · robots.ts · opengraph-image.tsx · icon.svg · globals.css (.ltr helper)
+             sitemap.ts · robots.ts · opengraph-image.tsx (embeds the owner's logo PNG at build time)
+             favicon.ico · icon.png · apple-icon.png (the owner's mark) · globals.css (.ltr helper)
 components/  ui.tsx (Section, SectionHeading, Button, Logo) · Header (client) · Footer · FloatingCTA
              PageHero · CtaBanner · ContactSection · ContactForm (client) · Hero · TrustBar
              ServicesGrid · WhyUs · ProcessSteps · Faq · ServiceAreasSection · CompareTable
@@ -100,7 +101,7 @@ components/  ui.tsx (Section, SectionHeading, Button, Logo) · Header (client) �
 lib/         site.ts ⭐ · seo.ts ⭐ · articles/ · jobs/ · live/ (byte-locked)
 scripts/     check-titles.mjs + check-links.mjs (postbuild) · check-depth.mjs (npm run check:depth)
              · live/ (the live-kit gates, byte-locked)
-public/      _headers · _redirects · llms.txt · brand/ · assets/live.js
+public/      _headers · _redirects · llms.txt · brand/ (the owner's logo: -header.webp, .png, mark.png) · assets/live.js
 docs/        the acceptance bars (see below)
 ```
 
@@ -136,13 +137,13 @@ suffix — which `scripts/check-titles.mjs` now catches at `postbuild`. See `/se
 
 ## What `@ishub/site-kit` gives you
 
-| Subpath        | Symbols                                                                 | Used here                                  |
-| -------------- | ----------------------------------------------------------------------- | ------------------------------------------ |
-| root           | `telHref`, `whatsappHref`, `ogImageMeta`, `SiteManifest`                | yes, via `lib/site.ts` / `app/layout.tsx`  |
-| `./seo`        | `localBusinessJsonLd`, `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd` | yes, via `lib/seo.ts`                      |
-| `./analytics`  | `gtmHeadSnippet`, `gtmNoScriptSrc`, `trackEvent`                        | yes                                        |
-| `./media`      | `mediaUrl`, `srcsetFor`, `preloadPropsFor`                              | **unused** — see `/performance-web-vitals` |
-| `./components` | `SiteImage` (Cloudflare `/cdn-cgi/image` srcset)                        | **unused**                                 |
+| Subpath        | Symbols                                                                       | Used here                                                          |
+| -------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| root           | `telHref`, `whatsappHref`, `ogImageMeta`, `SiteManifest`                      | yes, via `lib/site.ts` / `app/layout.tsx`                          |
+| `./seo`        | `localBusinessJsonLd`, `serviceJsonLd`, `faqJsonLd`, `breadcrumbJsonLd`       | yes, via `lib/seo.ts`                                              |
+| `./analytics`  | `gtmHeadSnippet`, `gtmNoScriptSrc`, `trackEvent`                              | yes                                                                |
+| `./media`      | `mediaUrl`, `srcsetFor`, `preloadPropsFor`                                    | **unused** — see `/performance-web-vitals`                         |
+| `./components` | `SiteImage` (a plain `<img>` for a local path; the srcset needs a media host) | yes — through `components/Figure.tsx` (page images, CLAUDE.md §15) |
 
 The page-type nodes (`WebSite`, `Person`, `WebPage`…) have no kit builder and are hand-assembled in
 `lib/seo.ts`.

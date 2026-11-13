@@ -73,12 +73,18 @@ phone is isolated everywhere it renders. Every new occurrence must use it. See `
 
 ## Images and figures
 
-The site ships almost no imagery, so there is little to get wrong — which also means the rules should
-be established _before_ the photos in `docs/business-facts.md` §D arrive:
+Content images are the AI illustrations of CLAUDE.md §15, rendered only through `components/Figure.tsx`
+(plain `<img>` with `width`/`height`, so no layout shift). The rules:
 
-- Meaningful Hebrew `alt` on every content image; `alt=""` only for genuinely decorative.
-- A before/after pair needs an accessible caption that conveys the comparison, not `aria-hidden`.
-- Icon-only controls get `aria-label` — `Button` already accepts `ariaLabel` and `Header` uses it.
+- Meaningful Hebrew `alt` on every content image — 40–160 characters, only what is visible, written
+  by the toolkit and checked by `scripts/images/lib/manifest-rules.mjs` and the postbuild gate;
+  `alt=""` only for genuinely decorative art (via `SiteImage` `decorative`, which adds `aria-hidden`).
+- A `<figcaption>` is real text in the figure; a gallery tile's link sits inside it with a plain href.
+- The site-wide image note is text, not a tooltip: a footer line on every page and a paragraph on
+  `/about/` and `/gallery/`. The footer link («פרטים בגלריה») needs a ≥ 44px target.
+- A candidate's «טיוטה» badge exists only in draft builds and never ships.
+- There are no before/after pairs. Icon-only controls get `aria-label` — `Button` already accepts
+  `ariaLabel` and `Header` uses it.
 
 ## Tap targets and mobile
 

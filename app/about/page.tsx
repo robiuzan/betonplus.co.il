@@ -4,10 +4,12 @@ import PageHero from "@/components/PageHero";
 import TrustBar from "@/components/TrustBar";
 import WhyUs from "@/components/WhyUs";
 import CtaBanner from "@/components/CtaBanner";
+import Figure from "@/components/Figure";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import { aboutAnswer, aboutSections, aboutPolicy, owner } from "@/lib/site";
+import { aboutAnswer, aboutSections, aboutPolicy, imagesNote, owner } from "@/lib/site";
+import { imageFor, leadSlotOf } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd, aboutPageJsonLd, personJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -25,11 +27,22 @@ export const metadata: Metadata = pageMetadata({
 const values = [
   "דיוק ביהלום בכל חיתוך וקידוח",
   "עמידה בלוחות זמנים שסוכמו",
-  "בטיחות ללא פשרות ועבודה מבוטחת",
+  "בטיחות ללא פשרות",
   "אמינות, שקיפות ויחס אישי לכל לקוח",
 ];
 
+/** The about section after which the `work` illustration sits (a finished opening, nobody in frame). */
+const WORK_FIGURE_AFTER = "איך עבודה מתנהלת אצלנו";
+
 export default function AboutPage() {
+  // Illustrations (CLAUDE.md §15) — each renders only once approved; the first present, in page
+  // order, is the single eager (LCP) image. The team figure carries the owner-approved note that
+  // names the people (imagesNote.about); no figcaption ever names the technician.
+  const team = imageFor("/about/", "team");
+  const story = imageFor("/about/", "story");
+  const work = imageFor("/about/", "work");
+  const eager = leadSlotOf("/about/", ["team", "story", "work"]);
+
   return (
     <>
       <JsonLd
@@ -56,6 +69,14 @@ export default function AboutPage() {
           {/* Answer block — question-form h2, complete answer in the first sentence (AEO). */}
           <h2 className="text-2xl">{aboutAnswer.q}</h2>
           <p className="mt-4 text-lg leading-relaxed text-ink/90">{aboutAnswer.a}</p>
+          {team && (
+            <>
+              <Figure image={team} priority={eager === "team"} className="mt-6" />
+              <p data-images-notice="about" className="mt-3 text-sm leading-relaxed text-muted">
+                {imagesNote.about}
+              </p>
+            </>
+          )}
 
           <div className="mt-6 space-y-4 leading-relaxed text-muted">
             {/* No founding year or years-of-experience claim: "2005" / "מעל 20 שנה" came off
@@ -96,6 +117,7 @@ export default function AboutPage() {
                 <p key={p}>{p}</p>
               ))}
             </div>
+            {story && <Figure image={story} priority={eager === "story"} className="mt-6" />}
           </div>
 
           {aboutSections.map((sec) => (
@@ -106,6 +128,9 @@ export default function AboutPage() {
                   <p key={p}>{p}</p>
                 ))}
               </div>
+              {work && sec.title === WORK_FIGURE_AFTER && (
+                <Figure image={work} priority={eager === "work"} className="mt-6" />
+              )}
             </div>
           ))}
 

@@ -225,6 +225,7 @@ export const dryerVent: Job = {
         ".",
       ],
     },
+    { kind: "figure", slot: "detail" },
     { kind: "heading", level: 2, text: "מה מתקינים בפתח היציאה אחרי הקידוח?" },
     {
       kind: "paragraph",

@@ -26,8 +26,18 @@ export type Block =
   | { kind: "answer"; q: string; a: string }
   /** Rendered visibly as the closing FAQ and emitted as `FAQPage`. Exactly one per article, last before `cta`. */
   | { kind: "faq"; items: { q: string; a: string }[] }
-  /** Owner-supplied photograph only (eeat-and-trust §6). `width`/`height` reserve the box (CLS). */
+  /**
+   * Legacy: a photograph named by path. Unused since the page-images kit (CLAUDE.md §15) — every
+   * content image is a manifest entry now; use `figure`. Never a file named by path outside the manifest.
+   */
   | { kind: "image"; src: string; alt: string; width: number; height: number; caption?: string }
+  /**
+   * Where a page's detail/reuse illustration sits in the body. Only the POSITION lives here: the
+   * image, its alt and its caption come from `content/images/manifest.json` (placements at this
+   * page's route and `slot`), so the block renders nothing while no approved image is placed
+   * there. `lead`/`main` is not a block — `ArticleBody` puts it under the `answer` block itself.
+   */
+  | { kind: "figure"; slot: "detail" | "mid" | "end" }
   | { kind: "callout"; tone: "note" | "warn"; text: string }
   /** Closing call to action — phone + WhatsApp buttons with `data-cta="article-*"`. */
   | { kind: "cta"; text: string };
