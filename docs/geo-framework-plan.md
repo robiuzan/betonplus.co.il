@@ -3,9 +3,9 @@
 The generic "GEO & site-wide optimization framework" run on betonplus.co.il: a fresh competitive gap
 analysis, the plan page by page, and the Hebrew content blocks ready to paste.
 
-> **Status: Waves A + B (§9.2) are built** — approved in chat by the user on 2026-11-13
-> ([business-facts.md](business-facts.md) §J); they go live with the first deploy after the commit
-> that adds this line (add its date and Pages id here once it is live). The owner's own re-read of
+> **Status: Waves A + B (§9.2) are live since 2026-11-14** (Pages deployment `a9040daf`, from commit
+> `bd9843a`) — approved in chat by the user on 2026-11-13 ([business-facts.md](business-facts.md)
+> §J). The owner's own re-read of
 > the Wave B blocks is still open (business-facts §K Q16), and the optional `llms.txt` brand note
 > (§5.8) is held until he answers §K Q18. Everything else — the new job-page briefs (§6 C), the
 > guides (§7, Wave C) and the new job pages (Wave D) — is still a proposal: nothing from it is on
