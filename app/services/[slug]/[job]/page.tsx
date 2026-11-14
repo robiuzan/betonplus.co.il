@@ -14,7 +14,17 @@ import Icon from "@/components/Icon";
 import { Section } from "@/components/ui";
 import { getService, formatDateIL, site } from "@/lib/site";
 import { articles, articlePath } from "@/lib/articles";
-import { jobs, getJob, jobPath, jobFaq, relatedJobsOf, jobWhatsappHref } from "@/lib/jobs";
+import {
+  jobs,
+  getJob,
+  jobPath,
+  jobFaq,
+  jobWhatsappHref,
+  siblingJobsOf,
+  crossPillarJobsOf,
+  jobGridTitles,
+  type Job,
+} from "@/lib/jobs";
 import {
   pageMetadata,
   jobServiceJsonLd,
@@ -48,6 +58,35 @@ export async function generateMetadata({
   return pageMetadata({ title: j.metaTitle, description: j.metaDescription, path: jobPath(j) });
 }
 
+/** A row of job cards (title, `cardTeaser`, «פרטים») under one H2 — the end-of-page grids. */
+function JobCardGrid({
+  title,
+  items,
+  className = "",
+}: {
+  title: string;
+  items: Job[];
+  className?: string;
+}) {
+  return (
+    <div className={className}>
+      <h2 className="text-2xl">{title}</h2>
+      <div className="mt-6 grid gap-6 sm:grid-cols-3">
+        {items.map((s) => (
+          <Link key={jobPath(s)} href={jobPath(s)} className="card card-hover flex flex-col p-6">
+            <h3 className="text-lg">{s.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.cardTeaser}</p>
+            <span className="mt-3 inline-flex items-center gap-1 font-heading text-sm font-bold text-steel">
+              פרטים
+              <Icon name="arrow" className="h-4 w-4" />
+            </span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default async function JobPage({
   params,
 }: {
@@ -64,7 +103,9 @@ export default async function JobPage({
   const faq = jobFaq(j);
   const approved = Boolean(j.ownerApproved);
   const wa = jobWhatsappHref(j);
-  const siblings = relatedJobsOf(j);
+  // Every sibling under the pillar, from the registry; «עבודות קשורות» keeps the cross-pillar jobs.
+  const siblings = siblingJobsOf(j);
+  const crossPillar = crossPillarJobsOf(j);
   const guides = j.relatedGuides
     .map((g) => articles.find((a) => a.slug === g))
     .filter((a): a is NonNullable<typeof a> => Boolean(a));
@@ -106,21 +147,25 @@ export default async function JobPage({
         <div className="grid gap-10 lg:grid-cols-[1.6fr_1fr]">
           <div>
             <Byline published={j.datePublished} updated={j.dateModified} showAuthor={approved} />
-            <p className="mb-8 text-sm text-muted">
-              חלק מהשירות{" "}
-              <Link
-                href={pillarPath}
-                className="font-semibold text-steel underline hover:text-brand"
-              >
-                {pillar.title}
-              </Link>
-            </p>
+            <div className="mb-8 text-sm text-muted">
+              <p>
+                חלק מהשירות{" "}
+                <Link
+                  href={pillarPath}
+                  className="font-semibold text-steel underline hover:text-brand"
+                >
+                  {pillar.title}
+                </Link>
+              </p>
+              {j.entityLine && <p className="mt-1 leading-relaxed">{j.entityLine}</p>}
+            </div>
             <ArticleBody
               blocks={j.blocks}
               ctaPrefix="job"
               whatsappHref={wa}
               route={path}
               leadSlot="main"
+              steps={j.steps}
             />
             <JobQuoteChecklist
               jobTitle={j.title}
@@ -173,25 +218,16 @@ export default async function JobPage({
 
       {j.sources && <SourcesList sources={j.sources} asOf={formatDateIL(j.dateModified)} />}
 
-      {siblings.length > 0 && (
+      {(siblings.length > 0 || crossPillar.length > 0) && (
         <Section>
-          <h2 className="text-2xl">עבודות קשורות</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            {siblings.map((s) => (
-              <Link
-                key={jobPath(s)}
-                href={jobPath(s)}
-                className="card card-hover flex flex-col p-6"
-              >
-                <h3 className="text-lg">{s.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{s.cardTeaser}</p>
-                <span className="mt-3 inline-flex items-center gap-1 font-heading text-sm font-bold text-steel">
-                  פרטים
-                  <Icon name="arrow" className="h-4 w-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
+          {siblings.length > 0 && <JobCardGrid title={jobGridTitles.siblings} items={siblings} />}
+          {crossPillar.length > 0 && (
+            <JobCardGrid
+              title={jobGridTitles.crossPillar}
+              items={crossPillar}
+              className={siblings.length > 0 ? "mt-12" : ""}
+            />
+          )}
         </Section>
       )}
 

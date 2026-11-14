@@ -292,7 +292,7 @@ not deployed — none today: S1 (built 2026-10-24) and S2 (built 2026-10-26) are
 | ניסור תקרת בטון · ניסור תקרה · ניסור רצפת בטון                                                                                                                                  | `/services/floor-ceiling-sawing/`          | live                                                                               |
 | ניסור בכבל יהלום · כבל יהלום · מסור כבל יהלום                                                                                                                                   | `/services/wire-saw/`                      | live                                                                               |
 | פירוק בטון · פירוק והריסת אלמנטי בטון · הריסה מבוקרת · קבלן הריסה (neutral use)                                                                                                 | `/services/demolition/`                    | live                                                                               |
-| הורדת קיר בטון (בדירה) · שבירת קיר בטון · הריסת קיר בטון · פירוק קיר בטון · שבירת קיר בין המטבח לסלון · הריסת קירות פנימיים · כמה עולה להוריד / לשבור קיר בטון · הורדת קיר תומך | `/services/demolition/wall-removal/`       | live 2026-10-27                                                                    |
+| הורדת קיר בטון (בדירה) · שבירת קיר בטון · הריסת קיר בטון · פירוק קיר בטון · שבירת קיר בין המטבח לסלון · הריסת קירות פנימיים · כמה עולה להוריד / לשבור קיר בטון · הורדת קיר תומך | `/services/demolition/wall-removal/`       | live 2026-10-27; since 2026-11-13 also שבירת / הריסת / פירוק קיר בלוקים (§8.3)     |
 | כמה עולה ניסור בטון · ניסור בטון מחיר (למטר / למ״ר) · מחירון ניסור בטון · קידוח בטון מחיר · קידוח יהלום מחיר                                                                    | `/pricing/`                                | live — no figures (§8.4)                                                           |
 | ניסור בטון במרכז · `ניסור בטון ב<city>` (interim, until Wave 3)                                                                                                                 | `/service-areas/`                          | live — city chips are not links                                                    |
 | ניסור בטון או הריסה · לנסר או לשבור בטון                                                                                                                                        | `/guides/sawing-vs-demolition/`            | live                                                                               |
@@ -328,30 +328,33 @@ only the exterior-wall permit wording.
 
 Reserved so S1–S3 pages do not take them. A candidate becomes a planned row only when its gate clears.
 
-| Query                                                                      | Candidate owner                              | Gate                                     |
-| -------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------- |
-| פירוק מדרגות · ניסור מדרגות בטון                                           | stairs-removal job                           | W2                                       |
-| הורדת / הסרת / הזזת עמוד תומך · ניסור עמוד בטון · ניסור קורת בטון          | column / beam removal job                    | W2 · engineer-led                        |
-| הזזת נקודת ביוב · הזזת אסלה · הזזת מיקום שירותים                           | floor cut to move a toilet or sewer point    | W2                                       |
-| שבירת קיר מרפסת שירות · פתיחת מרפסת שירות · שבירת / פתיחת מסתור כביסה      | service-balcony / laundry-screen opening job | W2                                       |
-| קבלן קידוח בטון                                                            | installers' page ("we drill, you install")   | W2 · Q8 (Q2 ✅); interim: core-drilling  |
-| פתיחת דלת / חלון בקיר בלוקים · שבירת / הריסת / פירוק קיר בלוקים (מחיר)     | block-wall page                              | W2 · Q5 ✅ 2026-10-25 — gate cleared     |
-| קידוח עוגנים · עיגון ברזל · השרשת ברזל                                     | anchors                                      | W2 · method per the maker, from owner    |
-| בדיקת חוזק בטון · קידוח גלעין · קידוח גלילי בטון · דגימת בטון              | core samples                                 | W2 · scope vs accredited labs            |
-| ניסור בטון ללא אבק · קידוח ללא אבק · ניסור בטון ללא מים                    | guide: noise, dust and water at home         | W2                                       |
-| תקרה דרוכה · מה זה תקרה דרוכה · קידוח בתקרה דרוכה                          | guide: post-tensioned slabs                  | W2 · Q5, engineer-led                    |
-| סדק בקיר בטון · סדק בקיר ממ״ד                                              | guide: cracks                                | W2                                       |
-| מחשבון משקל בטון · כמה שוקל קוב בטון                                       | concrete weight by thickness (static table)  | W2                                       |
-| איך בוחרים קבלן ניסור בטון                                                 | guide: choosing a contractor                 | W2                                       |
-| איחוד דירות · חיבור שתי דירות סמוכות                                       | apartment merging                            | W2 · only if Q5 confirms                 |
-| ניסור בטון בתל אביב / ברמת גן / בפתח תקווה / חולון / בראשון לציון / בנתניה | `/locations/<ascii-city>/`                   | W3 · §6 gates; interim `/service-areas/` |
-| קידוח בטון פתח תקווה · קידוח בטון נתניה                                    | the matching city page                       | W3                                       |
+| Query                                                                      | Candidate owner                              | Gate                                                    |
+| -------------------------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------- |
+| פירוק מדרגות · ניסור מדרגות בטון                                           | stairs-removal job                           | W2                                                      |
+| הורדת / הסרת / הזזת עמוד תומך · ניסור עמוד בטון · ניסור קורת בטון          | column / beam removal job                    | W2 · engineer-led                                       |
+| הזזת נקודת ביוב · הזזת אסלה · הזזת מיקום שירותים                           | floor cut to move a toilet or sewer point    | W2                                                      |
+| שבירת קיר מרפסת שירות · פתיחת מרפסת שירות · שבירת / פתיחת מסתור כביסה      | service-balcony / laundry-screen opening job | W2                                                      |
+| קבלן קידוח בטון                                                            | installers' page ("we drill, you install")   | W2 · Q8 (Q2 ✅); interim: core-drilling                 |
+| פתיחת דלת / חלון בקיר בלוקים · פתח בקיר בלוקים (מחיר)                      | `/services/wall-sawing/block-wall-opening/`  | W2 · Q5 ✅ 2026-10-25 — gate cleared                    |
+| שבירת / הריסת / פירוק קיר בלוקים (מחיר)                                    | `/services/demolition/wall-removal/`         | since 2026-11-13 — its block-wall section (geo plan D3) |
+| קידוח עוגנים · עיגון ברזל · השרשת ברזל                                     | anchors                                      | W2 · method per the maker, from owner                   |
+| בדיקת חוזק בטון · קידוח גלעין · קידוח גלילי בטון · דגימת בטון              | core samples                                 | W2 · scope vs accredited labs                           |
+| ניסור בטון ללא אבק · קידוח ללא אבק · ניסור בטון ללא מים                    | guide: noise, dust and water at home         | W2                                                      |
+| תקרה דרוכה · מה זה תקרה דרוכה · קידוח בתקרה דרוכה                          | guide: post-tensioned slabs                  | W2 · Q5, engineer-led                                   |
+| סדק בקיר בטון · סדק בקיר ממ״ד                                              | guide: cracks                                | W2                                                      |
+| מחשבון משקל בטון · כמה שוקל קוב בטון                                       | concrete weight by thickness (static table)  | W2                                                      |
+| איך בוחרים קבלן ניסור בטון                                                 | guide: choosing a contractor                 | W2                                                      |
+| איחוד דירות · חיבור שתי דירות סמוכות                                       | apartment merging                            | W2 · only if Q5 confirms                                |
+| ניסור בטון בתל אביב / ברמת גן / בפתח תקווה / חולון / בראשון לציון / בנתניה | `/locations/<ascii-city>/`                   | W3 · §6 gates; interim `/service-areas/`                |
+| קידוח בטון פתח תקווה · קידוח בטון נתניה                                    | the matching city page                       | W3                                                      |
 
-**Block walls (Q5 ✅ 2026-10-25).** The `…בקיר בלוקים` queries are reserved for the planned block-wall
-page. The door-opening and wall-removal jobs may now carry a block-wall section, written as support
-for their own query (not titled for the block-wall wording) and linking to the block-wall page once
-it exists. Until a section is written, the wall-removal answer block keeps saying block walls are not
-on that page.
+**Block walls (Q5 ✅ 2026-10-25; split 2026-11-13).** The opening queries (`פתיחת דלת / חלון בקיר
+בלוקים · פתח בקיר בלוקים`) are reserved for the planned block-wall opening page. The removal queries
+(`שבירת / הריסת / פירוק קיר בלוקים`) moved to `/services/demolition/wall-removal/` on 2026-11-13,
+when its block-wall section shipped together with the answer-block change (it no longer says block
+walls are not on that page) — [geo-framework-plan.md](geo-framework-plan.md) D3. The door-opening
+job carries a block-wall section written as support for its own query; both link to the block-wall
+opening page once it exists.
 
 ### 8.4 Price queries — an expected loss
 

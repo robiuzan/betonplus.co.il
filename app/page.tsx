@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/Hero";
+import ServiceSelector from "@/components/ServiceSelector";
 import FieldStrip from "@/components/FieldStrip";
 import TeamTeaser from "@/components/TeamTeaser";
 import TrustBar from "@/components/TrustBar";
@@ -7,13 +8,14 @@ import ServicesGrid from "@/components/ServicesGrid";
 import ProcessSteps from "@/components/ProcessSteps";
 import WhyUs from "@/components/WhyUs";
 import ServiceAreasSection from "@/components/ServiceAreasSection";
+import GuidesRow from "@/components/GuidesRow";
 import Faq from "@/components/Faq";
 import ContactSection from "@/components/ContactSection";
 import JsonLd from "@/components/JsonLd";
 import { LiveUpdates } from "@/components/live/Live";
 import { stripFor } from "@/lib/images";
 import { pageMetadata, webSiteJsonLd } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { homeServices, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -31,7 +33,8 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HomePage() {
   // Illustrations (CLAUDE.md §15). The strip renders only with two or more tiles; when it does,
-  // its first tile is the page's eager (LCP) image and the team figure below stays lazy.
+  // its first tile is the page's eager (LCP) image and the team figure below stays lazy. The
+  // selector above it carries no image, so the strip is still the first content image in DOM order.
   const stripShown = stripFor("/").length >= 2;
 
   return (
@@ -43,17 +46,26 @@ export default function HomePage() {
         accordion stays on this page for readers, just without duplicate markup.
       */}
       <JsonLd data={[webSiteJsonLd()]} />
+      {/* Section order: GEO plan §5.5. */}
       <Hero />
+      <ServiceSelector />
       <FieldStrip route="/" band />
       <TrustBar />
-      {/* The updates strip (fleet live-kit, CLAUDE.md §14): after the hero and its trust bar,
-          never between them. Hides itself 45 days after the newest item. */}
+      {/* The updates strip (fleet live-kit, CLAUDE.md §14): directly after the trust bar, never
+          between the hero and it. Hides itself 45 days after the newest item. */}
       <LiveUpdates />
-      <ServicesGrid />
+      {/* The core-service block heads the services section (§5.3) and the hub link closes it (§8.1). */}
+      <ServicesGrid
+        title={homeServices.title}
+        intro={homeServices.intro}
+        hubLink={homeServices.hubLink}
+      />
       <ProcessSteps />
       <WhyUs />
+      {/* The page's one answer block — every other homepage H2 is a statement. */}
       <TeamTeaser priority={!stripShown} />
       <ServiceAreasSection />
+      <GuidesRow />
       <Faq />
       <ContactSection tint="mist" />
     </>

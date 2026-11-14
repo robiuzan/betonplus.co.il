@@ -10,6 +10,8 @@ import type { Job } from "./types";
  * exterior-wall opening (s.145(א)(2) + Land Law s.52 + model bylaws s.2 with s.64); the door and AC
  * pages keep a short job-specific version and link here. ממ״ד: one neutral sentence only, linked to
  * oref.org.il — no HFC rule, no quote, nothing on what we do in a ממ״ד (business-facts §A, Q1).
+ * The entity line and the steps are geo-framework-plan §6.1 B1–B2, approved 2026-11-13; no FAQ
+ * was added (B3: duration waits for Q6).
  */
 export const windowOpening: Job = {
   pillar: "wall-sawing",
@@ -19,12 +21,26 @@ export const windowOpening: Job = {
   metaDescription:
     "פתיחת חלון בקיר בטון בניסור יהלום: חלון חדש, הגדלת חלון קיים או הפיכתו לדלת. מה בודקים לפני — היתר, האסיפה הכללית ומהנדס — ואיך עובדים בחזית. חייגו 055-6601006.",
   lead: "חלון חדש בקיר חיצוני, הגדלה של חלון קיים או הורדת האדן עד הרצפה לדלת: ניסור יהלום במידת הפתח שנקבעה בכתב, כשהגוש נתמך מבפנים והאזור שמתחת לחלון מגודר.",
+  entityLine:
+    "בגוש דן והמרכז, בטון פלוס מנסרת פתחים לחלונות חדשים ומגדילה חלונות קיימים בקירות חיצוניים — הגוש נתמך מבפנים ושום חלק לא נופל החוצה.",
   cardTeaser:
     "חלון חדש, הגדלת חלון או חלון לדלת בקיר חיצוני: היתר, האסיפה הכללית, מהנדס ועבודה בחזית.",
   whatsappText: "היי, הגעתי מהעמוד פתיחת חלון בקיר בטון באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-24",
-  dateModified: "2026-10-26",
+  dateModified: "2026-11-13",
   ownerApproved: "2026-10-25",
+  steps: {
+    title: "סדר העבודה בחלון בחזית — שלב אחר שלב",
+    items: [
+      "ההיתר וההסכמות נסגרים לפני שקובעים יום ניסור — פתח שכבר נוסר בחזית אי אפשר לבטל.",
+      "מהנדס קונסטרוקציה קובע אם הקיר נושא או מקשיח, ואם כן — מידות, משקוף וחיזוק.",
+      "ספק החלון נותן בכתב רוחב, גובה וגובה אדן מהרצפה הגמורה.",
+      "החלון, התריס והמשקוף העיוור מפורקים, וחשמלאי מנתק חיווט של תריס חשמלי.",
+      "כשהתוכנית מורה, מנסרים קודם חריץ למשקוף, והקבלן מתקין אותו לפני פתיחת החלון.",
+      "האזור שמתחת לחלון מגודר, המסילה מקובעת מבפנים כשאפשר, ולפני החתך האחרון הגוש נקשר ונתמך.",
+      "מי החיתוך נאספים בקו החתך, והחלקים יוצאים פנימה דרך הדירה; שום חלק אינו מושלך מהחזית.",
+    ],
+  },
   blocks: [
     {
       kind: "answer",
@@ -162,6 +178,7 @@ export const windowOpening: Job = {
       ],
     },
     { kind: "figure", slot: "detail" },
+    { kind: "steps" },
     { kind: "heading", level: 2, text: "איזו מידה מנסרים, ומה נמצא מעל החלון?" },
     {
       kind: "paragraph",

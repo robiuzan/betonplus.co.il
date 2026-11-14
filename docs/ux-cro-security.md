@@ -79,26 +79,31 @@ cost" question · a CTA that scrolls out of reach on mobile.
 Every conversion element is instrumented today. Keep this table true — a new CTA without a
 `data-cta` is invisible to GTM.
 
-| Surface              | `data-cta` values                                                                |
-| -------------------- | -------------------------------------------------------------------------------- |
-| Header               | `header-call`                                                                    |
-| Hero                 | `hero-call`, `hero-form`                                                         |
-| Sticky mobile bar    | `sticky-call`, `sticky-whatsapp`                                                 |
-| Desktop bubble       | `bubble-whatsapp` (renamed from `sticky-whatsapp` 2026-08-31 so the two differ)  |
-| Closing banner       | `finalcta-call`, `finalcta-whatsapp`                                             |
-| Footer               | `footer-call`, `footer-whatsapp`, `footer-email`                                 |
-| Service page sidebar | `sidebar-call`, `sidebar-whatsapp`, `sidebar-form`                               |
-| Pricing              | `pricing-call`, `pricing-whatsapp`, `pricing-form`                               |
-| Form                 | `form-submit`, `form-whatsapp-fallback`                                          |
-| Thank-you            | `thankyou-call`, `thankyou-whatsapp`                                             |
-| 404                  | `notfound-call`, `notfound-whatsapp`, `notfound-home`                            |
-| Articles             | `article-call`, `article-whatsapp` (the closing `cta` block)                     |
-| Contact section      | `contact-call`, `contact-whatsapp`, `contact-email` — per-channel, from the data |
-| Announcement bar     | `topbar-whatsapp` (the evergreen line), `topbar-link` (a seasonal line's guide)  |
-| Seasonal card        | `popup-call`, `popup-whatsapp`, `popup-link`                                     |
-| Homepage updates     | `update-link`                                                                    |
+| Surface              | `data-cta` values                                                                                                                                                                       |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header               | `header-call`                                                                                                                                                                           |
+| Hero                 | `hero-call`, `hero-whatsapp` (2026-11-13), `hero-form` (a text link since 2026-11-13)                                                                                                   |
+| Homepage selector    | `selector-<key>-whatsapp` for the nine keys `door` `window` `ac` `mamad` `dryer` `hood` `wall` `slab` `thick` — `homeSelector` in `lib/site.ts` (2026-11-13); its page links carry none |
+| Sticky mobile bar    | `sticky-call`, `sticky-whatsapp`                                                                                                                                                        |
+| Desktop bubble       | `bubble-whatsapp` (renamed from `sticky-whatsapp` 2026-08-31 so the two differ)                                                                                                         |
+| Closing banner       | `finalcta-call`, `finalcta-whatsapp`                                                                                                                                                    |
+| Footer               | `footer-call`, `footer-whatsapp`, `footer-email`                                                                                                                                        |
+| Service page sidebar | `sidebar-call`, `sidebar-whatsapp`, `sidebar-form`                                                                                                                                      |
+| Job pages            | `job-call`, `job-whatsapp` (the closing `cta` block) · `jobcard-call`, `jobcard-whatsapp`, `jobcard-form` (the quote card)                                                              |
+| Pricing              | `pricing-call`, `pricing-whatsapp`, `pricing-form`                                                                                                                                      |
+| Form                 | `form-submit`, `form-whatsapp-fallback`                                                                                                                                                 |
+| Thank-you            | `thankyou-call`, `thankyou-whatsapp`                                                                                                                                                    |
+| 404                  | `notfound-call`, `notfound-whatsapp`, `notfound-home`                                                                                                                                   |
+| Articles             | `article-call`, `article-whatsapp` (the closing `cta` block)                                                                                                                            |
+| Contact section      | `contact-call`, `contact-whatsapp`, `contact-email` — per-channel, from the data                                                                                                        |
+| Announcement bar     | `topbar-whatsapp` (the evergreen line), `topbar-link` (a seasonal line's guide)                                                                                                         |
+| Seasonal card        | `popup-call`, `popup-whatsapp`, `popup-link`                                                                                                                                            |
+| Homepage updates     | `update-link`                                                                                                                                                                           |
 
-26 unique values, each used exactly once in source (`grep -rhoE 'data-cta="[^"]+"' app components \| sort -u`).
+44 unique values above the last three rows; no two elements share one.
+`grep -rhoE 'data-cta="[^"]+"' app components | sort -u` lists the literal ones; the ids built from a
+prefix (`sidebar-`, `job-`, `jobcard-`, `article-`) or read from data (`contact-`, `selector-`) are
+found by name.
 The last three rows (added 2026-10-11, owner decision, fleet live-kit — CLAUDE.md §14) are not in
 that grep: they are printed by `lib/live/render.mjs` from the registers, with the same values on
 every fleet site, so `popup-call` / `popup-whatsapp` / `topbar-whatsapp` already end in the

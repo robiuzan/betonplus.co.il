@@ -1,22 +1,44 @@
 import Link from "next/link";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
-import { services } from "@/lib/site";
+import LinkedText from "@/components/LinkedText";
+import { services, type ContextLink, type RichText } from "@/lib/site";
 import { jobs, jobPath } from "@/lib/jobs";
 
+/**
+ * The services section: the five pillar cards and every job as a pill. Called with no props it
+ * renders exactly as it always did. The homepage passes the core-service block (GEO plan §5.3) —
+ * its own H2 and two paragraphs with links inside the sentences, in place of `lead` — and the one
+ * text link to the `/services/` hub that closes the section (§8.1).
+ */
 export default function ServicesGrid({
   eyebrow = "מה אנחנו עושים",
   title = "שירותי ניסור וקידוח בטון",
   // "קבלן ניסור בטון" in neutral, searched wording — never "קבלן רשום" (business-facts §B).
   lead = "מחפשים קבלן ניסור בטון? חיתוך בטון ביהלום, קידוח ופירוק — לקבלנים, למהנדסים ולבעלי נכסים.",
+  intro,
+  hubLink,
 }: {
   eyebrow?: string;
   title?: string;
   lead?: string;
+  /** Paragraphs that may carry links inside their sentences; when given, they replace `lead`. */
+  intro?: readonly RichText[];
+  /** A text link under the job pills, closing the section. */
+  hubLink?: ContextLink;
 }) {
   return (
     <Section tint="mist">
-      <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
+      <SectionHeading eyebrow={eyebrow} title={title} lead={intro ? undefined : lead} />
+      {intro && (
+        <div className="mx-auto mt-6 max-w-3xl space-y-4 text-lg leading-relaxed text-muted">
+          {intro.map((p, i) => (
+            <p key={i}>
+              <LinkedText value={p} />
+            </p>
+          ))}
+        </div>
+      )}
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s) => (
           <Link
@@ -50,6 +72,17 @@ export default function ServicesGrid({
             </li>
           ))}
         </ul>
+        {hubLink && (
+          <p className="mt-8">
+            <Link
+              href={hubLink.href}
+              className="inline-flex min-h-11 items-center gap-1 font-heading font-bold text-steel underline underline-offset-4 hover:text-brand"
+            >
+              {hubLink.label}
+              <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+          </p>
+        )}
       </div>
     </Section>
   );

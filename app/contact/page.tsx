@@ -5,6 +5,7 @@ import ContactSection from "@/components/ContactSection";
 import Figure from "@/components/Figure";
 import JsonLd from "@/components/JsonLd";
 import { Section } from "@/components/ui";
+import { pageLeads } from "@/lib/site";
 import { imageFor } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd, contactPageJsonLd } from "@/lib/seo";
 
@@ -35,9 +36,10 @@ export default function ContactPage() {
           ),
         ]}
       />
+      {/* The entity line — the three channels first, the brand as the addressee (GEO plan §5.7). */}
       <PageHero
         title="צור קשר"
-        lead="קבלו הצעת מחיר: מלאו טופס, חייגו או שלחו וואטסאפ עם תמונה של הקיר — ונחזור אליכם."
+        lead={pageLeads.contact}
         crumbs={[{ name: "צור קשר", href: "/contact/" }]}
       />
       <ContactSection />

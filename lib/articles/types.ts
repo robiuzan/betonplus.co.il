@@ -39,6 +39,12 @@ export type Block =
    */
   | { kind: "figure"; slot: "detail" | "mid" | "end" }
   | { kind: "callout"; tone: "note" | "warn"; text: string }
+  /**
+   * Job pages only: where the job's numbered «שלב אחר שלב» list (`Job.steps` in
+   * `lib/jobs/types.ts`) renders. Only the POSITION lives here; `ArticleBody` renders nothing for
+   * it without a `steps` prop, and guides never use it.
+   */
+  | { kind: "steps" }
   /** Closing call to action — phone + WhatsApp buttons with `data-cta="article-*"`. */
   | { kind: "cta"; text: string };
 

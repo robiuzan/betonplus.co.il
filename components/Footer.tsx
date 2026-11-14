@@ -2,6 +2,7 @@ import Link from "next/link";
 import { imagesNote, navItems, services, site, telHref, whatsappHref } from "@/lib/site";
 import { Logo } from "@/components/ui";
 import { jobs, jobPath } from "@/lib/jobs";
+import { articles, articlePath, HUB_TITLE } from "@/lib/articles";
 import { hasApprovedRenderings } from "@/lib/images";
 import Icon from "@/components/Icon";
 import Hours from "@/components/Hours";
@@ -58,6 +59,18 @@ export default function Footer() {
               <li key={item.href}>
                 <Link href={item.href} className="text-white/70 hover:text-white">
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          {/* Every guide, in registry order, each by its exact title (GEO plan §8.4.1) — as
+              «עבודות נפוצות» sits under «שירותים». Puts every guide one hop from every page. */}
+          <h3 className="mt-6 text-base font-bold text-white">{HUB_TITLE}</h3>
+          <ul className="mt-4 space-y-2 text-sm">
+            {articles.map((a) => (
+              <li key={a.slug}>
+                <Link href={articlePath(a)} className="text-white/70 hover:text-white">
+                  {a.title}
                 </Link>
               </li>
             ))}

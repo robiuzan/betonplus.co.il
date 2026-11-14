@@ -1,20 +1,27 @@
 import Link from "next/link";
 import { Container } from "@/components/ui";
+import Icon from "@/components/Icon";
 
 export interface Crumb {
   name: string;
   href: string;
 }
 
-/** Compact page header with breadcrumb, H1 and optional lead — for inner pages. */
+/**
+ * Compact page header with breadcrumb, H1, optional lead and optional chips — for inner pages.
+ * `chips` are short confirmed facts shown under the lead (the pillars' three, GEO plan §6 A5),
+ * styled like the homepage hero's chips; a page that passes none renders exactly as before.
+ */
 export default function PageHero({
   title,
   lead,
   crumbs = [],
+  chips = [],
 }: {
   title: string;
   lead?: string;
   crumbs?: Crumb[];
+  chips?: readonly string[];
 }) {
   return (
     <section className="hero-grad text-white">
@@ -46,6 +53,16 @@ export default function PageHero({
         )}
         <h1 className="text-4xl font-extrabold text-white sm:text-5xl">{title}</h1>
         {lead && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">{lead}</p>}
+        {chips.length > 0 && (
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
+            {chips.map((c) => (
+              <li key={c} className="flex items-center gap-1.5 text-sm font-semibold text-white/85">
+                <Icon name="check" className="h-4 w-4 shrink-0 text-cta" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        )}
       </Container>
     </section>
   );

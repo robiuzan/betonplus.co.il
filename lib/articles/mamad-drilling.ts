@@ -21,7 +21,7 @@ export const mamadDrilling: Article = {
   description:
     "כללי פיקוד העורף לקידוח בקיר ממ״ד: מה אסור — חציבה וחור מצד לצד, מתי מותר מעבר לצנרת או למזגן, מה חל על החלון ועל דלת ההדף, ומי מחליט. חייגו 055-6601006.",
   datePublished: "2026-10-26",
-  dateModified: "2026-10-26",
+  dateModified: "2026-11-13",
   authorId: "owner",
   ownerApproved: "2026-10-27",
   relatedServices: ["core-drilling", "wall-sawing"],
@@ -236,6 +236,16 @@ export const mamadDrilling: Article = {
         "קיר ממ״ד הוא בטון מזוין, ולכן קדח כזה נעשה בדרך כלל בקידוח רטוב, עם הגנה על הרצפה ואיסוף הבוצה משני צידי הקיר; ההבדלים מוסברים במדריך ",
         { text: "קידוח יבש או רטוב בבטון", href: "/guides/wet-vs-dry-drilling/" },
         ". הליבה שיוצאת מהקדח נלקחת מהקיר כחלק מהקידוח, ופינוי הפסולת מהאתר נקבע בהצעת המחיר. אצלנו המחיר הוא לכל קידוח, ללא מינימום הזמנה — גם לקידוח בודד.",
+      ],
+    },
+    // MG-1 (docs/geo-framework-plan.md §8.5): the only addition on this calm page — a link, no
+    // promotional wording.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "מה עוד משפיע על ",
+        { text: "מחיר קידוח בטון", href: "/pricing/" },
+        " — עובי הקיר, הזיון והגישה — מפורט בעמוד העלויות.",
       ],
     },
     {

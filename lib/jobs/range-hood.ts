@@ -12,6 +12,8 @@ import type { Job } from "./types";
  * committee, the general assembly, the structural engineer, Home Front Command (one ממ״ד pointer).
  * Pricing: per hole, no minimum (owner, Q2) — no figure. Removal off site is set in the quote
  * (Q12). Signed: the owner approved it on 2026-10-27 (business-facts §J).
+ * The entity line and the steps are geo-framework-plan §6.2 B1–B2, approved 2026-11-13; no FAQ
+ * was added (B3: the hood phrases left are installer intent).
  */
 export const rangeHood: Job = {
   pillar: "core-drilling",
@@ -21,11 +23,25 @@ export const rangeHood: Job = {
   metaDescription:
     "קידוח חור לקולט אדים ולוונטה בקיר בטון בקוטר שבהוראות היצרן: מתי לא צריך חור, איפה ממקמים אותו ומה לגבי היתר. ללא מינימום — גם חור בודד. חייגו 055-6601006.",
   lead: "קודחים בכוס יהלום חור עגול לצינור של קולט האדים או של הוונטה — בקוטר שבהוראות היצרן ובנקודה שהמתקין קבע, בלי לשבור את הקיר מסביב.",
+  entityLine:
+    "את קוטר החור לקולט אדים עם יציאה החוצה, או לוונטה בחדר שירות, קובע היצרן; בטון פלוס קודחת חורים כאלה בגוש דן והמרכז.",
   cardTeaser: "מתי קולט אדים צריך חור בכלל, בקוטר שהיצרן קובע — וחור לוונטה בחדר שירות בלי חלון.",
   whatsappText: "היי, הגעתי מהעמוד קידוח חור לקולט אדים באתר ואשמח לקבל הצעת מחיר.",
   datePublished: "2026-10-26",
-  dateModified: "2026-10-26",
+  dateModified: "2026-11-13",
   ownerApproved: "2026-10-27",
+  steps: {
+    title: "מבחירת הקולט ועד הרפפה — שלב אחר שלב",
+    items: [
+      "בוחרים את הקולט ואת מצב העבודה שלו — רצוי לפני הזמנת המטבח; במצב סינון אין צורך בחור.",
+      "המתקין קובע לפי הוראות ההתקנה קוטר, גובה ומסלול; לפני הסימון מבררים צנרת גז ונקודות חשמל.",
+      "ליד קורה או משקוף מורידים את הנקודה; בהם, בקיר נושא או מקשיח, וכשיש ספק — רק בהנחיית מהנדס קונסטרוקציה.",
+      "בעל הנכס בודק מול הוועדה המקומית אם הפתח טעון היתר, ובבית משותף — את ההסכמה שהתקנון דורש.",
+      "רצוי לקדוח לפני שהארונות העליונים מותקנים; במטבח מותקן, המזמין או מתקין המטבח מפרקים את הארון שחוסם.",
+      "מכסים משטח, כיריים וכיור, מעגנים את המעמד וקודחים; לקראת הפריצה מצמצמים את המים.",
+      "המתקין מרכיב את הקולט או הוונטה, הצינור, שסתום האל-חוזר והרפפה, ואוטם סביב הצינור.",
+    ],
+  },
   blocks: [
     {
       kind: "answer",
@@ -164,6 +180,7 @@ export const rangeHood: Job = {
       ],
     },
     { kind: "figure", slot: "detail" },
+    { kind: "steps" },
     { kind: "heading", level: 2, text: "קידוח לונטה — חור לוונטה בשירותים ובמקלחת" },
     {
       kind: "paragraphLinks",

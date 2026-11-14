@@ -11,10 +11,11 @@ export const sawingVsDemolition: Article = {
   description:
     "מתי פותחים פתח בקיר בניסור יהלום ומתי הריסה בפטישון מספיקה: דיוק, רעידות, רעש, אבק, זמן ומה שקורה לקיר מסביב — בטבלת השוואה אחת ברורה. חייגו 055-6601006.",
   datePublished: "2026-09-06",
-  dateModified: "2026-10-25",
+  dateModified: "2026-11-13",
   authorId: "owner",
   ownerApproved: "2026-10-25",
-  relatedServices: ["wall-sawing", "demolition", "floor-ceiling-sawing"],
+  // wire-saw added 2026-11-13 (docs/geo-framework-plan.md §8.3, D7) — SVD-5 links it in the copy.
+  relatedServices: ["wall-sawing", "demolition", "floor-ceiling-sawing", "wire-saw"],
   blocks: [
     {
       kind: "answer",
@@ -74,6 +75,17 @@ export const sawingVsDemolition: Article = {
         ": מסמנים, מנסרים בעומק מבוקר, ומוציאים את הגוש בחלקים שאפשר לשלוט בהם.",
       ],
     },
+    // SVD-1 (docs/geo-framework-plan.md §8.4.3): the two common openings' job pages.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "לשני הפתחים הנפוצים יש עמודים משלהם: ",
+        { text: "פתיחת דלת בקיר בטון", href: "/services/wall-sawing/door-opening/" },
+        " — פתח חדש או הרחבת פתח קיים, עד מפלס הרצפה — ו",
+        { text: "פתיחת חלון בקיר בטון", href: "/services/wall-sawing/window-opening/" },
+        ", כולל הגדלת חלון והפיכתו לדלת.",
+      ],
+    },
     {
       kind: "paragraphLinks",
       parts: [
@@ -85,6 +97,15 @@ export const sawingVsDemolition: Article = {
     {
       kind: "paragraph",
       text: "וכשהקיר נושא — קיר הקשחה, קיר ממ״ד, עמוד או קורה — השאלה כבר אינה ניסור או פטישון. אז השאלה היא מה כתוב בתוכנית של המהנדס, ורק אחריה בוחרים כלי. בקיר נושא ניסור הוא כמעט תמיד הכלי, כי הוא היחיד שלא מזעזע את מה שנשאר לשאת.",
+    },
+    // SVD-2 (§8.4.3, §8.4.4): guide → guide.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "מי מזמין את התוכנית, מה היא כוללת ובאילו קירות היא חובה — במדריך ",
+        { text: "מתי צריך אישור קונסטרוקטור", href: "/guides/engineer-approval/" },
+        ".",
+      ],
     },
     { kind: "figure", slot: "mid" },
     { kind: "heading", level: 2, text: "מה קורה לקיר מסביב לפתח?" },
@@ -102,9 +123,27 @@ export const sawingVsDemolition: Article = {
       kind: "paragraph",
       text: "בפתח בודד רוב הזמן והעלות הם ההגעה, ההקמה וההגנה על הסביבה — לא החיתוך עצמו. לכן ההפרש בין השיטות במחיר לשעה קטן ממה שנדמה, וההפרש האמיתי נמצא במה שקורה אחרי: ניסור מסתיים במסירה נקייה עם קצה מוכן; הריסה מסתיימת בפתח שצריך ליישר, לטייח ולתקן סביבו, ובכמות פסולת גדולה יותר לפינוי.",
     },
+    // SVD-3 (§8.4.3, §8.5): → /pricing/, no figure.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "מה עוד נכנס להצעה — עובי הקיר, צפיפות הזיון, הגישה ומה שמתומחר בנפרד — מפורט בעמוד ",
+        { text: "כמה עולה ניסור בטון", href: "/pricing/" },
+        ".",
+      ],
+    },
     {
       kind: "paragraph",
       text: "מבחינת לוח זמנים, ניסור הוא הצפוי מבין השניים: עובי הקיר ואורך הקו קובעים את משך העבודה, והוא ידוע מראש. הריסה תלויה בקושי הבטון ובכמות הזיון שמתגלה תוך כדי, ולכן קשה יותר לתכנן סביבה — בעיקר כשיש הגבלת שעות עבודה בבניין מאוכלס.",
+    },
+    // SVD-4 (§8.4.3, §8.4.4): guide → guide.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "השעות המותרות לעבודה רועשת, לפי התקנות ולפי חוקי העזר של כמה ערים במרכז — במדריך ",
+        { text: "עד איזו שעה מותר לקדוח ולנסר בטון", href: "/guides/noise-hours/" },
+        ".",
+      ],
     },
     { kind: "heading", level: 2, text: "מה צריך להכין לפני שמחליטים?" },
     {
@@ -124,6 +163,17 @@ export const sawingVsDemolition: Article = {
         "וכשהמסקנה היא שצריך להסיר אלמנט שלם — קורה, גרם מדרגות, קטע תקרה — זו כבר עבודה של ",
         { text: "הריסה מבוקרת ופירוק אלמנטי בטון", href: "/services/demolition/" },
         ": חותכים את האלמנט לחלקים במשקל שאפשר להוריד ולפנות, במקום להפיל אותו.",
+      ],
+    },
+    // SVD-5 (§8.4.3, §8.3): the wall-removal job and the wire-saw pillar.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "קיר בטון יצוק בתוך דירה הוא מקרה בפני עצמו — הבדיקות, ומי מחליט בכל שלב, בעמוד ",
+        { text: "הורדת קיר בטון בדירה", href: "/services/demolition/wall-removal/" },
+        ". וקורה או עמוד עבים מכדי שדיסק יעבור אותם נחתכים ב",
+        { text: "ניסור בכבל יהלום", href: "/services/wire-saw/" },
+        ".",
       ],
     },
     {

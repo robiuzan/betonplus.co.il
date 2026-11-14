@@ -8,6 +8,7 @@ import Figure from "@/components/Figure";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
+import LinkedText from "@/components/LinkedText";
 import { aboutAnswer, aboutSections, aboutPolicy, imagesNote, owner } from "@/lib/site";
 import { imageFor, leadSlotOf } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd, aboutPageJsonLd, personJsonLd } from "@/lib/seo";
@@ -124,8 +125,12 @@ export default function AboutPage() {
             <div key={sec.title} className="mt-10">
               <h2 className="text-2xl">{sec.title}</h2>
               <div className="mt-4 space-y-4 leading-relaxed text-muted">
-                {sec.paras.map((p) => (
-                  <p key={p}>{p}</p>
+                {/* A paragraph may carry a link inside its sentences (the /pricing/ one, GEO plan
+                    §8.5), so the static copy is keyed by position. */}
+                {sec.paras.map((p, i) => (
+                  <p key={i}>
+                    <LinkedText value={p} />
+                  </p>
                 ))}
               </div>
               {work && sec.title === WORK_FIGURE_AFTER && (

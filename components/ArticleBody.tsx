@@ -6,6 +6,7 @@ import { Button } from "@/components/ui";
 import { imageFor, type SlotId } from "@/lib/images";
 import { site, telHref, whatsappHref as defaultWhatsappHref } from "@/lib/site";
 import type { Block } from "@/lib/articles/types";
+import type { JobSteps } from "@/lib/jobs/types";
 
 /**
  * Renders an article's typed blocks (`lib/articles/types.ts`). Server component — the whole
@@ -23,6 +24,9 @@ import type { Block } from "@/lib/articles/types";
  * manifest's image for their slot. Both render nothing while no approved image is placed there.
  * The page's single `priority` (LCP) image is the lead, or — when the lead was rejected — the
  * first `figure` block that renders, so a page never ends up with two eager images or none.
+ *
+ * Job pages pass their `steps` (`Job.steps`); the `steps` block marks where that H2 and numbered
+ * list sit. Without the prop the block renders nothing, so guides are unaffected.
  */
 export default function ArticleBody({
   blocks,
@@ -30,12 +34,14 @@ export default function ArticleBody({
   whatsappHref = defaultWhatsappHref,
   route,
   leadSlot,
+  steps,
 }: {
   blocks: Block[];
   ctaPrefix?: string;
   whatsappHref?: string;
   route?: string;
   leadSlot?: SlotId;
+  steps?: JobSteps;
 }) {
   const lead = route && leadSlot ? imageFor(route, leadSlot) : undefined;
   const firstFigure =
@@ -118,6 +124,18 @@ export default function ArticleBody({
               </ul>
             );
           }
+          case "steps":
+            // A job page's «שלב אחר שלב» list — the same H2 and ordered-list styles as above.
+            return steps ? (
+              <div key={key}>
+                <h2 className="mt-10 text-2xl">{steps.title}</h2>
+                <ol className="mt-4 list-decimal space-y-2 ps-6 leading-relaxed text-muted">
+                  {steps.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ol>
+              </div>
+            ) : null;
           case "table":
             return <CompareTable key={key} caption={b.caption} head={b.head} rows={b.rows} />;
           case "callout":

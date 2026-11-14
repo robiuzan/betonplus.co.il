@@ -7,7 +7,15 @@ import CtaBanner from "@/components/CtaBanner";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import { services, servicesAnswer, serviceChooser, getService } from "@/lib/site";
+import LinkedText from "@/components/LinkedText";
+import {
+  services,
+  servicesAnswer,
+  serviceChooser,
+  getService,
+  pageLeads,
+  servicesPricingNote,
+} from "@/lib/site";
 import { jobsForService, jobPath } from "@/lib/jobs";
 import { pageMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
@@ -33,9 +41,10 @@ export default function ServicesIndexPage() {
           ),
         ]}
       />
+      {/* The entity line — brand, services and area (GEO plan §5.7). */}
       <PageHero
         title="שירותי ניסור וקידוח בטון"
-        lead="פתרון מלא לחיתוך, קידוח ופירוק בטון ביהלום — מדויק, נקי ובטוח, לכל סוגי הפרויקטים."
+        lead={pageLeads.services}
         crumbs={[{ name: "שירותים", href: "/services/" }]}
       />
 
@@ -90,7 +99,8 @@ export default function ServicesIndexPage() {
             <Link href="/faq/" className="font-semibold text-steel underline hover:text-brand">
               שאלות הנפוצות
             </Link>
-            .
+            . {/* The hub's /pricing/ link, in the same paragraph (GEO plan §8.5). */}
+            <LinkedText value={servicesPricingNote} />
           </p>
         </div>
       </Section>

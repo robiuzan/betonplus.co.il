@@ -24,7 +24,7 @@ export const noiseHours: Article = {
   description:
     "עד איזו שעה מותר לקדוח ולנסר בטון לפי התקנות: שיפוץ בבניין מגורים עד 20:00, מכונות בנייה עד 19:00, ערב שבת עד 17:00 — ומה משנים חוקי העזר. חייגו 055-6601006.",
   datePublished: "2026-10-26",
-  dateModified: "2026-10-26",
+  dateModified: "2026-11-13",
   authorId: "owner",
   ownerApproved: "2026-10-27",
   relatedServices: ["wall-sawing", "core-drilling", "demolition"],
@@ -224,6 +224,15 @@ export const noiseHours: Article = {
         ", משבצים בחלון השעות את קווי הפתח ואת חתכי החלוקה. ובקידוח בודד, כמו ",
         { text: "קידוח בטון למזגן", href: "/services/core-drilling/air-conditioner/" },
         ", אצלנו מחיר לכל קידוח, ללא מינימום הזמנה — גם חור בודד.",
+      ],
+    },
+    // NH-1 (docs/geo-framework-plan.md §8.5): → /pricing/, no figure.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "עבודה בבניין מאוכלס עם הגבלת שעות נמנית גם היא עם ",
+        { text: "ששת הגורמים שקובעים את העלות", href: "/pricing/" },
+        ", תחת תנאי האתר ושעות העבודה.",
       ],
     },
     {

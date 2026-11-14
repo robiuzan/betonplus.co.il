@@ -116,8 +116,11 @@ unknown related job or guide, or an in-copy link to a page that is not built.
 10. **Sources** — `sources` → `SourcesList` ("מקורות"), rendered after the FAQ with the fixed line
     "מידע כללי ולא ייעוץ משפטי, נכון ל-dd/mm/yyyy" (§6).
 11. **Related** — up to its pillar (breadcrumb, the "חלק מהשירות" line under the hero, and at least
-    one in-copy anchor), sideways to 2–3 sibling jobs (`relatedJobs`), out to 1–3 guides
-    (`relatedGuides`; the guide shows the job back under "עבודות קשורות").
+    one in-copy anchor); sideways to every sibling job under the same pillar (the «עוד עבודות באותו
+    שירות» grid, built from the registry, up to 4) plus the cross-pillar `relatedJobs` («עבודות
+    קשורות») — since 2026-11-13 the build fails below 2 sideways links when the pillar offers 2 or
+    more siblings, below 1 otherwise; out to 1–3 guides (`relatedGuides`; the guide shows the job back
+    under "עבודות קשורות").
 12. **CTA** — `ServiceCtaCard` with the `jobcard-*` ids, body CTAs `job-*`, the final banner
     `finalcta-*`; the WhatsApp link is prefilled with the job (`whatsappText`), so the lead says which
     page it came from.

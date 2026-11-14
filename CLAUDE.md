@@ -163,6 +163,9 @@ components/
   SourcesList             # "מקורות" + "מידע כללי ולא ייעוץ משפטי, נכון ל-…" — after the FAQ
   Icon JsonLd
   Figure FieldStrip TeamTeaser  # page images (§15): the one figure renderer · the 2–3 tile strip · the homepage team band
+  LinkedText              # text-with-links parts (string | {text, href}) — pillar copy, the homepage blocks, static notes
+  GlanceCard PriceDrivers BuyerChecks  # pillar «בקצרה» card · «מה משפיע על המחיר» · «מה לברר לפני שמזמינים» (geo plan, 2026-11-13)
+  ServiceSelector GuidesRow  # homepage: need → page + a prefilled WhatsApp per need (selector-*-whatsapp) · the guides row
   live/Live.tsx           # the live surfaces' server components (§14)
 lib/
   site.ts        # ⭐ manifest facade + ALL Hebrew content: services[5] + serviceDepth, faqs/faqGroups,

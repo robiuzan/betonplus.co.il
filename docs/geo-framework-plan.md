@@ -3,11 +3,19 @@
 The generic "GEO & site-wide optimization framework" run on betonplus.co.il: a fresh competitive gap
 analysis, the plan page by page, and the Hebrew content blocks ready to paste.
 
-> **Status: proposal — nothing in this file is on the site.** Written 2026-11-13 for the site operator
-> and the owner, אור שוורץ. Every Hebrew block was written to [business-facts.md](business-facts.md)
-> and [content-standards.md](content-standards.md), checked by a fact checker per section and by two
-> whole-document checks (query ownership, links and the swap test; Hebrew wording). Nothing ships until
-> the steps in §9 — and every block on a page signed by אור שוורץ waits for his re-read.
+> **Status: Waves A + B (§9.2) are built** — approved in chat by the user on 2026-11-13
+> ([business-facts.md](business-facts.md) §J); they go live with the first deploy after the commit
+> that adds this line (add its date and Pages id here once it is live). The owner's own re-read of
+> the Wave B blocks is still open (business-facts §K Q16), and the optional `llms.txt` brand note
+> (§5.8) is held until he answers §K Q18. Everything else — the new job-page briefs (§6 C), the
+> guides (§7, Wave C) and the new job pages (Wave D) — is still a proposal: nothing from it is on
+> the site.
+>
+> Written 2026-11-13 for the site operator and the owner, אור שוורץ. Every Hebrew block was written to
+> [business-facts.md](business-facts.md) and [content-standards.md](content-standards.md), checked by
+> a fact checker per section and by two whole-document checks (query ownership, links and the swap
+> test; Hebrew wording). Nothing more ships until the steps in §9 — and every new block on a page
+> signed by אור שוורץ waits for his re-read.
 
 **How to read it**
 

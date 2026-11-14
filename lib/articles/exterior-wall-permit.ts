@@ -21,7 +21,7 @@ export const exteriorWallPermit: Article = {
   description:
     "פתיחת חלון או דלת בקיר חיצוני: מתי נדרש היתר מהוועדה המקומית, מה פטור ובאילו תנאים, מי מסכים בבית משותף ומה אסור על גבול צדדי או אחורי. חייגו 055-6601006.",
   datePublished: "2026-10-26",
-  dateModified: "2026-10-26",
+  dateModified: "2026-11-13",
   authorId: "owner",
   ownerApproved: "2026-10-27",
   relatedServices: ["wall-sawing", "core-drilling"],
@@ -270,6 +270,15 @@ export const exteriorWallPermit: Article = {
           text: "ניסור קירות בטון ופתיחת פתחים",
           href: "/services/wall-sawing/",
         },
+        ".",
+      ],
+    },
+    // EXT-1 (docs/geo-framework-plan.md §8.5): → /pricing/, no figure.
+    {
+      kind: "paragraphLinks",
+      parts: [
+        "מה קובע את ההצעה לניסור הפתח או לקידוח המעבר — עובי הקיר, הזיון, הקומה והגישה — מפורט בעמוד ",
+        { text: "כמה עולה ניסור או קידוח בטון", href: "/pricing/" },
         ".",
       ],
     },

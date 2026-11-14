@@ -6,7 +6,7 @@ import FieldStrip from "@/components/FieldStrip";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import { serviceAreaGroups, areaLogistics, services } from "@/lib/site";
+import { serviceAreaGroups, areaLogistics, services, pageLeads } from "@/lib/site";
 import { pageMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -31,9 +31,10 @@ export default function ServiceAreasPage() {
           ),
         ]}
       />
+      {/* The entity line, geography first; the count is `serviceAreas.length` (GEO plan §5.7). */}
       <PageHero
         title="ניסור בטון במרכז ובגוש דן"
-        lead="פועלים בכל גוש דן והמרכז — ומגיעים עם כל הציוד לעבודה מדויקת במקום."
+        lead={pageLeads.serviceAreas}
         crumbs={[{ name: "אזורי שירות", href: "/service-areas/" }]}
       />
 

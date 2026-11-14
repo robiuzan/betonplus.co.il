@@ -6,7 +6,8 @@ import CtaBanner from "@/components/CtaBanner";
 import JsonLd from "@/components/JsonLd";
 import { Section, SectionHeading } from "@/components/ui";
 import Icon from "@/components/Icon";
-import { services, formatDateIL, manifest } from "@/lib/site";
+import LinkedText from "@/components/LinkedText";
+import { services, formatDateIL, manifest, pageLeads, guidesPricingNote } from "@/lib/site";
 import { articles, articlePath, HUB_PATH, HUB_TITLE } from "@/lib/articles";
 import { imageFor } from "@/lib/images";
 import { pageMetadata, breadcrumbJsonLd, collectionPageJsonLd } from "@/lib/seo";
@@ -42,9 +43,10 @@ export default function GuidesHubPage() {
           breadcrumbJsonLd([{ name: HUB_TITLE, path: HUB_PATH }]),
         ]}
       />
+      {/* The entity line — the source first, then the brand and the topics (GEO plan §5.7). */}
       <PageHero
         title="מדריכים לניסור וקידוח בטון"
-        lead="התשובות הארוכות לשאלות שמגיעות אלינו לפני כל עבודה — כתובות מהשטח, לא מקטלוג."
+        lead={pageLeads.guides}
         crumbs={[{ name: HUB_TITLE, href: HUB_PATH }]}
       />
 
@@ -134,6 +136,10 @@ export default function GuidesHubPage() {
             </li>
           ))}
         </ul>
+        {/* The hub's /pricing/ link, under the pillar list (GEO plan §8.5). */}
+        <p className="mt-6 text-center text-sm text-muted">
+          <LinkedText value={guidesPricingNote} />
+        </p>
       </Section>
 
       <CtaBanner />

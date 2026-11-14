@@ -12,6 +12,17 @@
  */
 import type { Block, Source } from "../articles/types";
 
+/**
+ * The job's numbered «שלב אחר שלב» list (geo-framework-plan §6 B2): an H2 and an ordered list,
+ * rendered where the job's `{ kind: "steps" }` block sits — after the method section. Every step
+ * restates the page's own copy; no duration, no figure.
+ */
+export interface JobSteps {
+  /** The H2 — job-specific wording, never another URL's owned query. */
+  title: string;
+  items: readonly string[];
+}
+
 export interface Job {
   /** Parent service slug — must exist in `services` (the registry throws otherwise). */
   pillar: string;
@@ -25,6 +36,12 @@ export interface Job {
   metaDescription: string;
   /** One sentence under the H1. */
   lead: string;
+  /**
+   * The entity sentence (geo-framework-plan §6 B1): the brand, the job and the area in one line,
+   * shown under the byline next to «חלק מהשירות». Built unlike the pillar's hero lead and unlike
+   * its sibling jobs' lines.
+   */
+  entityLine?: string;
   /** One line for the pillar's "עבודות נפוצות" card and the hub lists. */
   cardTeaser: string;
   /** WhatsApp prefill, so the lead says which page it came from. */
@@ -38,15 +55,24 @@ export interface Job {
    * it ships with its dates and no named author.
    */
   ownerApproved?: string;
-  /** Exactly one `answer` block first and one `faq` block, like the guides. */
+  /**
+   * Exactly one `answer` block first and one `faq` block, like the guides — plus exactly one
+   * `steps` block when `steps` is set, and none when it is not (the registry throws otherwise).
+   */
   blocks: Block[];
+  /** The numbered steps, placed by the `{ kind: "steps" }` block in `blocks`. */
+  steps?: JobSteps;
   /** Job-specific items for the shared "מה לשלוח לנו כדי לקבל הצעה" checklist. */
   quoteChecklist: readonly string[];
   /** Job-specific, qualitative price drivers — never a figure. */
   priceFactors: readonly string[];
   /** Official sources cited in the body. */
   sources?: readonly Source[];
-  /** Sibling jobs as "pillar/slug" keys. */
+  /**
+   * Related jobs as "pillar/slug" keys. Same-pillar keys only set the order of the «עוד עבודות
+   * באותו שירות» grid (every sibling shows, from the registry); cross-pillar keys are the
+   * «עבודות קשורות» cards (geo-framework-plan §8.2).
+   */
   relatedJobs: readonly string[];
   /** Guide slugs this job links to. */
   relatedGuides: readonly string[];

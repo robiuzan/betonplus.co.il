@@ -14,6 +14,7 @@ import {
   pricingFactors,
   pricingIncluded,
   pricingExtra,
+  pageLeads,
   site,
   telHref,
   whatsappHref,
@@ -46,9 +47,10 @@ export default function PricingPage() {
         as pricing FAQs were not about price at all. /faq/ owns the entity.
       */}
       <JsonLd data={[breadcrumbJsonLd([{ name: "כמה זה עולה?", path: "/pricing/" }])]} />
+      {/* The entity line, then the old lead's second sentence (GEO plan §5.7). */}
       <PageHero
         title="כמה עולה ניסור בטון? ממה מורכב המחיר"
-        lead="אין מחירון קבוע לניסור וקידוח בטון — כל עבודה מתומחרת לפי הבטון, ההיקף והגישה. כאן מפורט מה משפיע על המחיר, מה כלול ומה מתומחר בנפרד."
+        lead={pageLeads.pricing}
         crumbs={[{ name: "כמה זה עולה?", href: "/pricing/" }]}
       />
 

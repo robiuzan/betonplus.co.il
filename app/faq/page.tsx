@@ -6,8 +6,16 @@ import CtaBanner from "@/components/CtaBanner";
 import CompareTable from "@/components/CompareTable";
 import FieldStrip from "@/components/FieldStrip";
 import JsonLd from "@/components/JsonLd";
+import LinkedText from "@/components/LinkedText";
 import { Section, SectionHeading } from "@/components/ui";
-import { faqs, faqGroups, sawingVsBreaking, methodSelection } from "@/lib/site";
+import {
+  faqs,
+  faqGroups,
+  sawingVsBreaking,
+  methodSelection,
+  faqTableNotes,
+  pageLeads,
+} from "@/lib/site";
 import { pageMetadata, faqJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -29,9 +37,10 @@ export default function FaqPage() {
       <JsonLd
         data={[faqJsonLd(allFaqItems), breadcrumbJsonLd([{ name: "שאלות נפוצות", path: "/faq/" }])]}
       />
+      {/* The entity line — a noun phrase that names the questions (GEO plan §5.7). */}
       <PageHero
         title="שאלות נפוצות"
-        lead="כל מה שכדאי לדעת על ניסור וקידוח בטון לפני שמתחילים."
+        lead={pageLeads.faq}
         crumbs={[{ name: "שאלות נפוצות", href: "/faq/" }]}
       />
 
@@ -64,6 +73,12 @@ export default function FaqPage() {
               דיוק ואין שכנים בסביבה, היא מהירה וזולה. ההבדל מתחיל כשצריך פתח במידה מדויקת, כשהקיר
               נושא, או כשעובדים בבניין מאוכלס.
             </p>
+            {/* FAQ-1 (GEO plan §8.4.4) — body copy beside the table, not an FAQ answer. */}
+            {faqTableNotes.sawing.map((note, i) => (
+              <p key={i} className="mt-3 text-sm text-muted">
+                <LinkedText value={note} />
+              </p>
+            ))}
           </div>
 
           <div className="mt-12">
@@ -102,6 +117,12 @@ export default function FaqPage() {
               </Link>
               .
             </p>
+            {/* FAQ-2 and FAQ-3 (GEO plan §8.4.4, §8.5) — the floor-ceiling pillar, then /pricing/. */}
+            {faqTableNotes.method.map((note, i) => (
+              <p key={i} className="mt-3 text-sm text-muted">
+                <LinkedText value={note} />
+              </p>
+            ))}
           </div>
         </div>
       </Section>

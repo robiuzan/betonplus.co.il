@@ -7,10 +7,22 @@ import Faq from "@/components/Faq";
 import Byline from "@/components/Byline";
 import Figure from "@/components/Figure";
 import ServiceCtaCard from "@/components/ServiceCtaCard";
+import GlanceCard from "@/components/GlanceCard";
+import PriceDrivers from "@/components/PriceDrivers";
+import BuyerChecks from "@/components/BuyerChecks";
+import LinkedText from "@/components/LinkedText";
+import SourcesList from "@/components/SourcesList";
 import { Section } from "@/components/ui";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import { services, getService, getServiceDepth, relatedServices, updatedFor } from "@/lib/site";
+import {
+  services,
+  getService,
+  getServiceDepth,
+  relatedServices,
+  updatedFor,
+  formatDateIL,
+} from "@/lib/site";
 import { articlesForService, articlePath } from "@/lib/articles";
 import { jobsForService, jobPath } from "@/lib/jobs";
 import { imageFor, leadSlotOf } from "@/lib/images";
@@ -90,9 +102,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           ...(depth ? [faqJsonLd(depth.faqs)] : []),
         ]}
       />
+      {/* The hero carries the entity sentence and the three chips (GEO plan §6 A1, A5);
+          `description` stays for the cards and the Service schema. */}
       <PageHero
         title={svc.title}
-        lead={svc.description}
+        lead={svc.heroLead ?? svc.description}
+        chips={svc.chips}
         crumbs={[
           { name: "שירותים", href: "/services/" },
           { name: svc.title, href: `/services/${svc.slug}/` },
@@ -113,9 +128,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className="mt-4 text-lg leading-relaxed text-ink/90">{depth.answer.a}</p>
                 {mainImg && <Figure image={mainImg} priority={eager === "main"} className="mt-6" />}
 
+                {/* «בקצרה» — the five fixed questions, right under the answer (GEO plan §6 A2). */}
+                {depth.glance && <GlanceCard rows={depth.glance} />}
+
+                {/* Paragraphs may carry links inside their sentences (GEO plan §8.6), so they are
+                    keyed by position rather than by text. */}
                 <div className="mt-6 space-y-4 leading-relaxed text-muted">
-                  {depth.intro.map((para) => (
-                    <p key={para}>{para}</p>
+                  {depth.intro.map((para, i) => (
+                    <p key={i}>
+                      <LinkedText value={para} />
+                    </p>
                   ))}
                 </div>
               </>
@@ -140,6 +162,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     </li>
                   ))}
                 </ul>
+                {depth?.jobsNote && (
+                  <p className="mt-4 leading-relaxed text-muted">
+                    <LinkedText value={depth.jobsNote} />
+                  </p>
+                )}
               </div>
             )}
 
@@ -167,6 +194,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </>
             )}
 
+            {/* «מה משפיע על המחיר» — this service's drivers, no figure (GEO plan §6 A3). */}
+            {depth?.priceDrivers && (
+              <PriceDrivers drivers={depth.priceDrivers} note={depth.priceNote} />
+            )}
+
             {depth && (
               <>
                 <h2 className="mt-10 text-2xl">ציוד ושיטת העבודה</h2>
@@ -176,7 +208,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 )}
 
                 <h2 className="mt-10 text-2xl">רעש, אבק, מים — מה קורה באתר</h2>
-                <p className="mt-4 leading-relaxed text-muted">{depth.siteImpact}</p>
+                <p className="mt-4 leading-relaxed text-muted">
+                  {depth.siteImpact}
+                  {depth.siteImpactNote && (
+                    <>
+                      {" "}
+                      <LinkedText value={depth.siteImpactNote} />
+                    </>
+                  )}
+                </p>
 
                 <div className="mt-8 rounded-xl border border-cta/40 bg-cta/10 p-5">
                   <h2 className="text-xl">מתי צריך אישור קונסטרוקטור</h2>
@@ -204,6 +244,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 {svc.audience}
               </p>
             </div>
+
+            {/* «מה לברר לפני שמזמינים …» — near the end of the body, before the FAQ (GEO plan §6 A4). */}
+            {depth?.buyerChecks && <BuyerChecks data={depth.buyerChecks} />}
 
             {/* Knowledge-hub cross-links (Sprint 3.4) — article ↔ service, both directions. */}
             {guides.length > 0 && (
@@ -257,6 +300,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           title={`שאלות נפוצות — ${svc.title}`}
           lead="התשובות הקצרות לשאלות שמגיעות אלינו לפני כל עבודה מסוג זה."
         />
+      )}
+
+      {/* The official texts behind a legal sentence on this page (content-standards §6), dated
+          with the page's own content date — the same slot job pages and guides use. */}
+      {depth?.sources && updated && (
+        <SourcesList sources={depth.sources} asOf={formatDateIL(updated)} />
       )}
 
       {/* Related services */}
