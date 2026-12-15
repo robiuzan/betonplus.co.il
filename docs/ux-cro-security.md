@@ -156,6 +156,21 @@ relays to `info@betonplus.co.il`. `/privacy/` must state that plainly: what is c
 it, why, and how to request deletion. **If the form changes, the privacy page changes in the same
 commit.**
 
+### The second post — the WebSquad lead app (2026-12-15)
+
+Owner decision 2026-12-15 ("Full, like dangates", fleet lead-app rollout): the form still sends the
+e-mail through Web3Forms exactly as before and **also** posts a copy of each lead to the WebSquad lead
+app (`POST https://service.websquadinc.com/api/v1/public/lead`, `lib/lead-app.ts`), behind a
+Cloudflare Turnstile check (`lib/turnstile.ts`, widget "Lead forms 2 - IL") that loads on the first
+touch of the form. The payload is name, phone, city, service, message, a `form_id`, and an attribution
+block: landing path and query, referrer, `utm_*` and click ids (gclid, gbraid, wbraid, fbclid, msclkid)
+present in the URL. The site stores no first touch and has no cookie banner; the attribution is read
+from the current visit only, as on dangates.co.il. Success (`lead_submit`, then `/thank-you/`) when
+either post succeeds; the WhatsApp fallback shows only when both fail. After the e-mail confirms, the
+visitor waits only until the lead-app request has started (at most 8 s from submit, `keepalive`).
+`/privacy/` was updated in the same change (updated 2026-12-15; owner pre-approved the form and
+privacy-page changes). `npm run test:lead-app` covers the settle rule.
+
 ---
 
 ## 6. Security posture

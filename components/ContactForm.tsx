@@ -1,11 +1,21 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import { services, site } from "@/lib/site";
 import { trackEvent } from "@ishub/site-kit/analytics";
+import {
+  TOKEN_WAIT_MS,
+  TURNSTILE_SITE_KEY,
+  newIdempotencyKey,
+  nowMs,
+  postLead,
+  waitForLeadAppStart,
+  type LeadAppFields,
+} from "@/lib/lead-app";
+import { whenTurnstileReady } from "@/lib/turnstile";
 
 type Status = "idle" | "submitting" | "error";
 
@@ -23,6 +33,15 @@ interface FieldErrors {
  * Conversion path: confirmed success → trackEvent("lead_submit") → navigate to /thank-you/
  * (the URL-based conversion GA4/Ads can count). Delivery failure → offer a WhatsApp deep link
  * prefilled with the user's own submission, so the lead is never simply lost.
+ *
+ * Every submit also posts the lead to the WebSquad lead app (lib/lead-app.ts), in parallel with
+ * Web3Forms. The visitor sees success — and `lead_submit` fires — when EITHER post succeeds; the
+ * failure block (with the WhatsApp fallback) shows only when both fail. The lead-app post is guarded
+ * by a Cloudflare Turnstile check that loads on the first touch of the form, and carries an
+ * idempotency key that stays the same while the visitor retries the same submission. After the
+ * e-mail confirms, the visitor waits only until the lead-app request has started
+ * (waitForLeadAppStart, at most TOKEN_WAIT_MS from submit); the request is `keepalive`, so it
+ * finishes after the navigation.
  *
  * dataLayer contract (docs/data-tracking-infrastructure.md §3): `form_error` when validation
  * blocks a submit (which field, never its value), `lead_fallback` when delivery failed and the
@@ -72,8 +91,124 @@ export default function ContactForm() {
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
 
+  // ── WebSquad lead app: Turnstile token + idempotency key ──────────────────────────────────
+  const turnstileHost = useRef<HTMLDivElement>(null);
+  const widgetId = useRef<string | null>(null);
+  const checkStarted = useRef(false);
+  const token = useRef("");
+  const tokenWaiters = useRef<Array<(t: string) => void>>([]);
+  /** One key per submission: kept across retries of the same content, new for a changed one. */
+  const attempt = useRef<{ key: string; signature: string } | null>(null);
+
+  /** Load Turnstile and render the widget. Once per form, on its first touch. */
+  function startCheck() {
+    if (checkStarted.current) return;
+    checkStarted.current = true;
+    whenTurnstileReady(() => {
+      const host = turnstileHost.current;
+      if (!host || !window.turnstile || widgetId.current) return;
+      widgetId.current = window.turnstile.render(host, {
+        sitekey: TURNSTILE_SITE_KEY,
+        language: "he",
+        theme: "light",
+        size: "flexible",
+        // Managed mode passes silently for most visitors; the box shows only when it must ask.
+        appearance: "interaction-only",
+        callback: (t: string) => {
+          token.current = t;
+          tokenWaiters.current.splice(0).forEach((resolve) => resolve(t));
+        },
+        "expired-callback": () => {
+          token.current = "";
+        },
+        "error-callback": () => {
+          token.current = "";
+        },
+      });
+    });
+  }
+
+  /** The current token, or "" if none arrives within `ms`. */
+  function waitForToken(ms: number): Promise<string> {
+    if (token.current) return Promise.resolve(token.current);
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => resolve(""), ms);
+      tokenWaiters.current.push((t) => {
+        clearTimeout(timer);
+        resolve(t);
+      });
+    });
+  }
+
+  /** A token works once: drop it and ask Turnstile for a fresh one (for a retry). */
+  function resetCheck() {
+    token.current = "";
+    if (widgetId.current && window.turnstile) {
+      try {
+        window.turnstile.reset(widgetId.current);
+      } catch {
+        /* the widget is already gone */
+      }
+    }
+  }
+
+  // Free the widget when the form goes away.
+  useEffect(
+    () => () => {
+      if (widgetId.current && window.turnstile) {
+        try {
+          window.turnstile.remove(widgetId.current);
+        } catch {
+          /* the widget is already gone */
+        }
+      }
+      widgetId.current = null;
+    },
+    [],
+  );
+
+  /**
+   * The second post: wait for a token (≤ TOKEN_WAIT_MS from now), then send. Returns two promises:
+   * `started` — `true` once the request has been sent, `false` if it never will be (no token);
+   * `saved` — whether the lead app answered 2xx. Neither rejects, and `false` never blocks the lead.
+   */
+  function sendToLeadApp(
+    fields: LeadAppFields,
+    key: string,
+    honeypot: string,
+  ): { started: Promise<boolean>; saved: Promise<boolean> } {
+    let markStarted: (didStart: boolean) => void = () => {};
+    const started = new Promise<boolean>((resolve) => {
+      markStarted = resolve;
+    });
+    const saved = (async () => {
+      startCheck(); // autofill + Enter can submit with no focus event
+      const turnstileToken = await waitForToken(TOKEN_WAIT_MS);
+      if (!turnstileToken) {
+        markStarted(false);
+        return false;
+      }
+      token.current = "";
+      try {
+        // postLead calls fetch() synchronously, so the request is on its way once it returns.
+        const post = postLead(fields, {
+          idempotencyKey: key,
+          turnstileToken,
+          formId: "contact-form",
+          honeypot,
+        });
+        markStarted(true);
+        return await post;
+      } finally {
+        resetCheck();
+      }
+    })();
+    return { started, saved };
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const submittedAt = nowMs();
     const form = e.currentTarget;
     const data = new FormData(form);
     if ((data.get("_honey") as string)?.length) return; // bot
@@ -87,7 +222,7 @@ export default function ContactForm() {
     if (!phoneRaw) nextErrors.phone = "נא להזין מספר טלפון לחזרה.";
     else if (!phone) nextErrors.phone = "נא להזין מספר טלפון ישראלי תקין, למשל 055-6601006.";
     setErrors(nextErrors);
-    if (nextErrors.name || nextErrors.phone) {
+    if (nextErrors.name || nextErrors.phone || !phone) {
       (nextErrors.name ? nameRef : phoneRef).current?.focus();
       trackFormEvent("form_error", { field: nextErrors.name ? "name" : "phone" });
       return;
@@ -113,18 +248,58 @@ export default function ContactForm() {
     setStatus("submitting");
 
     // No access key (local dev only): simulate so the form works without delivery. Production
-    // builds always ship a provisioned key, so an empty key in production is a misconfig -> error.
-    if (!WEB3FORMS_KEY) {
-      if (process.env.NODE_ENV !== "production") {
-        await new Promise((r) => setTimeout(r, 600));
-        router.push("/thank-you/"); // dev simulation: no trackEvent — conversions stay real
-        return;
-      }
-      setStatus("error");
-      trackFormEvent("lead_fallback", { reason: "no_key" });
+    // builds always ship a provisioned key; an empty key in production is a misconfig, so the
+    // e-mail path counts as failed and only the lead-app post can still save the lead.
+    if (!WEB3FORMS_KEY && process.env.NODE_ENV !== "production") {
+      await new Promise((r) => setTimeout(r, 600));
+      router.push("/thank-you/"); // dev simulation: no trackEvent — conversions stay real
       return;
     }
 
+    // One idempotency key per submission: a retry of the same content reuses it, so the lead app
+    // never stores it twice; changed content (or a new submission) gets a fresh key.
+    const signature = JSON.stringify([name, phone, city, service, message]);
+    if (attempt.current?.signature !== signature) {
+      attempt.current = { key: newIdempotencyKey(), signature };
+    }
+
+    // Both posts start now and run in parallel. The e-mail path is never held up by the lead app.
+    // Once it confirms, the visitor stays on "sending" until the lead-app request has STARTED
+    // (`keepalive`: it finishes on its own after the page navigates, its response is not awaited),
+    // and no longer than TOKEN_WAIT_MS from submit. No token by then: the e-mail alone counts.
+    const leadApp = sendToLeadApp(
+      { name, phone, message, serviceName: service, cityName: city },
+      attempt.current.key,
+      (data.get("_honey") as string) ?? "",
+    );
+    const mailOk = await sendToWeb3Forms({ name, phone, city, service, message });
+    if (mailOk) {
+      await waitForLeadAppStart(leadApp.started, submittedAt);
+    } else if (!(await leadApp.saved)) {
+      // Both posts failed → the WhatsApp fallback renders below. Counted separately from
+      // lead_submit so a delivery outage shows up as a spike here, not as silence.
+      setStatus("error");
+      trackFormEvent("lead_fallback", { reason: WEB3FORMS_KEY ? "delivery" : "no_key" });
+      return;
+    }
+
+    // Past this point the lead IS delivered — by e-mail, by the lead app, or both. Success
+    // handling stays OUTSIDE any try so nothing here can report a delivered lead as a failure.
+    attempt.current = null;
+    // GTM conversion hook: fires only on a CONFIRMED send. No PII in dataLayer.
+    trackFormEvent("lead_submit");
+    router.push("/thank-you/");
+  }
+
+  /** The Web3Forms post: the e-mail to the business inbox. Never throws. */
+  async function sendToWeb3Forms(fields: {
+    name: string;
+    phone: string;
+    city: string;
+    service: string;
+    message: string;
+  }): Promise<boolean> {
+    if (!WEB3FORMS_KEY) return false;
     try {
       const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
@@ -133,23 +308,13 @@ export default function ContactForm() {
           access_key: WEB3FORMS_KEY,
           subject: "פנייה חדשה מאתר בטון פלוס",
           from_name: site.name,
-          name,
-          phone,
-          city,
-          service,
-          message,
+          ...fields,
         }),
       });
       const result: { success?: boolean } = await res.json();
-      if (!res.ok || !result.success) throw new Error("request failed");
-      // GTM conversion hook: fires only on a CONFIRMED send. No PII in dataLayer.
-      trackFormEvent("lead_submit");
-      router.push("/thank-you/");
+      return res.ok && !!result.success;
     } catch {
-      // Delivery failed → the WhatsApp fallback renders below. Counted separately from
-      // lead_submit so a delivery outage shows up as a spike here, not as silence.
-      setStatus("error");
-      trackFormEvent("lead_fallback", { reason: "delivery" });
+      return false;
     }
   }
 
@@ -160,7 +325,13 @@ export default function ContactForm() {
   const fieldErrCls = "border-red-400 focus:border-red-500";
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      onFocus={startCheck}
+      onInput={startCheck}
+      className="grid gap-4"
+      noValidate
+    >
       {/* honeypot */}
       <input
         type="text"
@@ -250,6 +421,9 @@ export default function ContactForm() {
           placeholder="לדוגמה: פתח לדלת בקיר בטון בעובי 20 ס״מ בקומה 2"
         />
       </label>
+
+      {/* Cloudflare Turnstile (managed): renders here on the first touch, visible only if it must ask. */}
+      <div ref={turnstileHost} />
 
       {status === "error" && (
         <div className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">

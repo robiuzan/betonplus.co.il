@@ -1808,7 +1808,7 @@ export const routeUpdated: Record<string, string> = {
   "/about/": "2026-11-13",
   "/faq/": "2026-11-13",
   "/contact/": "2026-11-13",
-  "/privacy/": "2026-06-15",
+  "/privacy/": "2026-12-15",
   "/accessibility/": "2026-06-15",
   "/guides/": "2026-11-13",
   "/gallery/": "2026-10-29",

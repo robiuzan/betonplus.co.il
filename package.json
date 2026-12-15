@@ -14,6 +14,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:depth": "node scripts/check-depth.mjs",
+    "test:lead-app": "node --test scripts/tests/lead-app-settle.test.mjs",
     "images:check": "node scripts/images/check-images-out.mjs out",
     "images:status": "node scripts/images/images-status.mjs",
     "dev:images": "node scripts/images/images-dev.mjs",
